@@ -100271,63 +100271,86 @@
         "がらがら",
         "garagara",
         "with a clatter; with a rattle",
-        "Sounds & voices"
+        "Sound imitations"
       ],
       [
         "こつこつ",
         "こつこつ",
         "kotsukotsu",
         "unflaggingly; steadily; untiringly; laboriously; knocking; tapping; clicking; drumming",
-        "Sounds & voices"
+        "Sound imitations"
       ],
       [
         "ざわざわ",
         "ざわざわ",
         "zawazawa",
         "noisily (e.g. from many people talking); creating a commotion; rustling (leaves); feeling a chill; getting the chills",
-        "Sounds & voices"
+        "Sound imitations"
       ],
       [
         "どきどき",
         "どきどき",
         "dokidoki",
         "throb, beat (fast)",
-        "Sounds & voices"
+        "Sound imitations"
       ],
       [
         "ひそひそ",
         "ひそひそ",
         "hisohiso",
         "in a whisper; in a low voice; in undertones",
-        "Sounds & voices"
+        "Sound imitations"
       ],
       [
         "ぶつぶつ",
         "ぶつぶつ",
         "butsubutsu",
         "grumbling, complaining in a small voice",
-        "Sounds & voices"
-      ],
-      [
-        "",
-        "どんどん",
-        "dondon",
-        "more and more",
-        "Sounds & voices"
+        "Sound imitations"
       ],
       [
         "ばったり",
         "ばったり",
         "battari",
         "with a clash (thud), with a bang, plump, flop",
-        "Sounds & voices"
+        "Sound imitations"
+      ],
+      [
+        "ずるずる",
+        "ずるずる",
+        "zuruzuru",
+        "sound or act of dragging, loose, inconclusive but unwanted situation, trailingly",
+        "Sound imitations"
+      ],
+      [
+        "さらさら",
+        "さらさら",
+        "sarasara",
+        "rustling; murmuring; fluently; silky; smooth and dry; free-flowing",
+        "Sound imitations"
+      ]
+    ],
+    "Mimetic Words": [
+      [
+        "Kanji",
+        "Furigana",
+        "Romaji",
+        "Meaning",
+        "Group"
+      ],
+      [
+        "",
+        "どんどん",
+        "dondon",
+        "more and more",
+        "Actions & descriptions"
       ],
       [
         "ぴかぴか",
         "ぴかぴか",
         "pikapika",
         "glitter, sparkle",
-        "Sounds & voices"
+        "Actions & descriptions"
       ],
       [
         "いらいら",
@@ -100421,13 +100444,6 @@
         "Actions & descriptions"
       ],
       [
-        "ずるずる",
-        "ずるずる",
-        "zuruzuru",
-        "sound or act of dragging, loose, inconclusive but unwanted situation, trailingly",
-        "Actions & descriptions"
-      ],
-      [
         "ぐんぐん",
         "ぐんぐん",
         "gungun",
@@ -100453,13 +100469,6 @@
         "ふわふわ",
         "fuwafuwa",
         "light, soft",
-        "Actions & descriptions"
-      ],
-      [
-        "さらさら",
-        "さらさら",
-        "sarasara",
-        "rustling; murmuring; fluently; silky; smooth and dry; free-flowing",
         "Actions & descriptions"
       ],
       [
@@ -100539,6 +100548,8 @@
         "gradually",
         "Actions & descriptions"
       ]
-    ]
+    ],
+    "Japanese Patterns": [["Prompt","Answer","Category","Pronunciation","Formation","Example (Japanese)","Example (English)","Notes"],["I prefer B to A","AよりBのほうが好き","Opinions & guesses","A yori B no hou ga suki","A + より + B + のほうが好き","コーヒーより紅茶のほうが好き。","I prefer tea to coffee.","Add です for polite speech."],["I want to do ~","〜たい","Wants & decisions","-tai","verb stem + たい","日本語でもっと話したい。","I want to speak more in Japanese.","Conjugates like an i-adjective (たくない, たかった)."],["I want to keep doing ~","〜続けたい","Wants & decisions","-tsuzuketai","verb stem + 続けたい","日本語の勉強を続けたい。","I want to keep studying Japanese.","Contrast: 〜続けたい means wanting to continue an action; 〜ていたい means wanting to remain in a state."],["I want to stay/be in a state (e.g. stay here)","〜ていたい","Wants & decisions","-te itai","verb te-form + いたい","ここにいたい。","I want to stay here.","Contrast with 〜続けたい (keep doing an action)."],["I have done ~ before","〜たことがある","Experience & habit","-ta koto ga aru","verb past (-ta) form + ことがある","長野に旅行したことがある。","I have travelled to Nagano before.","Only for finished experiences, not things you are doing now. Add ます for polite: ことがあります."],["Sometimes I do ~","〜ことがある (dictionary/ない form)","Experience & habit","-koto ga aru","verb dictionary or ない form + ことがある","朝ごはんを食べないことがある。","Sometimes I skip breakfast.","Compare with たことがある (past experience)."],["while doing ~","〜ながら","Connecting ideas","-nagara","verb stem + ながら","音楽を聞きながら勉強する。","I study while listening to music.","Both actions done by the same person; the main action comes last."],["after doing ~","〜てから","Connecting ideas","-te kara","verb te-form + から","宿題をしてから寝る。","I go to sleep after doing my homework.",""],["because (softer than から)","〜ので","Connecting ideas","-node","plain form + ので (な-adj/noun + なので)","疲れたので、早く寝ます。","I'm tired, so I'll go to bed early.","Sounds more polite and objective than から."],["even though ~","〜のに","Connecting ideas","-noni","plain form + のに (な-adj/noun + なのに)","勉強したのに、テストが難しかった。","Even though I studied, the test was hard.","Attaches to any plain form, not only the past form. Examples: 雨が降っているのに / 高いのに."],["you should do ~","〜たほうがいい","Opinions & guesses","-ta hou ga ii","verb past form + ほうがいい (negative: ない form + ほうがいい)","早く寝たほうがいい。","You should go to bed early.","Negative: 食べないほうがいい (you shouldn't eat it)."],["I think that ~","〜と思う","Opinions & guesses","-to omou","plain form + と思う","明日は雨が降ると思う。","I think it will rain tomorrow.",""],["maybe / might ~","〜かもしれない","Opinions & guesses","-kamo shirenai","plain form + かもしれない","電車が遅れるかもしれない。","The train might be delayed.","Casual short form: かも."],["it's okay to do ~ / may I?","〜てもいい","Permission & ability","-te mo ii","verb te-form + もいい","ここに座ってもいい?","May I sit here?",""],["can do ~ (more formal)","〜ことができる","Permission & ability","-koto ga dekiru","verb dictionary form + ことができる","日本語を話すことができる。","I can speak Japanese.","More formal than the potential form (話せる)."],["I decided to do ~ (my own decision)","〜ことにする","Wants & decisions","-koto ni suru","verb dictionary/ない form + ことにする","毎日勉強することにした。","I decided to study every day.","ことにする = YOU decide."],["it has been decided that ~ (by circumstances/others)","〜ことになる","Wants & decisions","-koto ni naru","verb dictionary/ない form + ことになる","来月帰国することになった。","It's been arranged that I return home next month.","ことになる = decided by circumstances, or presented that way to sound softer."],["I like / value doing ~ (activity)","〜ことが好き / 〜ことが大切","Experience & habit","-koto ga suki / -koto ga taisetsu","verb dictionary form + ことが好き","人と話すことが好き。","I like talking with people.",""],["My hobby is doing ~","趣味は〜ことです","Experience & habit","shumi wa -koto desu","趣味は + verb dictionary form + ことです","趣味は映画を見ることです。","My hobby is watching movies.",""],["こと vs の (nominalizers)","こと = abstract/formal; の = physical perception, casual speech","Pattern contrasts","koto vs no","verb + こと / verb + の","勉強することが好き / 彼が歌っているのが聞こえる","I like studying / I can hear him singing","Often interchangeable: 勉強するのが好き also works."],["Please do ~","〜てください","Requests & offers","-te kudasai","verb te-form + ください","ゆっくり話してください。","Please speak slowly.","Polite request. Negative: 〜ないでください."],["Please don't do ~","〜ないでください","Requests & offers","-naide kudasai","verb ない form + でください","ここで写真を撮らないでください。","Please don't take photos here.",""],["Could you do ~ for me? (softer)","〜てもらえますか","Requests & offers","-te moraemasu ka","verb te-form + もらえますか","もう一度、教えてもらえますか。","Could you teach me once more?","Softer than ください. Casual: 〜てくれる?"],["Shall I do ~ (for you)?","〜ましょうか","Requests & offers","-mashou ka","verb stem + ましょうか","荷物を持ちましょうか。","Shall I carry your bags?","Offer of help. Casual: 〜ようか / 〜しようか."],["Let's do ~","〜ましょう / 〜よう","Requests & offers","-mashou / -you","verb stem + ましょう (casual: volitional form)","一緒に食べましょう。","Let's eat together.","Casual: 食べよう."],["Would you like to do ~? (invitation)","〜ませんか","Requests & offers","-masen ka","verb stem + ませんか","今度、映画を見に行きませんか。","Would you like to go see a movie sometime?","Casual: 〜ない?  e.g. 行かない?"],["How about doing ~? (suggestion)","〜たらどう?","Requests & offers","-tara dou","verb past form + らどう","先生に聞いてみたらどう?","How about asking the teacher?","Polite: 〜たらどうですか."],["Please let me do ~","〜させてください","Requests & offers","-sasete kudasai","verb causative te-form + ください","自己紹介をさせてください。","Please let me introduce myself.","Common polite phrase for asking permission to do something."],["I have to do ~","〜ないといけない","Obligation & prohibition","-nai to ikenai","verb ない form (drop い) + ないといけない","明日までにレポートを出さないといけない。","I have to submit the report by tomorrow.","Casual: 〜なきゃ / 〜ないと. Formal: 〜なければならない."],["I gotta ~ (casual)","〜なきゃ","Obligation & prohibition","-nakya","verb ない form (drop い) + きゃ","もう行かなきゃ。","I've gotta get going.","Spoken contraction of なければ."],["You don't have to ~","〜なくてもいい","Obligation & prohibition","-nakute mo ii","verb ない form (drop い) + くてもいい","今日は来なくてもいいよ。","You don't have to come today.",""],["You must not ~","〜てはいけない","Obligation & prohibition","-te wa ikenai","verb te-form + はいけない","ここで食べてはいけません。","You must not eat here.","Casual: 〜ちゃだめ / 〜ちゃいけない."],["You should ~ (ought to)","〜べきだ","Obligation & prohibition","-beki da","verb dictionary form + べきだ","もっと運動するべきだ。","You should exercise more.","Stronger than ほうがいい. する can be すべき."],["If / when ~ (general condition)","〜たら","Conditions","-tara","verb past form + ら","時間があったら、遊びに行こう。","If you have time, let's hang out.","Most flexible 'if' and also 'once/when'. Works for past events too."],["If it's the case that ~ / in that case","〜なら","Conditions","-nara","plain form + なら","行くなら、教えて。","If you're going, tell me.","Responds to what the other person just said."],["If ~ (natural result)","〜ば","Conditions","-ba","verb ば-form","毎日練習すれば、上手になる。","If you practise every day, you'll get better.",""],["Whenever / when ~ (natural result)","〜と","Conditions","-to","dictionary form + と","春になると、桜が咲く。","When spring comes, the cherry blossoms bloom.","Result is automatic; can't be used for requests or intentions."],["The more ~, the more ~","〜ば〜ほど","Conditions","-ba ~ hodo","verb ば-form + dictionary form + ほど","練習すればするほど上手になる。","The more you practise, the better you get.",""],["Come to be able to ~ / become ~","〜ようになる","Conditions","-you ni naru","dictionary form + ようになる","日本語が話せるようになった。","I've become able to speak Japanese.","Change over time. Opposite: 〜なくなる."],["In order to do ~","〜ために","Reasons & purpose","-tame ni","verb dictionary form + ために","日本語を勉強するために、日本に来た。","I came to Japan in order to study Japanese.","Same subject for both clauses."],["So that ~ (can/won't happen)","〜ように","Reasons & purpose","-you ni","dictionary/ない form + ように","忘れないように、メモする。","I take notes so I won't forget.","Used with potential or unintended results."],["Because ~ (casual / stronger)","〜から","Reasons & purpose","-kara","plain/polite form + から","眠いから、もう寝る。","I'm sleepy, so I'm going to bed.","Stronger than ので. Can end a sentence: 眠いから。"],["It's because ~","〜からだ","Reasons & purpose","-kara da","plain form + からだ","遅れたのは、電車が止まったからです。","The reason I was late is that the train stopped.",""],["Because of ~ (bad result)","〜のせいで","Reasons & purpose","-no sei de","noun/plain form + せいで","雨のせいで、遅れた。","I was late because of the rain.","Blames something."],["Thanks to ~ (good result)","〜おかげで","Reasons & purpose","-okage de","noun/plain form + おかげで","友達のおかげで、合格できた。","Thanks to my friend, I passed.",""],["Explanatory 'the thing is ~'","〜んです","Reasons & purpose","-n desu","plain form + んです","実は、日本語を勉強しているんです。","Actually, I'm studying Japanese.","Casual: 〜んだ / 〜の?. Softens and explains."],["I'm doing ~ (right now / ongoing state)","〜ている","Trying & doing","-te iru","verb te-form + いる","今、宿題をしている。","I'm doing my homework now.","Also resulting states: 結婚している (is married). Spoken: 〜てる."],["Try doing ~","〜てみる","Trying & doing","-te miru","verb te-form + みる","納豆を食べてみた。","I tried eating natto.","Means 'try it and see'."],["Do ~ in advance / for later","〜ておく","Trying & doing","-te oku","verb te-form + おく","先にレストランを予約しておく。","I'll book the restaurant ahead of time.","Casual: 〜とく."],["Ended up doing ~ / did ~ completely","〜てしまう","Trying & doing","-te shimau","verb te-form + しまう","財布を忘れてしまった。","I ended up forgetting my wallet.","Regret or completion. Casual: 〜ちゃう / 〜ちゃった."],["Has been ~ing / is becoming ~","〜てくる / 〜ていく","Trying & doing","-te kuru / -te iku","verb te-form + くる / いく","日本語が上手になってきた。","My Japanese has been getting better.","くる = change up to now; いく = change from now on."],["Do ~ too much","〜すぎる","Trying & doing","-sugiru","verb stem / adj stem + すぎる","食べすぎた。","I ate too much.","高すぎる = too expensive."],["Easy / hard to ~","〜やすい / 〜にくい","Trying & doing","-yasui / -nikui","verb stem + やすい / にくい","この本は読みやすい。","This book is easy to read.",""],["Start / finish doing ~","〜始める / 〜終わる","Trying & doing","-hajimeru / -owaru","verb stem + 始める / 終わる","この本を読み始めた。","I started reading this book.",""],["I do ~ for you / them","〜てあげる","Giving & receiving","-te ageru","verb te-form + あげる","友達に日本語を教えてあげた。","I taught my friend Japanese.","Can sound condescending to superiors."],["Someone does ~ for me","〜てくれる","Giving & receiving","-te kureru","verb te-form + くれる","友達が手伝ってくれた。","My friend helped me.","Shows gratitude."],["I receive the favor of ~","〜てもらう","Giving & receiving","-te morau","verb te-form + もらう","友達に手伝ってもらった。","I had my friend help me.","Same situation as てくれる but from the receiver's view."],["I want you to do ~","〜てほしい","Giving & receiving","-te hoshii","verb te-form + ほしい","友達に来てほしい。","I want my friend to come.","Wanting *someone else* to do something. Compare with 〜たい."],["When ~","〜とき","Time & sequence","-toki","verb plain form / noun の + とき","日本に来たとき、うれしかった。","I was happy when I came to Japan.","Dictionary form = not yet happened; past form = already happened."],["Before doing ~","〜まえに","Time & sequence","-mae ni","dictionary form + 前に","寝る前に、歯を磨く。","I brush my teeth before sleeping.","Always dictionary form, even for past events."],["After ~","〜あとで","Time & sequence","-ato de","verb past form + あとで","授業のあとで、ご飯を食べる。","I eat after class.",""],["About to / in the middle of ~","〜ところだ","Time & sequence","-tokoro da","verb dictionary / -te iru / -ta form + ところ","今から出かけるところ。","I'm just about to go out.","する+ところ = about to; している+ところ = in the middle of; した+ところ = just finished."],["Just did ~","〜たばかり","Time & sequence","-ta bakari","verb past form + ばかり","日本に来たばかりです。","I just arrived in Japan.",""],["While still ~ / before it changes","〜うちに","Time & sequence","-uchi ni","verb/adj + うちに","若いうちに、いろいろ経験したい。","I want to experience many things while I'm young.",""],["Looks like ~ (appearance)","〜そう","Appearance & hearsay","-sou","verb stem / adj stem + そう","このケーキはおいしそう。","This cake looks delicious.","いい → よさそう; ない → なさそう."],["I heard that ~","〜そうだ","Appearance & hearsay","-sou da","plain form + そうだ","明日は雨が降るそうだ。","I heard it's going to rain tomorrow.","Hearsay. Different form from appearance そう."],["Apparently ~ / seems ~","〜らしい","Appearance & hearsay","-rashii","plain form + らしい","彼は忙しいらしい。","He seems to be busy (I've heard).","Based on information from others."],["Seems like ~ / looks like ~","〜みたい","Appearance & hearsay","-mitai","plain form + みたい","風邪をひいたみたい。","It seems I caught a cold.","Casual version of よう."],["Should be ~ (expectation)","〜はずだ","Appearance & hearsay","-hazu da","plain form + はずだ","彼はもうすぐ来るはずだ。","He should be here soon.","Based on logic or knowledge."],["Probably ~","〜でしょう","Appearance & hearsay","-deshou","plain form + でしょう","明日は晴れるでしょう。","It'll probably be sunny tomorrow.","Casual rising tone: 〜でしょ? = 'right?'"],["B is more ~ than A","AよりBのほうが〜","Comparisons & degree","A yori B no hou ga ~","A + より + B + のほうが + adj","電車よりバスのほうが安い。","The bus is cheaper than the train.",""],["The most ~","一番〜","Comparisons & degree","ichiban ~","一番 + adj / verb","日本料理で何が一番好きですか。","Which Japanese food do you like the most?",""],["Not as ~ as ~","〜ほど〜ない","Comparisons & degree","-hodo ~ nai","noun + ほど + negative adj","去年ほど忙しくない。","I'm not as busy as last year.",""],["About ~ (amount)","〜くらい / 〜ぐらい","Comparisons & degree","-kurai / -gurai","number/noun + くらい","毎日二時間ぐらい勉強する。","I study about two hours every day.",""],["Only ~ / nothing but ~","〜しか〜ない","Comparisons & degree","-shika ~ nai","noun + しか + negative","百円しかない。","I only have 100 yen.","Always with a negative verb; implies 'not enough'."],["Do nothing but ~ / always ~","〜ばかり","Comparisons & degree","-bakari","noun / te-form + ばかり","ゲームばかりしている。","All I do is play games.","Often a mild complaint."],["I intend to ~","〜つもり","Feelings & wishes","-tsumori","dictionary / ない form + つもり","来年、日本に戻るつもり。","I plan to return to Japan next year.","Firm personal intention. 予定 = scheduled plan."],["I hope ~ / it would be nice if ~","〜たらいいな","Feelings & wishes","-tara ii na","verb past form + らいいな","また日本に住めたらいいな。","I hope I can live in Japan again.","Wish. Add なあ for more feeling."],["I should have ~","〜ばよかった","Feelings & wishes","-ba yokatta","verb ば-form + よかった","もっと勉強すればよかった。","I should have studied more.","Regret."],["Glad that I ~","〜てよかった","Feelings & wishes","-te yokatta","verb te-form + よかった","会えてよかった。","I'm glad we could meet.",""],["I wonder ~","〜かな","Feelings & wishes","-kana","plain form + かな","明日、晴れるかな。","I wonder if it'll be sunny tomorrow.","Casual, talking to yourself."],["Isn't it ~? / Right? (seeking agreement)","〜よね","Casual speech","-yo ne","plain form + よね","明日テストだよね?","The test is tomorrow, right?","よ asserts, ね confirms."],["Quotation / I heard (casual)","〜って","Casual speech","-tte","plain form + って","先生が明日休みだって。","The teacher said tomorrow is off.","Casual versions of と言う and そうだ."],["What was ~ again?","〜っけ","Casual speech","-kke","plain form + っけ","今日、何曜日だっけ?","What day is it today again?","Trying to remember something."],["Don't you think? / Isn't it ~?","〜じゃない?","Casual speech","-janai","plain form + じゃない?","これ、おいしいじゃない?","Isn't this tasty?","Rising tone = seeking agreement. Spoken variant: 〜じゃん."],["Whether ~ or not","〜かどうか","Asking & quoting","-ka dou ka","plain form + かどうか","行けるかどうかわからない。","I don't know whether I can go.",""],["Please tell me ~ (embedded question)","〜か教えてください","Asking & quoting","-ka oshiete kudasai","plain form + か + 教えてください","駅がどこか教えてください。","Please tell me where the station is.","Drop だ before か (どこ**か**, not どこだか)."],["Someone said that ~","〜と言う","Asking & quoting","-to iu","plain form + と言う","先生は「明日休み」と言った。","The teacher said tomorrow is a day off.","Also: 〜と言っていた."],["A thing / person called ~","〜という","Asking & quoting","-to iu","noun + という + noun","田中さんという人に会った。","I met a person called Tanaka.",""],["About ~ (topic)","〜について","Asking & quoting","-ni tsuite","noun + について","日本の文化について話したい。","I want to talk about Japanese culture.",""]]
   }
 }
+
