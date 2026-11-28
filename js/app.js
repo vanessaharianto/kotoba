@@ -48,6 +48,10 @@
   let hintSheets = [];      // tabs whose name starts with "Hint"
   let currentSheetName = '';
   let sheetCandidates = []; // every usable tab from the uploaded file
+  const PERSONAL_DECKS_KEY='kotoba-personal-decks-v1';
+  let personalDecks=[];
+  let pendingPersonalImport=[];
+  try{personalDecks=JSON.parse(localStorage.getItem(PERSONAL_DECKS_KEY)||'[]');if(!Array.isArray(personalDecks))personalDecks=[];personalDecks=personalDecks.filter(deck=>deck&&typeof deck.name==='string'&&Array.isArray(deck.cards));}catch(e){personalDecks=[];}
   let dictionaryItems=[];
   let dictionaryLimit=60;
   let dictionaryQuery='';
@@ -60,6 +64,9 @@
   let queue = [];         // indices into filteredCards for this session
   let filteredCards = [];
   let pos = 0;
+  let cardHistory = [];
+  let historyPos = -1;
+  let displayedCardIndex = null;
   let knownCount = 0;
   let sessionTotal = 0;
   let readingStories = [];
@@ -104,13 +111,28 @@
   const REVIEW_KEY='kotoba-spaced-review-v1';
   let reviewProgress={};
   let reviewSessionKeys=[];
-  try{reviewProgress=JSON.parse(localStorage.getItem(REVIEW_KEY)||'{}');if(!reviewProgress||typeof reviewProgress!=='object')reviewProgress={};let migrated=false;Object.keys(reviewProgress).forEach(key=>{const item=reviewProgress[key];if(key.startsWith('kanji:')){delete reviewProgress[key];migrated=true;}else if(item&&item.lapses>0&&item.intervalDays===0&&item.dueAt>Date.now()){item.dueAt=Date.now();migrated=true;}});if(migrated)localStorage.setItem(REVIEW_KEY,JSON.stringify(reviewProgress));}catch(e){}
+  try{reviewProgress=JSON.parse(localStorage.getItem(REVIEW_KEY)||'{}');if(!reviewProgress||typeof reviewProgress!=='object')reviewProgress={};let migrated=false;Object.keys(reviewProgress).forEach(key=>{if(key.startsWith('kanji:')){delete reviewProgress[key];migrated=true;}});if(migrated)localStorage.setItem(REVIEW_KEY,JSON.stringify(reviewProgress));}catch(e){}
   function saveReviewProgress(){try{localStorage.setItem(REVIEW_KEY,JSON.stringify(reviewProgress));}catch(e){}}
   function cardReviewKey(card){return `word:${card.kanji||card.front||''}|${card.furigana||''}|${card.meaning||''}`;}
   function isDue(key){const item=reviewProgress[key];return !!item&&Number(item.dueAt||0)<=Date.now();}
-  function recordReview(key,correct){const prior=reviewProgress[key]||{repetitions:0,intervalDays:0};const repetitions=correct?(prior.repetitions||0)+1:0;const intervalDays=correct?(repetitions===1?1:repetitions===2?3:Math.min(60,Math.max(1,(prior.intervalDays||3)*2))):0;reviewProgress[key]={repetitions,intervalDays,lapses:(prior.lapses||0)+(correct?0:1),lastReviewed:Date.now(),dueAt:Date.now()+(correct?intervalDays*86400000:0)};saveReviewProgress();}
-  function dueWordCards(cards=sheetCandidates.flatMap(deck=>deck.cards)){const seen=new Set();return cards.filter(card=>{const key=cardReviewKey(card);if(seen.has(key)||!isDue(key))return false;seen.add(key);return true;});}
-  function updateReviewSummary(){const words=dueWordCards().length;const summary=document.getElementById('review-summary');if(summary)summary.textContent=words?`${words} word${words===1?'':'s'} ready for review.`:'Words you miss in flashcards will appear here when they are ready to review.';const wb=document.getElementById('review-words-button');if(wb){wb.textContent=`Review due words (${words})`;wb.disabled=words===0;}}
+  function recordReview(key,grade){
+    const prior=reviewProgress[key]||{repetitions:0,intervalDays:0,lapses:0};
+    const repetitions=Number(prior.repetitions)||0;
+    let nextRepetitions=repetitions,intervalDays=Number(prior.intervalDays)||0,delayMs;
+    if(grade==='again'){
+      nextRepetitions=0;intervalDays=0;delayMs=10*60*1000;
+    }else if(grade==='hard'){
+      intervalDays=intervalDays?Math.min(60,Math.max(1,intervalDays*1.2)):1/24;
+      delayMs=intervalDays*86400000;
+    }else if(grade==='easy'){
+      nextRepetitions=repetitions+1;intervalDays=repetitions===0?4:Math.min(60,Math.max(4,intervalDays*2));delayMs=intervalDays*86400000;
+    }else{
+      nextRepetitions=repetitions+1;intervalDays=nextRepetitions===1?1:nextRepetitions===2?3:Math.min(60,Math.max(1,intervalDays*2));delayMs=intervalDays*86400000;
+    }
+    reviewProgress[key]={repetitions:nextRepetitions,intervalDays,lapses:(prior.lapses||0)+(grade==='again'?1:0),lastReviewed:Date.now(),dueAt:Date.now()+delayMs};saveReviewProgress();
+  }
+  function dueWordCards(cards=[...sheetCandidates.flatMap(deck=>deck.cards),...kanaDecks.flatMap(deck=>deck.cards)]){const seen=new Set();return cards.filter(card=>{const key=cardReviewKey(card);if(seen.has(key)||!isDue(key))return false;seen.add(key);return true;});}
+  function updateReviewSummary(){const cards=dueWordCards().length;const summary=document.getElementById('review-summary');if(summary)summary.textContent=cards?`${cards} card${cards===1?'':'s'} ready for review.`:'Cards you rate Again or Hard will return soon; Good and Easy cards come back later.';const wb=document.getElementById('review-words-button');if(wb){wb.textContent=`Review due cards (${cards})`;wb.disabled=cards===0;}}
   function startDueWordReview(){const cards=dueWordCards();if(!cards.length){updateReviewSummary();return;}allCards=cards;currentSheetName='Due word review';reviewSessionKeys=cards.map(cardReviewKey);startStudy();}
 
   try{ showFurigana = localStorage.getItem('kotoba-show-furigana-v1') !== 'false'; }catch(e){}
@@ -134,6 +156,7 @@
   fileInput.addEventListener('change', e=>{
     const f = e.target.files[0];
     if(f) handleFile(f);
+    e.target.value='';
   });
   document.getElementById('daily-encouragement').addEventListener('click',()=>{
     const english=document.getElementById('encouragement-english');const button=document.getElementById('daily-encouragement');
@@ -292,10 +315,10 @@
       const found = headerCols.find(h => test(h.norm));
       return found ? found.c : null;
     };
-    const cKanji = findCol(h => h.includes('kanji') || h.includes('japanese') || h === 'verb');
+    const cKanji = findCol(h => h.includes('kanji') || h.includes('japanese') || h === 'word' || h === 'front' || h === 'expression' || h === 'verb' || h === 'prompt');
     const cFurigana = findCol(h => h.includes('furigana') || h.includes('kana') || h.includes('reading'));
     const cRomaji = findCol(h => h.includes('romaji'));
-    const cMeaning = findCol(h => h.includes('meaning') || h.includes('english'));
+    const cMeaning = findCol(h => h.includes('meaning') || h.includes('english') || h.includes('translation') || h.includes('definition') || h === 'answer' || h === 'back');
     const cGroup = findCol(h => h.includes('group') || h.includes('category'));
     if(cKanji == null && cFurigana == null) return null;
 
@@ -556,11 +579,12 @@
     const groups=[
       {title:'JLPT vocabulary',description:'Study words by JLPT level, from N5 through N1.',matches:c=>/^N[1-5]$/.test(c.name),sort:(a,b)=>Number(b.name.slice(1))-Number(a.name.slice(1))},
       {title:'Conjugation practice',description:'Verb and adjective decks with dedicated word-form drills.',matches:c=>['Godan - Verb','Ichidan - Verb','Irregular - Verb','い-Adjectives','な-Adjectives'].includes(c.name)},
-      {title:'Topic vocabulary',description:'Focused vocabulary sets for specific interests and situations.',matches:c=>!/^N[1-5]$/.test(c.name)&&!['Godan - Verb','Ichidan - Verb','Irregular - Verb','い-Adjectives','な-Adjectives','Trans-Intrans Pairs','Adverbs','Pronouns','Counters','Expressions & Grammar','Particles'].includes(c.name)},
+      {title:'Grammar patterns',description:'Recall a useful Japanese pattern from its meaning, then review its formation and examples.',matches:c=>c.name==='Japanese Patterns'},
+      {title:'Topic vocabulary',description:'Focused vocabulary sets for specific interests and situations.',matches:c=>!/^N[1-5]$/.test(c.name)&&!['Godan - Verb','Ichidan - Verb','Irregular - Verb','い-Adjectives','な-Adjectives','Trans-Intrans Pairs','Adverbs','Pronouns','Counters','Expressions & Grammar','Particles','Japanese Patterns'].includes(c.name)},
       {title:'Quick reference',description:'Useful word categories, pairs, and grammar building blocks.',matches:c=>['Trans-Intrans Pairs','Adverbs','Pronouns','Counters','Expressions & Grammar','Particles'].includes(c.name)}
     ];
     groups.forEach(group=>{
-      const decks=sheetCandidates.filter(group.matches);
+      const decks=sheetCandidates.filter(c=>!c.isPersonal&&group.matches(c));
       if(!decks.length)return;
       if(group.sort)decks.sort(group.sort);
       const section=document.createElement('section');section.className='deck-category';
@@ -572,7 +596,7 @@
       decks.forEach(c=>{
         const article=document.createElement('article');article.className='deck-card';
         const eyebrow=document.createElement('span');eyebrow.className='level-tag';
-        eyebrow.textContent=/^N[1-5]$/.test(c.name)?'JLPT '+c.name:group.title==='Conjugation practice'?'Form practice':group.title==='Quick reference'?'Reference':'Topic deck';
+        eyebrow.textContent=/^N[1-5]$/.test(c.name)?'JLPT '+c.name:group.title==='Conjugation practice'?'Form practice':group.title==='Grammar patterns'?'Grammar practice':group.title==='Quick reference'?'Reference':'Topic deck';
         const cardTitle=document.createElement('h3');cardTitle.textContent=c.name;
         const count=document.createElement('p');count.textContent=c.cards.length.toLocaleString()+' cards';
         const button=document.createElement('button');button.className='deck-start';button.type='button';button.textContent='Study this deck →';
@@ -594,6 +618,32 @@
         article.append(eyebrow,title,count,button);kanaList.appendChild(article);
       });
     }
+    renderPersonalDecks();
+  }
+
+  function renderPersonalDecks(){
+    const root=document.getElementById('personal-deck-list');if(!root)return;
+    root.replaceChildren();
+    if(!personalDecks.length){const empty=document.createElement('p');empty.className='personal-deck-empty';empty.textContent='Your imported decks will appear here.';root.appendChild(empty);return;}
+    personalDecks.forEach(deck=>{
+      const article=document.createElement('article');article.className='deck-card personal-deck-card';
+      const eyebrow=document.createElement('span');eyebrow.className='level-tag';eyebrow.textContent='Your deck';
+      const title=document.createElement('h3');title.textContent=deck.name;
+      const count=document.createElement('p');count.textContent=`${deck.cards.length.toLocaleString()} cards`;
+      const actions=document.createElement('div');actions.className='personal-deck-card-actions';
+      const study=document.createElement('button');study.className='deck-start';study.type='button';study.textContent='Study this deck →';
+      study.addEventListener('click',()=>{allCards=deck.cards;currentSheetName=deck.name;startStudy();});
+      const remove=document.createElement('button');remove.className='text-link';remove.type='button';remove.textContent='Remove deck';
+      remove.addEventListener('click',()=>{
+        if(!window.confirm(`Remove “${deck.name}” from this browser?`))return;
+        personalDecks=personalDecks.filter(item=>item.id!==deck.id);
+        try{localStorage.setItem(PERSONAL_DECKS_KEY,JSON.stringify(personalDecks));}catch(e){}
+        sheetCandidates=sheetCandidates.filter(item=>item.personalId!==deck.id);
+        renderPersonalDecks();renderDeckPicker();renderHome();renderKanjiPicker();renderDictionary();
+        document.getElementById('personal-deck-status').textContent=`Removed “${deck.name}”.`;
+      });
+      actions.append(study,remove);article.append(eyebrow,title,count,actions);root.appendChild(article);
+    });
   }
 
   function buildDictionaryItems(){
@@ -1344,7 +1394,7 @@
       showError("Couldn't find a usable sheet. Make sure a header row has columns like Kanji, Furigana, Romaji, Meaning, Group, with data below it.");
       return;
     }
-    sheetCandidates = candidates;
+    sheetCandidates = options.custom ? candidates : candidates.concat(personalDecks.map(deck=>({...deck,personalId:deck.id,isPersonal:true})));
     dictionaryItems=[];
     window.__lastDebug = candidates.map(c => ({sheet:c.name, ...c.debug}));
     document.getElementById('built-in-loading').style.display='none';
@@ -1380,18 +1430,68 @@
 
   function handleFile(file){
     clearError();
-    const reader = new FileReader();
-    reader.onload = function(e){
+    const reader=new FileReader();
+    reader.onload=function(event){
       try{
-        const data = new Uint8Array(e.target.result);
-        loadWorkbook(XLSX.read(data, {type:'array'}), {custom:true});
-      }catch(err){
-        showError("Couldn't read that file. Please upload a valid .xlsx, .xls, or .csv export.");
-      }
+        const workbook=XLSX.read(new Uint8Array(event.target.result),{type:'array'});
+        const imported=[];
+        workbook.SheetNames.forEach(sheetName=>{
+          if(/^\s*hints?(\b|[^a-z])/i.test(sheetName))return;
+          const result=cardsFromSheet(workbook.Sheets[sheetName]);if(!result)return;
+          const cards=result.cards.filter(card=>card.furigana&&card.meaning).map(card=>({...card,front:card.kanji||card.furigana}));
+          if(cards.length)imported.push({sheetName,cards});
+        });
+        if(!imported.length){showError('No complete cards found. Add a header row with Japanese, Furigana or Reading, and Meaning or Translation.');return;}
+        pendingPersonalImport=imported;
+        const fileBase=file.name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ').trim()||'My Japanese words';
+        const nameInput=document.getElementById('personal-deck-name');nameInput.value=fileBase;nameInput.dataset.sheetCount=String(imported.length);
+        const total=imported.reduce((sum,deck)=>sum+deck.cards.length,0);
+        document.getElementById('personal-import-summary').textContent=`Found ${total.toLocaleString()} complete cards${imported.length>1?` across ${imported.length} sheets`:' in this file'}. Cards missing a reading or meaning were left out.`;
+        const samples=document.getElementById('personal-import-samples');samples.replaceChildren();
+        imported.forEach(deck=>{
+          const section=document.createElement('div');section.className='personal-import-sheet';
+          const heading=document.createElement('strong');heading.textContent=imported.length>1?`${deck.sheetName} · ${deck.cards.length} cards`:`Preview · ${deck.cards.length} cards`;
+          section.appendChild(heading);
+          deck.cards.slice(0,3).forEach(card=>{
+            const row=document.createElement('div');row.className='personal-import-row';
+            const japanese=document.createElement('span');japanese.lang='ja';japanese.textContent=`${card.kanji||card.front}${card.furigana&&card.furigana!==card.kanji?`（${card.furigana}）`:''}`;
+            const meaning=document.createElement('span');meaning.textContent=card.meaning;
+            row.append(japanese,meaning);section.appendChild(row);
+          });
+          samples.appendChild(section);
+        });
+        document.getElementById('personal-import-preview').hidden=false;
+        document.getElementById('personal-deck-status').textContent='Review the preview, then save your deck.';
+      }catch(error){showError("Couldn't read that file. Please choose a valid Excel, CSV, or tab-separated text export.");}
     };
-    reader.onerror = function(){ showError('There was a problem reading the file.'); };
+    reader.onerror=function(){showError('There was a problem reading the file.');};
     reader.readAsArrayBuffer(file);
   }
+
+  function closePersonalImport(){
+    pendingPersonalImport=[];document.getElementById('personal-import-preview').hidden=true;
+    document.getElementById('file-input').value='';clearError();
+  }
+  document.getElementById('cancel-personal-import').addEventListener('click',closePersonalImport);
+  document.getElementById('save-personal-deck').addEventListener('click',()=>{
+    const baseName=document.getElementById('personal-deck-name').value.trim();
+    if(!baseName){showError('Give your deck a name before saving.');return;}
+    if(!pendingPersonalImport.length)return;
+    const multiple=pendingPersonalImport.length>1;
+    const additions=pendingPersonalImport.map((deck,index)=>({
+      id:`custom-${Date.now()}-${Math.random().toString(36).slice(2,8)}-${index}`,
+      name:multiple?`${baseName} — ${deck.sheetName}`:baseName,
+      cards:deck.cards,createdAt:Date.now()
+    }));
+    const next=[...personalDecks,...additions];
+    try{localStorage.setItem(PERSONAL_DECKS_KEY,JSON.stringify(next));}
+    catch(error){showError('This browser could not save the deck. Try importing a smaller file or remove a deck you no longer need.');return;}
+    personalDecks=next;
+    sheetCandidates=sheetCandidates.filter(deck=>!deck.isPersonal).concat(personalDecks.map(deck=>({...deck,personalId:deck.id,isPersonal:true})));
+    dictionaryItems=[];rebuildKanjiTargets();renderDeckPicker();renderHome();renderKanjiPicker();renderDictionary();
+    document.getElementById('personal-deck-status').textContent=`Saved ${additions.length===1?`“${additions[0].name}”`:`${additions.length} decks`} on this device.`;
+    closePersonalImport();
+  });
 
   function startStudy(){
     isKanaDeck=allCards.length>0&&allCards.every(card=>card.isKana);
@@ -1413,19 +1513,19 @@
   function buildGroupChips(){
     const groups = ['All', ...Array.from(new Set(allCards.map(c=>c.group))).sort()];
     const el = document.getElementById('groups');
-    el.innerHTML = '';
+    el.replaceChildren();
     groups.forEach(g=>{
-      const btn = document.createElement('button');
-      btn.className = 'chip' + (g===activeGroup ? ' active' : '');
-      btn.textContent = g === 'All' ? `All (${allCards.length})` : `${g} (${allCards.filter(c=>c.group===g).length})`;
-      btn.onclick = ()=> setGroup(g);
-      el.appendChild(btn);
+      const option = document.createElement('option');
+      option.value=g;
+      option.textContent = g === 'All' ? `All groups (${allCards.length})` : `${g} (${allCards.filter(c=>c.group===g).length})`;
+      option.selected=g===activeGroup;
+      el.appendChild(option);
     });
   }
 
   // ---------- Conjugation drill ----------
   // A "form" column is any extra column that isn't descriptive info like Type or Notes.
-  const NOT_A_FORM = /type|note|example|speech|recognition|active|source|group/i;
+  const NOT_A_FORM = /type|note|example|speech|recognition|active|source|group|formation|pronunciation/i;
   function formsFor(c){
     return (c.extras || []).filter(x => !NOT_A_FORM.test(x.label));
   }
@@ -1606,14 +1706,17 @@
 
   // ---------- Settings (saved in this browser) ----------
   const SET_KEY = 'kotoba-settings-v1';
-  let settings = { disabled: null, showReading: true, showFormLabel: true, hintAfter: 3 };
+  let settings = { disabled: null, showReading: true, showFormLabel: true, hintAfter: 3, flipKey: 'Space', showReviewTip: true };
+  let waitingForFlipKey = false;
   try{
     const rawS = localStorage.getItem(SET_KEY);
     if(rawS){
       const st = JSON.parse(rawS);
       settings = { disabled: Array.isArray(st.disabled) ? st.disabled : null, showReading: st.showReading !== false,
                    showFormLabel: st.showFormLabel !== false,
-                   hintAfter: Math.max(1, Math.min(10, parseInt(st.hintAfter) || 3)) };
+                   hintAfter: Math.max(1, Math.min(10, parseInt(st.hintAfter) || 3)),
+                   flipKey: typeof st.flipKey === 'string' && st.flipKey ? st.flipKey : 'Space',
+                   showReviewTip: st.showReviewTip !== false };
     }
   }catch(e){ /* settings just last for this visit */ }
   HINT_AFTER = settings.hintAfter;
@@ -1669,10 +1772,22 @@
     document.querySelectorAll('#set-forms [data-weak]').forEach(el => { el.style.display = missCount(el.dataset.weak) >= HINT_AFTER ? 'inline' : 'none'; });
     const on = formLabels.filter(isFormOn).length;
     const sum = document.getElementById('settings-summary');
-    if(sum) sum.textContent = on + ' of ' + formLabels.length + ' forms';
+    const flipLabel=keyLabel(settings.flipKey);
+    if(sum) sum.textContent = formLabels.length ? `${on} of ${formLabels.length} forms · Flip ${flipLabel}` : `Flip ${flipLabel}`;
     document.getElementById('opt-reading').checked = settings.showReading;
     document.getElementById('opt-form-label').checked = settings.showFormLabel;
     document.getElementById('opt-hint').value = settings.hintAfter;
+    document.getElementById('flip-key-display').textContent=flipLabel;
+    document.getElementById('flip-key-change').textContent=waitingForFlipKey?'Press a key…':'Choose a key';
+    document.getElementById('flip-hint').textContent=`tap or press ${flipLabel} to reveal`;
+    document.getElementById('card').setAttribute('aria-label',`Flashcard. Press ${flipLabel} to reveal the other side.`);
+  }
+  function keyLabel(code){
+    if(code==='Space')return 'Space';
+    if(/^Key[A-Z]$/.test(code))return code.slice(3);
+    if(/^Digit[0-9]$/.test(code))return code.slice(5);
+    if(code.startsWith('Numpad'))return `Num ${code.slice(6)}`;
+    return code.replace(/(Left|Right)$/,'').replace(/([A-Z])/g,' $1').trim();
   }
   function applySettings(){
     if(!filteredCards.length && mode !== 'drill') return;
@@ -1928,8 +2043,9 @@
     const hasHints = hintSheetsFor(currentSheetName).length > 0;
     document.getElementById('cheat-btn').style.display = hasHints ? 'inline-block' : 'none';
     document.getElementById('tools-row').style.display = (formLabels.length || hasHints) ? 'flex' : 'none';
-    document.getElementById('settings-row').style.display = formLabels.length ? 'block' : 'none';
-    if(!formLabels.length) document.getElementById('settings').style.display = 'none';
+    document.getElementById('settings-row').style.display = 'block';
+    document.getElementById('form-settings-section').style.display = formLabels.length ? 'block' : 'none';
+    document.getElementById('drill-settings-section').style.display = formLabels.length ? 'block' : 'none';
     if(!hasHints) document.getElementById('cheat').style.display = 'none';
     else if(document.getElementById('cheat').style.display === 'block') renderCheat();
     const sw = document.getElementById('mode-switch');
@@ -1946,7 +2062,7 @@
     document.getElementById('d-tag').textContent = c.group;
     document.getElementById('d-idx').textContent = (pos+1) + ' / ' + queue.length;
     document.getElementById('d-word').textContent = c.front;
-    document.getElementById('d-reading').textContent = (c.kanji && c.furigana && settings.showReading) ? c.furigana : '';
+    document.getElementById('d-reading').textContent = settings.showReading ? furiganaToShow(c) : '';
     document.getElementById('d-meaning').textContent = c.meaning || '';
     const pr = document.getElementById('d-prompt');
     setDrillPrompt(pr, pick.label);
@@ -1997,7 +2113,7 @@
     ex.innerHTML = '';
     const shownR = shownExtras(c);
     ex.classList.toggle('dense', shownR.length > 40);
-    document.getElementById('d-reading').textContent = (c.kanji && c.furigana) ? c.furigana : '';
+    document.getElementById('d-reading').textContent = furiganaToShow(c);
     shownR.forEach(x => {
       const d = document.createElement('div');
       d.className = 'extra' + (x.value.length > 14 ? ' wide' : '') + (x === drill.pick ? ' hit' : '');
@@ -2078,6 +2194,7 @@
     mode = b.dataset.mode;
     setGroup(activeGroup);
   });
+  document.getElementById('groups').addEventListener('change',e=>setGroup(e.target.value));
 
   function shuffle(arr){
     const a = arr.slice();
@@ -2094,20 +2211,30 @@
     if(mode === 'drill') filteredCards = filteredCards.filter(c => eligibleForms(c).length > 0);
     queue = shuffle(filteredCards.map((_,i)=>i));
     pos = 0;
+    cardHistory = [];
+    historyPos = -1;
+    displayedCardIndex = null;
     knownCount = 0;
     sessionTotal = filteredCards.length;
     buildGroupChips();
     document.getElementById('done-screen').style.display = 'none';
     document.getElementById('stage').style.display = mode==='cards' ? 'flex' : 'none';
+    document.getElementById('card-navigation').style.display = mode==='cards' ? 'flex' : 'none';
     document.getElementById('controls').style.display = mode==='cards' ? 'flex' : 'none';
+    document.getElementById('grade-help').hidden = mode!=='cards'||!settings.showReviewTip;
     document.getElementById('drill').style.display = mode==='drill' ? 'flex' : 'none';
     updateModeUI();
     renderCard();
   }
 
+  function furiganaToShow(card){
+    const kanji=String(card.kanji||''),reading=String(card.furigana||'');
+    return reading&&kanji!==reading&&/[\u3400-\u4DBF\u4E00-\u9FFF々]/.test(kanji)?reading:'';
+  }
   function renderCard(){
     const card = document.getElementById('card');
     card.classList.remove('flipped');
+    setGradeButtonsEnabled(queue.includes(displayedCardIndex));
     const emptyMsg = document.getElementById('drill-empty');
     emptyMsg.style.display = 'none';
     if(mode === 'drill' && filteredCards.length === 0){
@@ -2115,20 +2242,27 @@
       emptyMsg.style.display = 'block';
       return;
     }
-    if(pos >= queue.length){
+    if(!queue.length){
       showDone();
       return;
     }
-    const c = filteredCards[queue[pos]];
+    if(displayedCardIndex===null){displayedCardIndex=queue[pos];cardHistory=[displayedCardIndex];historyPos=0;}
+    const pendingPos=queue.indexOf(displayedCardIndex);
+    setGradeButtonsEnabled(pendingPos>=0);
+    if(pendingPos>=0)pos=pendingPos;
+    const c = filteredCards[displayedCardIndex];
     if(mode === 'drill'){ renderDrill(c); return; }
-    document.getElementById('front-kanji').textContent = c.front;
-    document.getElementById('front-furigana').textContent = (c.kanji && c.furigana) ? c.furigana : '';
+    const frontKanji=document.getElementById('front-kanji');
+    frontKanji.classList.toggle('grammar-prompt',currentSheetName==='Japanese Patterns');
+    frontKanji.textContent = c.front;
+    const visibleFurigana=furiganaToShow(c);
+    document.getElementById('front-furigana').textContent = visibleFurigana;
     const kanaSpeak=document.getElementById('kana-speak');
     kanaSpeak.style.display=c.isKana?'inline-flex':'none';
     kanaSpeak.setAttribute('aria-label',`Hear ${c.front}`);
     kanaSpeak.disabled=!(window.speechSynthesis&&window.SpeechSynthesisUtterance);
     kanaSpeak.title=kanaSpeak.disabled?'Japanese text-to-speech is not available in this browser':'Play Japanese pronunciation';
-    document.getElementById('back-furigana').textContent = c.furigana || (c.kanji ? '' : '');
+    document.getElementById('back-furigana').textContent = visibleFurigana;
     document.getElementById('back-romaji').textContent = c.romaji || '';
     document.getElementById('back-meaning').textContent = c.isKana ? '' : (c.meaning || '—');
     const extrasEl = document.getElementById('back-extras');
@@ -2147,27 +2281,88 @@
     extrasEl.classList.toggle('dense', shownC.length > 40);
     document.getElementById('tag-front').textContent = c.group;
     document.getElementById('tag-back').textContent = c.group;
-    document.getElementById('idx-front').textContent = (pos+1) + ' / ' + queue.length;
-    document.getElementById('idx-back').textContent = (pos+1) + ' / ' + queue.length;
+    const cardPosition=pendingPos>=0 ? `${pendingPos+1} / ${queue.length}` : 'Reviewed';
+    document.getElementById('idx-front').textContent = cardPosition;
+    document.getElementById('idx-back').textContent = cardPosition;
 
-    document.getElementById('progress-label').textContent = (pos) + ' / ' + sessionTotal;
-    document.getElementById('known-label').textContent = knownCount + ' known';
-    document.getElementById('progress-fill').style.width = (sessionTotal ? (pos/sessionTotal*100) : 0) + '%';
+    document.getElementById('progress-label').textContent = knownCount + ' / ' + sessionTotal;
+    document.getElementById('known-label').textContent = knownCount + ' rated';
+    document.getElementById('progress-fill').style.width = (sessionTotal ? (knownCount/sessionTotal*100) : 0) + '%';
+  }
+
+  function setGradeButtonsEnabled(enabled){document.querySelectorAll('#controls [data-grade]').forEach(button=>{button.disabled=!enabled;});}
+  function flipStudyCard(){
+    const card=document.getElementById('card');
+    card.classList.toggle('flipped');
+    setGradeButtonsEnabled(queue.includes(displayedCardIndex));
+  }
+  function gradeCurrentCard(grade){
+    const cardIndex=displayedCardIndex,queuePos=queue.indexOf(cardIndex),card=filteredCards[cardIndex];
+    if(queuePos<0)return;
+    if(!card)return;
+    recordReview(cardReviewKey(card),grade);
+    queue.splice(queuePos,1);
+    pos=queuePos;
+    if(grade==='again'||grade==='hard'){
+      const waitFor=grade==='again'?2:5;
+      const insertAt=pos+waitFor;
+      if(insertAt>=queue.length){queue.push(cardIndex);pos=0;}
+      else queue.splice(insertAt,0,cardIndex);
+    }else{knownCount++;if(pos>=queue.length)pos=0;}
+    displayedCardIndex=queue.length?queue[pos]:null;
+    if(displayedCardIndex!==null)rememberCardVisit(displayedCardIndex);
+    updateReviewSummary();
+    renderCard();
+    if(queue.length)document.getElementById('card').focus({preventScroll:true});
   }
 
   function showDone(){
     document.getElementById('stage').style.display = 'none';
+    document.getElementById('card-navigation').style.display = 'none';
     document.getElementById('controls').style.display = 'none';
+    document.getElementById('grade-help').hidden = true;
     document.getElementById('drill').style.display = 'none';
     document.getElementById('done-screen').style.display = 'block';
     document.getElementById('done-summary').textContent =
-      `You reviewed ${sessionTotal} card${sessionTotal===1?'':'s'} — ${knownCount} marked as known.`;
+      `You rated all ${sessionTotal} card${sessionTotal===1?'':'s'}. Cards marked Again or Hard returned during the session.`;
     document.getElementById('progress-fill').style.width = '100%';
     document.getElementById('progress-label').textContent = sessionTotal + ' / ' + sessionTotal;
   }
 
   document.getElementById('card').addEventListener('click', ()=>{
-    document.getElementById('card').classList.toggle('flipped');
+    document.getElementById('card').focus({preventScroll:true});
+    flipStudyCard();
+  });
+  function moveStudyCard(offset){
+    if(!queue.length)return;
+    const targetHistory=historyPos+offset;
+    if(targetHistory>=0&&targetHistory<cardHistory.length){
+      historyPos=targetHistory;
+      displayedCardIndex=cardHistory[historyPos];
+      const pendingPos=queue.indexOf(displayedCardIndex);
+      if(pendingPos>=0)pos=pendingPos;
+    }else if(offset>0){
+      const currentQueuePos=queue.indexOf(displayedCardIndex);
+      pos=currentQueuePos>=0?(currentQueuePos+1)%queue.length:(pos%queue.length);
+      displayedCardIndex=queue[pos];
+      rememberCardVisit(displayedCardIndex);
+    }
+    renderCard();
+    document.getElementById('card').focus({preventScroll:true});
+  }
+  function rememberCardVisit(cardIndex){
+    if(historyPos<cardHistory.length-1)cardHistory=cardHistory.slice(0,historyPos+1);
+    cardHistory.push(cardIndex);
+    historyPos=cardHistory.length-1;
+  }
+  document.getElementById('prev-btn').addEventListener('click',()=>moveStudyCard(-1));
+  function nextStudyCard(){
+    if(queue.includes(displayedCardIndex))gradeCurrentCard('easy');
+    else moveStudyCard(1);
+  }
+  document.getElementById('next-btn').addEventListener('click',nextStudyCard);
+  document.getElementById('grade-help-dismiss').addEventListener('click',()=>{
+    settings.showReviewTip=false;saveSettings();document.getElementById('grade-help').hidden=true;
   });
   document.getElementById('kana-speak').addEventListener('click',(event)=>{
     event.stopPropagation();
@@ -2183,26 +2378,7 @@
     utterance.onend=clear;utterance.onerror=clear;
     window.speechSynthesis.speak(utterance);
   });
-  document.getElementById('prev-btn').addEventListener('click', ()=>{
-    if(pos>0){ pos--; renderCard(); }
-  });
-  document.getElementById('next-btn').addEventListener('click', ()=>{
-    if(pos < queue.length){ pos++; renderCard(); }
-  });
-  document.getElementById('know-btn').addEventListener('click', ()=>{
-    const current=filteredCards[queue[pos]];if(current&&!current.isKana)recordReview(cardReviewKey(current),true);updateReviewSummary();
-    knownCount++;
-    pos++;
-    renderCard();
-  });
-  document.getElementById('again-btn').addEventListener('click', ()=>{
-    const current=filteredCards[queue[pos]];if(current&&!current.isKana)recordReview(cardReviewKey(current),false);updateReviewSummary();
-    // move current card to the back of the queue for another pass
-    const cur = queue[pos];
-    queue.splice(pos,1);
-    queue.push(cur);
-    renderCard();
-  });
+  document.querySelectorAll('#controls [data-grade]').forEach(button=>button.addEventListener('click',()=>gradeCurrentCard(button.dataset.grade)));
   document.getElementById('restart-btn').addEventListener('click', ()=> setGroup(activeGroup));
   function goToTabs(){
     deckCount.textContent = '';
@@ -2224,7 +2400,7 @@
   document.getElementById('opt-reading').addEventListener('change', (e)=>{
     settings.showReading = e.target.checked; saveSettings();
     if(mode === 'drill' && drill && !drill.answered){
-      const c = drill.card; document.getElementById('d-reading').textContent = (c.kanji && c.furigana && settings.showReading) ? c.furigana : '';
+      const c = drill.card; document.getElementById('d-reading').textContent = settings.showReading ? furiganaToShow(c) : '';
     }
   });
   document.getElementById('opt-form-label').addEventListener('change', (e)=>{
@@ -2236,50 +2412,41 @@
     e.target.value = v; settings.hintAfter = v; HINT_AFTER = v; saveSettings(); refreshSettingsUI();
   });
 
+  document.getElementById('flip-key-change').addEventListener('click',()=>{
+    waitingForFlipKey=true;
+    document.getElementById('flip-key-status').textContent='Press any key (Esc cancels).';
+    refreshSettingsUI();
+  });
+  document.getElementById('flip-key-reset').addEventListener('click',()=>{
+    waitingForFlipKey=false;settings.flipKey='Space';saveSettings();
+    document.getElementById('flip-key-status').textContent='Shortcut reset to Space.';
+    refreshSettingsUI();
+  });
+
+  document.addEventListener('keydown',(e)=>{
+    if(!waitingForFlipKey)return;
+    e.preventDefault();e.stopImmediatePropagation();
+    if(e.code==='Escape'){
+      waitingForFlipKey=false;document.getElementById('flip-key-status').textContent='Shortcut change cancelled.';refreshSettingsUI();return;
+    }
+    if(!e.code||/^(Arrow|Control|Alt|Shift|Meta)/.test(e.code)||e.code==='Tab'){
+      document.getElementById('flip-key-status').textContent='Choose a single key, not an arrow or modifier.';return;
+    }
+    settings.flipKey=e.code;waitingForFlipKey=false;saveSettings();
+    document.getElementById('flip-key-status').textContent=`Card flip key set to ${keyLabel(e.code)}.`;
+    refreshSettingsUI();document.getElementById('card').focus({preventScroll:true});
+  },true);
+
   document.addEventListener('keydown', (e)=>{
+    if(waitingForFlipKey)return;
     if(studyScreen.style.display === 'none') return;
     if(mode === 'drill') return;
     if(document.getElementById('done-screen').style.display === 'block') return;
-    if(e.code === 'Space'){ e.preventDefault(); document.getElementById('card').classList.toggle('flipped'); }
-    if(e.key === 'ArrowRight') document.getElementById('next-btn').click();
-    if(e.key === 'ArrowLeft') document.getElementById('prev-btn').click();
+    if(e.target.closest?.('input, textarea, select, button, a, [contenteditable="true"]')) return;
+    if(e.code === settings.flipKey){ e.preventDefault(); if(!e.repeat)flipStudyCard();return; }
+    if(e.key==='ArrowRight'){e.preventDefault();nextStudyCard();}
+    if(e.key==='ArrowLeft'){e.preventDefault();moveStudyCard(-1);}
   });
-
-  // Drag-to-scroll for the group chip row (works with mouse or touch)
-  (function(){
-    const el = document.getElementById('groups');
-    let dragging = false, moved = false, startX = 0, startScroll = 0, pid = null;
-
-    el.addEventListener('pointerdown', (e)=>{
-      dragging = true; moved = false;
-      startX = e.clientX;
-      startScroll = el.scrollLeft;
-      pid = e.pointerId;
-      el.classList.add('dragging');
-      // NOTE: intentionally not calling setPointerCapture — that would redirect
-      // the eventual click to the container instead of the tapped chip button.
-    });
-    window.addEventListener('pointermove', (e)=>{
-      if(!dragging || e.pointerId !== pid) return;
-      const dx = e.clientX - startX;
-      if(Math.abs(dx) > 6){
-        moved = true;
-        el.scrollLeft = startScroll - dx;
-      }
-    });
-    function endDrag(e){
-      if(!dragging || (e && e.pointerId !== pid)) return;
-      dragging = false;
-      el.classList.remove('dragging');
-      if(moved){
-        // swallow just the next click, so a real drag doesn't also select a chip
-        const suppress = (ev)=>{ ev.stopPropagation(); ev.preventDefault(); };
-        el.addEventListener('click', suppress, { capture:true, once:true });
-      }
-    }
-    window.addEventListener('pointerup', endDrag);
-    window.addEventListener('pointercancel', endDrag);
-  })();
   updateTimeGreeting();chooseEncouragement();
   loadBuiltInDatabase();
 })();

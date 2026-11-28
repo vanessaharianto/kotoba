@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<link rel="stylesheet" href="css/styles.css?v=23">
+<link rel="stylesheet" href="css/styles.css?v=25">
 </head>
 <body>
 <div class="wrap">
@@ -51,8 +51,8 @@
       <div class="word-day-bottom"><span class="level-tag" id="word-day-level"></span><button type="button" class="text-link" data-page="flashcards">Explore flashcards →</button></div>
     </section>
     <section class="home-section review-overview">
-      <div class="section-heading"><div><p class="eyebrow">KEEP IT FRESH</p><h2>Your word review queue</h2><p id="review-summary">Words you miss in flashcards will appear here when they are ready to review.</p></div></div>
-      <div class="review-actions"><button type="button" class="deck-start" id="review-words-button">Review due words</button><button type="button" class="header-btn" id="saved-words-home">Saved list</button></div><div class="home-saved-words"><h3>Saved words</h3><div id="saved-review-preview" class="saved-review-preview"></div></div>
+      <div class="section-heading"><div><p class="eyebrow">KEEP IT FRESH</p><h2>Your review queue</h2><p id="review-summary">Cards you rate Again or Hard will return soon; Good and Easy cards come back later.</p></div></div>
+      <div class="review-actions"><button type="button" class="deck-start" id="review-words-button">Review due cards</button><button type="button" class="header-btn" id="saved-words-home">Saved list</button></div><div class="home-saved-words"><h3>Saved words</h3><div id="saved-review-preview" class="saved-review-preview"></div></div>
     </section>
     <section class="home-section word-game" aria-labelledby="word-game-heading">
       <div class="section-heading"><div><p class="eyebrow">A TINY BRAIN BREAK</p><h2 id="word-game-heading">Kana scramble</h2><p>Unscramble the reading to match the meaning.</p></div></div>
@@ -85,17 +85,29 @@
   <main id="flashcards-view" class="page-view" style="display:none">
     <div class="page-heading"><p class="eyebrow">KANA, VOCABULARY & GRAMMAR</p><h2>Flashcards</h2><p>Start with kana recognition, then study vocabulary or practise changing word forms.</p></div>
     <section class="kana-decks-section" aria-labelledby="kana-decks-heading"><div class="section-heading"><div><p class="eyebrow">READ WITH MORE CONFIDENCE</p><h3 id="kana-decks-heading">Hiragana &amp; katakana</h3><p>Recognise each character first, then reveal its sound. Choose basic, voiced, or combined sounds.</p></div></div><div class="deck-grid" id="kana-deck-list"></div></section>
+    <section class="personal-decks-section" aria-labelledby="personal-decks-heading">
+      <div class="section-heading"><div><p class="eyebrow">MAKE IT YOURS</p><h3 id="personal-decks-heading">My decks</h3><p>Import your own Japanese vocabulary and keep it in this browser.</p></div></div>
+      <div class="personal-import">
+        <label class="dropzone" id="dropzone">
+          <div class="glyph">＋</div><div class="title">Import a vocabulary file</div>
+          <div class="hint">Excel or CSV · .xlsx, .xls, .csv<br>Use three columns: Word, Furigana, Meaning.</div>
+          <input type="file" id="file-input" accept=".xlsx,.xls,.csv">
+        </label>
+        <p class="personal-template-link">Not sure about the format? <a href="templates/kotoba-vocabulary-template.xlsx" download>Download the simple Excel template</a>.</p>
+        <div class="error-msg" id="error-msg"></div>
+        <section id="personal-import-preview" class="personal-import-preview" hidden>
+          <label for="personal-deck-name">Deck name</label>
+          <input id="personal-deck-name" type="text" maxlength="60" placeholder="My Japanese words">
+          <p id="personal-import-summary" class="form-help"></p>
+          <div id="personal-import-samples" class="personal-import-samples"></div>
+          <div class="personal-import-actions"><button type="button" class="deck-start" id="save-personal-deck">Save deck</button><button type="button" class="text-link" id="cancel-personal-import">Cancel</button></div>
+        </section>
+        <p id="personal-deck-status" class="personal-deck-status" role="status" aria-live="polite"></p>
+      </div>
+      <div id="personal-deck-list" class="deck-grid"></div>
+      <p class="personal-deck-note">Your personal decks are saved only in this browser. Export your original file to keep a separate backup.</p>
+    </section>
     <section class="kana-decks-section vocabulary-decks-section" aria-labelledby="vocabulary-decks-heading"><div class="section-heading"><div><p class="eyebrow">PICK A STUDY PATH</p><h3 id="vocabulary-decks-heading">Vocabulary and form practice</h3><p>Choose a JLPT level, practise conjugation, or explore a focused topic deck.</p></div></div><div class="deck-categories" id="deck-list"></div></section>
-    <details class="custom-workbook">
-      <summary>Use a different workbook</summary>
-      <label class="dropzone" id="dropzone">
-        <div class="glyph">単</div>
-        <div class="title">Choose a vocabulary spreadsheet</div>
-        <div class="hint">.xlsx, .xls, or .csv<br>Columns: Kanji · Furigana · Romaji · Meaning · Group</div>
-        <input type="file" id="file-input" accept=".xlsx,.xls,.csv">
-      </label>
-      <div class="error-msg" id="error-msg"></div>
-    </details>
   </main>
 
   <main id="readings-view" class="page-view" style="display:none">
@@ -201,7 +213,7 @@
       <span class="study-title" id="study-title"></span>
     </div>
     <div class="toolbar">
-      <div class="groups" id="groups"></div>
+      <label class="group-filter" for="groups"><span>Study</span><select id="groups" class="group-select" aria-label="Filter cards by group"></select></label>
     </div>
     <div class="tools-row" id="tools-row">
       <div class="mode-switch" id="mode-switch">
@@ -214,17 +226,26 @@
       <button class="header-btn" id="settings-btn" aria-expanded="false">⚙ Settings · <span id="settings-summary"></span> <span id="settings-caret">▾</span></button>
     </div>
     <div class="settings" id="settings">
-      <div class="settings-sec">
+      <div class="settings-sec" id="form-settings-section">
         <div class="settings-h">Forms to show <span class="sub">(back of the cards and the drill)</span>
           <button class="linkbtn" id="set-all">All</button><button class="linkbtn" id="set-none">None</button><button class="linkbtn" id="set-default">N5 only</button>
         </div>
         <div id="set-forms"></div>
       </div>
-      <div class="settings-sec">
+      <div class="settings-sec" id="drill-settings-section">
         <div class="settings-h">Drill options</div>
         <label class="opt"><input type="checkbox" id="opt-reading"> Show the reading (kana) above the word</label>
         <label class="opt"><input type="checkbox" id="opt-form-label"> Show the Japanese form name in each prompt</label>
         <label class="opt">Show a hint after <input type="number" id="opt-hint" min="1" max="10"> mistakes on the same form</label>
+      </div>
+      <div class="settings-sec">
+        <div class="settings-h">Card flip shortcut</div>
+        <p class="settings-help">Press <kbd id="flip-key-display">Space</kbd> to reveal the other side.</p>
+        <div class="keyboard-setting">
+          <button type="button" class="header-btn" id="flip-key-change">Choose a key</button>
+          <button type="button" class="header-btn" id="flip-key-reset">Reset to Space</button>
+          <span id="flip-key-status" aria-live="polite"></span>
+        </div>
       </div>
     </div>
     <div class="cheat" id="cheat"></div>
@@ -236,14 +257,14 @@
     </div>
 
     <div class="stage" id="stage">
-      <div class="card" id="card">
+      <div class="card" id="card" tabindex="0" role="button" aria-label="Flashcard. Press Space to reveal the other side.">
         <div class="face front">
           <span class="group-tag" id="tag-front"></span>
           <span class="idx" id="idx-front"></span>
           <div class="kanji" id="front-kanji"></div>
           <div class="front-furigana" id="front-furigana"></div>
           <button type="button" class="kana-speak" id="kana-speak" aria-label="Hear this kana" style="display:none">🔊 Hear it</button>
-          <div class="tap-hint">tap to reveal</div>
+          <div class="tap-hint" id="flip-hint">tap or press Space to reveal</div>
         </div>
         <div class="face back">
           <span class="group-tag" id="tag-back"></span>
@@ -280,11 +301,19 @@
 
     <div style="text-align:center"><button class="mem-reset" id="mem-reset" style="display:none">Reset practice memory</button></div>
 
-    <div class="controls" id="controls">
-      <button class="nav" id="prev-btn">← Prev</button>
-      <button class="again" id="again-btn">Study again</button>
-      <button class="know" id="know-btn">Got it ✓</button>
-      <button class="nav" id="next-btn">Next →</button>
+    <div class="card-navigation" id="card-navigation">
+      <button type="button" class="nav" id="prev-btn">← Previous</button>
+      <button type="button" class="nav" id="next-btn" title="Mark this card Easy and continue">Next / skip →</button>
+    </div>
+    <div class="controls grade-controls" id="controls">
+      <button class="again" data-grade="again" id="grade-again" title="Repeat after the next two cards">Again</button>
+      <button class="hard" data-grade="hard" id="grade-hard" title="Repeat after the next five cards">Hard</button>
+      <button class="know" data-grade="good" id="grade-good" title="Review again tomorrow">Good</button>
+      <button class="easy" data-grade="easy" id="grade-easy" title="Review again in a few days">Easy</button>
+    </div>
+    <div class="grade-help-bubble" id="grade-help" role="note">
+      <span>Again returns after 2 cards; Hard after 5. Good starts at 1 day, Easy at 4 days; intervals grow as you review.</span>
+      <button type="button" id="grade-help-dismiss" aria-label="Dismiss review tip" title="Dismiss">×</button>
     </div>
 
     <div class="done" id="done-screen" style="display:none">
@@ -296,6 +325,6 @@
   </div>
 </div>
 
-<script src="js/app.js?v=37" defer></script>
+<script src="js/app.js?v=40" defer></script>
 </body>
 </html>
