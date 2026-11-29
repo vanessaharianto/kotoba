@@ -41,17 +41,36 @@
     document.documentElement.dataset.palette = selectedTheme;
     try{localStorage.setItem(THEME_KEY,selectedTheme);}catch(e){}
   });
+  document.getElementById('site-settings-toggle').addEventListener('click',()=>{
+    const panel=document.getElementById('site-settings-panel');panel.hidden=!panel.hidden;
+    document.getElementById('site-settings-toggle').setAttribute('aria-expanded',String(!panel.hidden));
+    if(!panel.hidden){refreshSiteSettingsStats();renderReviewScheduleSettings();}
+  });
+  document.getElementById('site-settings-close').addEventListener('click',closeSiteSettings);
+  document.addEventListener('click',event=>{if(!event.target.closest('.settings-menu-wrap'))closeSiteSettings();});
+  document.addEventListener('keydown',event=>{if(event.key==='Escape')closeSiteSettings();});
+  document.getElementById('review-preset').addEventListener('change',event=>setReviewPreset(event.target.value));
+  ['review-again-cards','review-again-minutes','review-hard-cards','review-hard-minutes','review-good-days','review-easy-days'].forEach(id=>document.getElementById(id).addEventListener('change',event=>updateCustomReviewSchedule(event.target)));
 
   let mode = 'cards';       // 'cards' or 'drill'
   let formLabels = [];      // form columns found in this tab
   let drill = null;         // current drill question
+  let drillStarted = false;
+  let drillTasks = [];
   let hintSheets = [];      // tabs whose name starts with "Hint"
   let currentSheetName = '';
   let sheetCandidates = []; // every usable tab from the uploaded file
+  let learningPaths=[];
   const PERSONAL_DECKS_KEY='kotoba-personal-decks-v1';
+  const CUSTOM_PRACTICE_SETS_KEY='kotoba-custom-practice-sets-v1';
   let personalDecks=[];
   let pendingPersonalImport=[];
+  let customPracticeSets=[];
+  let customSetSelectedDeckRefs=new Set();
+  let customSetSelectedGroups=new Map();
+  let customSetSelectedGrammarIds=new Set();
   try{personalDecks=JSON.parse(localStorage.getItem(PERSONAL_DECKS_KEY)||'[]');if(!Array.isArray(personalDecks))personalDecks=[];personalDecks=personalDecks.filter(deck=>deck&&typeof deck.name==='string'&&Array.isArray(deck.cards));}catch(e){personalDecks=[];}
+  try{customPracticeSets=JSON.parse(localStorage.getItem(CUSTOM_PRACTICE_SETS_KEY)||'[]');if(!Array.isArray(customPracticeSets))customPracticeSets=[];customPracticeSets=customPracticeSets.filter(set=>set&&typeof set.name==='string');}catch(e){customPracticeSets=[];}
   let dictionaryItems=[];
   let dictionaryLimit=60;
   let dictionaryQuery='';
@@ -92,6 +111,7 @@
   let grammarEntries=[];
   let grammarCategories=[];
   let grammarComparisons=[];
+  let grammarPracticeQuestions=[];
   let grammarMode='learn';
   let grammarTopicKey='';
   let grammarLessonIndex=0;
@@ -99,7 +119,7 @@
   let grammarLevel='all';
   let grammarOpenIds=new Set();
   let grammarMastered=[];
-  let grammarQuiz={phase:'setup',questions:[],index:0,correct:0,answered:false,selected:-1};
+  let grammarQuiz={phase:'setup',activity:'recognition',questions:[],index:0,correct:0,answered:false,selected:-1,userAnswer:''};
   try{grammarMastered=JSON.parse(localStorage.getItem('kotoba-grammar-mastered-v1')||'[]');if(!Array.isArray(grammarMastered))grammarMastered=[];}catch(e){}
   let savedWords=[];
   const SAVED_WORDS_KEY='kotoba-saved-words-v1';
@@ -111,6 +131,7 @@
   const REVIEW_KEY='kotoba-spaced-review-v1';
   let reviewProgress={};
   let reviewSessionKeys=[];
+  let dailyPlan=null;
   try{reviewProgress=JSON.parse(localStorage.getItem(REVIEW_KEY)||'{}');if(!reviewProgress||typeof reviewProgress!=='object')reviewProgress={};let migrated=false;Object.keys(reviewProgress).forEach(key=>{if(key.startsWith('kanji:')){delete reviewProgress[key];migrated=true;}});if(migrated)localStorage.setItem(REVIEW_KEY,JSON.stringify(reviewProgress));}catch(e){}
   function saveReviewProgress(){try{localStorage.setItem(REVIEW_KEY,JSON.stringify(reviewProgress));}catch(e){}}
   function cardReviewKey(card){return `word:${card.kanji||card.front||''}|${card.furigana||''}|${card.meaning||''}`;}
@@ -118,20 +139,30 @@
   function recordReview(key,grade){
     const prior=reviewProgress[key]||{repetitions:0,intervalDays:0,lapses:0};
     const repetitions=Number(prior.repetitions)||0;
+    const schedule=settings.reviewSchedule||normalizeReviewSchedule();
     let nextRepetitions=repetitions,intervalDays=Number(prior.intervalDays)||0,delayMs;
     if(grade==='again'){
-      nextRepetitions=0;intervalDays=0;delayMs=10*60*1000;
+      nextRepetitions=0;intervalDays=0;delayMs=schedule.againMinutes*60*1000;
     }else if(grade==='hard'){
-      intervalDays=intervalDays?Math.min(60,Math.max(1,intervalDays*1.2)):1/24;
+      const firstIntervalDays=schedule.hardMinutes/1440;
+      const hardFloorDays=Math.max(1,firstIntervalDays),hardMaxDays=Math.min(365,Math.max(60,hardFloorDays));
+      intervalDays=intervalDays?Math.min(hardMaxDays,Math.max(hardFloorDays,intervalDays*1.2)):firstIntervalDays;
       delayMs=intervalDays*86400000;
     }else if(grade==='easy'){
-      nextRepetitions=repetitions+1;intervalDays=repetitions===0?4:Math.min(60,Math.max(4,intervalDays*2));delayMs=intervalDays*86400000;
+      nextRepetitions=repetitions+1;const maxDays=Math.min(365,Math.max(60,schedule.easyDays*2));intervalDays=repetitions===0?schedule.easyDays:Math.min(maxDays,Math.max(schedule.easyDays,intervalDays*2));delayMs=intervalDays*86400000;
     }else{
-      nextRepetitions=repetitions+1;intervalDays=nextRepetitions===1?1:nextRepetitions===2?3:Math.min(60,Math.max(1,intervalDays*2));delayMs=intervalDays*86400000;
+      nextRepetitions=repetitions+1;const maxDays=Math.min(365,Math.max(60,schedule.goodDays*3));intervalDays=nextRepetitions===1?schedule.goodDays:nextRepetitions===2?Math.min(maxDays,schedule.goodDays*3):Math.min(maxDays,Math.max(schedule.goodDays,intervalDays*2));delayMs=intervalDays*86400000;
     }
     reviewProgress[key]={repetitions:nextRepetitions,intervalDays,lapses:(prior.lapses||0)+(grade==='again'?1:0),lastReviewed:Date.now(),dueAt:Date.now()+delayMs};saveReviewProgress();
   }
   function dueWordCards(cards=[...sheetCandidates.flatMap(deck=>deck.cards),...kanaDecks.flatMap(deck=>deck.cards)]){const seen=new Set();return cards.filter(card=>{const key=cardReviewKey(card);if(seen.has(key)||!isDue(key))return false;seen.add(key);return true;});}
+  function closeSiteSettings(){const panel=document.getElementById('site-settings-panel');if(panel)panel.hidden=true;const button=document.getElementById('site-settings-toggle');if(button)button.setAttribute('aria-expanded','false');}
+  function refreshSiteSettingsStats(){
+    document.getElementById('settings-reviewed-count').textContent=String(Object.keys(reviewProgress).filter(key=>key.startsWith('word:')).length);
+    document.getElementById('settings-due-count').textContent=String(dueWordCards().length);
+    document.getElementById('settings-saved-count').textContent=String(savedWords.length);
+    document.getElementById('settings-grammar-count').textContent=grammarEntries.length?`${grammarMastered.length} / ${grammarEntries.length}`:String(grammarMastered.length);
+  }
   function updateReviewSummary(){const cards=dueWordCards().length;const summary=document.getElementById('review-summary');if(summary)summary.textContent=cards?`${cards} card${cards===1?'':'s'} ready for review.`:'Cards you rate Again or Hard will return soon; Good and Easy cards come back later.';const wb=document.getElementById('review-words-button');if(wb){wb.textContent=`Review due cards (${cards})`;wb.disabled=cards===0;}}
   function startDueWordReview(){const cards=dueWordCards();if(!cards.length){updateReviewSummary();return;}allCards=cards;currentSheetName='Due word review';reviewSessionKeys=cards.map(cardReviewKey);startStudy();}
 
@@ -163,6 +194,7 @@
     const show=!english.classList.contains('is-visible');english.classList.toggle('is-visible',show);english.setAttribute('aria-hidden',String(!show));button.setAttribute('aria-expanded',String(show));
   });
   document.querySelectorAll('[data-page]').forEach(button=>button.addEventListener('click',()=>{
+    closeSiteSettings();
     const page=button.dataset.page;
     if(page==='flashcards') renderDeckPicker();
     if(page==='home') renderHome();
@@ -172,6 +204,19 @@
     if(page==='dictionary') renderDictionary();
     setPage(page);
   }));
+  document.getElementById('learning-path-list').addEventListener('click',event=>{
+    const button=event.target.closest('.learning-path-action');if(!button)return;
+    event.preventDefault();event.stopPropagation();
+    const path=learningPaths.find(item=>item.id===button.dataset.pathId);
+    const step=path?.steps?.[Number(button.dataset.stepIndex)];if(!step)return;
+    try{startLearningPathStep(step);}
+    catch(error){
+      console.error('Learning path action failed:',error);
+      setPage('flashcards');
+      const status=document.getElementById('learning-path-status');
+      if(status){status.hidden=false;const detail=error instanceof Error?error.message:String(error);status.textContent='Could not open '+(step.label||step.name)+': '+detail;}
+    }
+  });
   const dictionarySearch=document.getElementById('dictionary-search');
   const dictionaryLevelSelect=document.getElementById('dictionary-level');
   let dictionarySearchTimer;
@@ -233,6 +278,11 @@
     if(kanjiTargets.length) openKanjiPractice((activeKanjiIndex+1)%kanjiTargets.length);
   });
   document.getElementById('review-words-button').addEventListener('click',startDueWordReview);
+  document.getElementById('daily-goal-mode').addEventListener('change',event=>{settings.dailyGoalMode=event.target.value;settings.dailyGoalValue='5';saveSettings();updateDailyPracticeSuggestion();});
+  document.getElementById('daily-goal-value').addEventListener('change',event=>{settings.dailyGoalValue=event.target.value;saveSettings();updateDailyPracticeSuggestion();});
+  document.getElementById('daily-include-new').addEventListener('change',event=>{settings.dailyIncludeNew=event.target.checked;saveSettings();updateDailyPracticeSuggestion();});
+  document.getElementById('daily-practice-start').addEventListener('click',startDailyPractice);
+  document.getElementById('daily-continue').addEventListener('click',()=>{if(!dailyPlan)return;dailyPlan.index++;startDailyPracticeStep();});
   document.getElementById('saved-words-home').addEventListener('click',()=>{renderSavedWords();setPage('saved-words');});
   document.getElementById('kanji-retry').addEventListener('click',()=>{
     if(activeKanjiSvg) resetKanjiDrawing();
@@ -251,11 +301,11 @@
   });
   document.getElementById('grammar-level-filters').addEventListener('click',event=>{
     const button=event.target.closest('[data-grammar-level]');if(!button)return;
-    grammarLevel=button.dataset.grammarLevel;grammarQuiz={phase:'setup',questions:[],index:0,correct:0,answered:false,selected:-1};renderGrammarPage();
+    grammarLevel=button.dataset.grammarLevel;grammarQuiz={...grammarQuiz,phase:'setup',questions:[],index:0,correct:0,answered:false,selected:-1,userAnswer:''};renderGrammarPage();
   });
   document.getElementById('grammar-search').addEventListener('input',renderGrammarReference);
   document.getElementById('grammar-learn-view').addEventListener('change',event=>{if(event.target.id==='grammar-topic-select'){grammarTopicKey=event.target.value;grammarLessonIndex=0;renderGrammarLesson();}});
-  document.getElementById('grammar-learn-view').addEventListener('click',event=>{const button=event.target.closest('[data-lesson-action]');if(!button)return;const action=button.dataset.lessonAction;if(action==='previous'){grammarLessonIndex=Math.max(0,grammarLessonIndex-1);renderGrammarLesson();}if(action==='next'){grammarLessonIndex++;renderGrammarLesson();}if(action==='toggle-learned'){const entry=currentGrammarLessonEntry();if(entry){grammarMastered=grammarMastered.includes(entry.id)?grammarMastered.filter(id=>id!==entry.id):[...grammarMastered,entry.id];try{localStorage.setItem('kotoba-grammar-mastered-v1',JSON.stringify(grammarMastered));}catch(e){}renderGrammarLesson();}}if(action==='practice-topic'){grammarPracticeTopic=grammarTopicKey;grammarMode='quiz';startGrammarQuiz(5,grammarTopicEntries());renderGrammarPage();}});
+  document.getElementById('grammar-learn-view').addEventListener('click',event=>{const button=event.target.closest('[data-lesson-action]');if(!button)return;const action=button.dataset.lessonAction;if(action==='previous'){grammarLessonIndex=Math.max(0,grammarLessonIndex-1);renderGrammarLesson();}if(action==='next'){grammarLessonIndex++;renderGrammarLesson();}if(action==='toggle-learned'){const entry=currentGrammarLessonEntry();if(entry){grammarMastered=grammarMastered.includes(entry.id)?grammarMastered.filter(id=>id!==entry.id):[...grammarMastered,entry.id];try{localStorage.setItem('kotoba-grammar-mastered-v1',JSON.stringify(grammarMastered));}catch(e){}renderGrammarLesson();}}if(action==='practice-topic'){grammarPracticeTopic=grammarTopicKey;grammarMode='quiz';startGrammarQuiz(5,grammarTopicEntries(),'mixed');renderGrammarPage();}});
   const openSavedWords=()=>{renderSavedWords();setPage('saved-words');};
   document.getElementById('saved-words-open').addEventListener('click',openSavedWords);
   document.getElementById('saved-words-open-list').addEventListener('click',openSavedWords);
@@ -267,13 +317,23 @@
     const toggle=event.target.closest('[data-grammar-toggle]');if(toggle){const id=toggle.dataset.grammarToggle;if(grammarOpenIds.has(id))grammarOpenIds.delete(id);else grammarOpenIds.add(id);renderGrammarReference();}
   });
   document.getElementById('grammar-quiz-view').addEventListener('click',event=>{
-    const topicStart=event.target.closest('[data-grammar-topic-practice]');if(topicStart){startGrammarQuiz(5,grammarTopicEntries());return;}
+    const activity=event.target.closest('[data-grammar-activity]');if(activity){grammarQuiz.activity=activity.dataset.grammarActivity;renderGrammarQuiz();return;}
+    const topicStart=event.target.closest('[data-grammar-topic-practice]');if(topicStart){startGrammarQuiz(5,grammarTopicEntries(),document.getElementById('grammar-practice-type')?.value);return;}
     const start=event.target.closest('[data-grammar-start]');
-    if(start){startGrammarQuiz(Number(start.dataset.grammarStart));return;}
+    if(start){startGrammarQuiz(Number(start.dataset.grammarStart),null,document.getElementById('grammar-practice-type')?.value);return;}
+    const customStart=event.target.closest('[data-grammar-custom-start]');
+    if(customStart){const input=document.getElementById('grammar-custom-count');if(!input.checkValidity()){input.reportValidity();return;}startGrammarQuiz(Number(input.value),null,document.getElementById('grammar-practice-type')?.value);return;}
     const choice=event.target.closest('[data-grammar-choice]');
     if(choice&&grammarQuiz.phase==='active'&&!grammarQuiz.answered){grammarQuiz.selected=Number(choice.dataset.grammarChoice);grammarQuiz.answered=true;if(grammarQuiz.selected===grammarQuiz.questions[grammarQuiz.index].correctIndex)grammarQuiz.correct++;renderGrammarQuiz();return;}
-    if(event.target.closest('[data-grammar-next]')){grammarQuiz.index++;grammarQuiz.answered=false;grammarQuiz.selected=-1;if(grammarQuiz.index>=grammarQuiz.questions.length)grammarQuiz.phase='result';renderGrammarQuiz();}
-    if(event.target.closest('[data-grammar-restart]')){grammarQuiz={phase:'setup',questions:[],index:0,correct:0,answered:false,selected:-1};renderGrammarQuiz();}
+    if(event.target.closest('[data-grammar-next]')){grammarQuiz.index++;grammarQuiz.answered=false;grammarQuiz.selected=-1;grammarQuiz.userAnswer='';if(grammarQuiz.index>=grammarQuiz.questions.length)grammarQuiz.phase='result';renderGrammarQuiz();}
+    if(event.target.closest('[data-grammar-restart]')){grammarQuiz={...grammarQuiz,phase:'setup',questions:[],index:0,correct:0,answered:false,selected:-1,userAnswer:''};renderGrammarQuiz();}
+  });
+  document.getElementById('grammar-quiz-view').addEventListener('submit',event=>{
+    const form=event.target.closest('[data-grammar-answer-form]');if(!form||grammarQuiz.phase!=='active'||grammarQuiz.answered)return;
+    event.preventDefault();const input=form.querySelector('input');const answer=input.value.trim();if(!answer){input.focus();return;}
+    const question=grammarQuiz.questions[grammarQuiz.index];grammarQuiz.userAnswer=answer;grammarQuiz.answered=true;
+    const normalize=value=>String(value||'').normalize('NFKC').toLocaleLowerCase().replace(/[\s\u3000]/g,'').replace(/[。、.!?,，．]/g,'');
+    grammarQuiz.isCorrect=(question.acceptedAnswers||[question.answer]).some(item=>normalize(item)===normalize(answer));if(grammarQuiz.isCorrect)grammarQuiz.correct++;renderGrammarQuiz();
   });
   const furiganaToggle=document.getElementById('furigana-toggle');
   furiganaToggle.checked=showFurigana;
@@ -417,6 +477,20 @@
   window.addEventListener('popstate',event=>{
     const page=event.state?.kotobaPage;
     if(!page)return;
+    if(page==='study'){
+      if(!Array.isArray(allCards)||!allCards.length){
+        renderDeckPicker();setPage('flashcards',{history:false});
+        const status=document.getElementById('learning-path-status');
+        if(status){status.hidden=false;status.textContent='Choose a deck to start studying. This browser history entry no longer has an active deck.';}
+        return;
+      }
+      document.getElementById('tabs-btn').style.display='inline-block';
+      document.getElementById('study-title').textContent=currentSheetName;
+      if(deckCount)deckCount.textContent=allCards.length+' cards loaded';
+      setPage('study',{history:false});
+      renderCard();
+      return;
+    }
     if(page==='flashcards')renderDeckPicker();
     if(page==='home')renderHome();
     if(page==='readings')renderReadingList();
@@ -438,7 +512,7 @@
   }
 
   function renderHome(){
-    updateTimeGreeting();updateReviewSummary();renderSavedWordPreview();
+    updateTimeGreeting();updateReviewSummary();renderSavedWordPreview();updateDailyPracticeSuggestion();
     if(!activeWordGame)startWordGameRound();
     const pool = sheetCandidates
       .filter(deck => /^N[1-5]$/.test(deck.name))
@@ -600,7 +674,7 @@
         const cardTitle=document.createElement('h3');cardTitle.textContent=c.name;
         const count=document.createElement('p');count.textContent=c.cards.length.toLocaleString()+' cards';
         const button=document.createElement('button');button.className='deck-start';button.type='button';button.textContent='Study this deck →';
-        button.addEventListener('click',()=>{allCards=c.cards;currentSheetName=c.name;startStudy();});
+        button.addEventListener('click',()=>launchStudyDeck(c));
         article.append(eyebrow,cardTitle,count,button);grid.appendChild(article);
       });
       section.append(heading,grid);list.appendChild(section);
@@ -614,11 +688,77 @@
         const title=document.createElement('h3');title.textContent=deck.name;
         const count=document.createElement('p');count.textContent=deck.cards.length+' cards · basic, voiced & combined sounds';
         const button=document.createElement('button');button.className='deck-start';button.type='button';button.textContent='Study kana →';
-        button.addEventListener('click',()=>{allCards=deck.cards;currentSheetName=deck.name;startStudy();});
+        button.addEventListener('click',()=>launchStudyDeck(deck));
         article.append(eyebrow,title,count,button);kanaList.appendChild(article);
       });
     }
     renderPersonalDecks();
+    renderCustomPracticeUI();
+    renderLearningPaths();
+  }
+
+  function launchStudyDeck(deck){
+    if(!deck||!Array.isArray(deck.cards)||!deck.cards.length){
+      const status=document.getElementById('learning-path-status');
+      if(status){status.hidden=false;status.textContent='This deck has no cards available. Check that its data file loaded, then try again.';}
+      return false;
+    }
+    allCards=deck.cards.slice();currentSheetName=deck.name;startStudy();return true;
+  }
+  function startLearningPathStep(step){
+    if(step.type==='deck'){
+      const deck=sheetCandidates.find(item=>item.name===step.name);
+      if(!deck)return;
+      return launchStudyDeck(deck);
+    }
+    if(step.type==='kana'){
+      const deck=kanaDecks.find(item=>item.name===step.name);
+      if(!deck)return;
+      return launchStudyDeck(deck);
+    }
+    if(step.type==='grammar-category'){
+      const category=grammarCategories.find(item=>item.key===step.name);
+      if(!category)return;
+      grammarLevel=category.level;grammarTopicKey=category.key;grammarLessonIndex=0;grammarMode='learn';renderGrammarPage();setPage('grammar');return;
+    }
+    if(step.type==='grammar-level'){
+      grammarLevel=step.name;grammarTopicKey='';grammarLessonIndex=0;grammarMode='learn';renderGrammarPage();setPage('grammar');return;
+    }
+    if(step.type==='reading'){renderReadingList();setPage('readings');}
+  }
+
+  function renderLearningPaths(){
+    const root=document.getElementById('learning-path-list');if(!root)return;
+    root.replaceChildren();
+    if(!learningPaths.length){const note=document.createElement('p');note.className='loading-note';note.textContent='Learning paths are loading.';root.appendChild(note);return;}
+    learningPaths.forEach(path=>{
+      const details=document.createElement('details');details.className='learning-path-card'+(path.optional?' learning-path-optional':'');
+      const summary=document.createElement('summary');summary.className='learning-path-summary';
+      const stage=document.createElement('span');stage.className='learning-path-stage';stage.textContent=path.stage;
+      const main=document.createElement('span');main.className='learning-path-main';
+      const title=document.createElement('strong');title.textContent=path.title;
+      const description=document.createElement('span');description.className='learning-path-description';description.textContent=path.description;
+      main.append(title,description);
+      const tag=document.createElement('span');tag.className='learning-path-tag';tag.textContent=path.tag;
+      const caret=document.createElement('span');caret.className='learning-path-caret';caret.setAttribute('aria-hidden','true');caret.textContent='＋';
+      summary.append(stage,main,tag,caret);details.appendChild(summary);
+      const steps=document.createElement('ol');steps.className='learning-path-steps';
+      (path.steps||[]).forEach((step,index)=>{
+        const item=document.createElement('li');item.className='learning-path-step';
+        const number=document.createElement('span');number.className='learning-path-step-number';number.textContent=String(index+1).padStart(2,'0');
+        const copy=document.createElement('span');copy.className='learning-path-step-copy';
+        const stepTitle=document.createElement('strong');stepTitle.textContent=step.label||step.name;
+        const stepDescription=document.createElement('span');stepDescription.textContent=step.description||'';
+        copy.append(stepTitle,stepDescription);
+        const action=document.createElement('button');action.type='button';action.className='learning-path-action';action.textContent=step.type==='reading'?'Choose a story →':step.type.startsWith('grammar')?'Learn this →':'Study →';
+      const available=step.type==='deck'?sheetCandidates.some(deck=>deck.name===step.name&&deck.cards.length>0):step.type==='kana'?kanaDecks.some(deck=>deck.name===step.name&&deck.cards.length>0):step.type==='grammar-category'?grammarCategories.some(category=>category.key===step.name&&grammarEntries.some(entry=>(entry.cat||entry.category)===category.key)):step.type==='grammar-level'?grammarEntries.some(entry=>entry.level===step.name):step.type==='reading';
+        action.disabled=!available;
+        if(!available)action.title='This activity is not available in the loaded library.';
+        action.dataset.pathId=path.id;action.dataset.stepIndex=String(index);
+        item.append(number,copy,action);steps.appendChild(item);
+      });
+      details.appendChild(steps);root.appendChild(details);
+    });
   }
 
   function renderPersonalDecks(){
@@ -643,6 +783,131 @@
         document.getElementById('personal-deck-status').textContent=`Removed “${deck.name}”.`;
       });
       actions.append(study,remove);article.append(eyebrow,title,count,actions);root.appendChild(article);
+    });
+  }
+
+  function customDeckReference(deck){return deck.isPersonal?`personal:${deck.personalId||deck.id}`:`builtin:${deck.name}`;}
+  function grammarReference(entry){return String(entry.id||`${entry.level||''}|${entry.title||''}`);}
+  function renderCustomPracticeUI(){
+    renderCustomDeckChoices();renderCustomDeckGroupChoices();renderCustomGrammarChoices();renderCustomPracticeSets();
+  }
+  function renderCustomDeckChoices(){
+    const root=document.getElementById('custom-set-deck-options');if(!root)return;
+    root.replaceChildren();
+    const byRef=new Map();sheetCandidates.forEach(deck=>byRef.set(customDeckReference(deck),deck));
+    const decks=[...byRef.entries()];
+    if(!decks.length){const empty=document.createElement('p');empty.className='personal-deck-empty';empty.textContent='Vocabulary decks are loading.';root.appendChild(empty);return;}
+    decks.forEach(([ref,deck])=>{
+      const label=document.createElement('label');label.className='custom-set-option';
+      const checkbox=document.createElement('input');checkbox.type='checkbox';checkbox.checked=customSetSelectedDeckRefs.has(ref);
+      checkbox.addEventListener('change',()=>{
+        if(checkbox.checked)customSetSelectedDeckRefs.add(ref);
+        else{customSetSelectedDeckRefs.delete(ref);customSetSelectedGroups.delete(ref);}
+        renderCustomDeckGroupChoices();
+      });
+      const title=document.createElement('span');title.textContent=deck.name;
+      const count=document.createElement('small');count.textContent=`${deck.cards.length} cards`;
+      label.append(checkbox,title,count);root.appendChild(label);
+    });
+  }
+  function renderCustomDeckGroupChoices(){
+    const root=document.getElementById('custom-set-group-options');if(!root)return;
+    root.replaceChildren();
+    if(!customSetSelectedDeckRefs.size){const empty=document.createElement('p');empty.className='personal-deck-empty';empty.textContent='Select a vocabulary deck to see its groups.';root.appendChild(empty);return;}
+    customSetSelectedDeckRefs.forEach(ref=>{
+      let deck=null;
+      if(ref.startsWith('personal:'))deck=personalDecks.find(item=>item.id===ref.slice(9));
+      else if(ref.startsWith('builtin:'))deck=sheetCandidates.find(item=>!item.isPersonal&&item.name===ref.slice(8));
+      if(!deck)return;
+      const groups=[...new Set(deck.cards.map(card=>card.group||'Ungrouped'))].sort((a,b)=>a.localeCompare(b));
+      const details=document.createElement('details');details.className='custom-deck-groups';
+      const summary=document.createElement('summary');summary.textContent=`${deck.name} · ${groups.length} groups`;details.appendChild(summary);
+      const selected=customSetSelectedGroups.get(ref)||new Set();
+      groups.forEach(group=>{
+        const label=document.createElement('label');label.className='custom-group-option';
+        const checkbox=document.createElement('input');checkbox.type='checkbox';checkbox.checked=selected.has(group);
+        checkbox.addEventListener('change',()=>{
+          const next=new Set(customSetSelectedGroups.get(ref)||[]);
+          if(checkbox.checked)next.add(group);else next.delete(group);
+          if(next.size)customSetSelectedGroups.set(ref,next);else customSetSelectedGroups.delete(ref);
+        });
+        const name=document.createElement('span');name.textContent=group;
+        const count=document.createElement('small');count.textContent=`${deck.cards.filter(card=>(card.group||'Ungrouped')===group).length} cards`;
+        label.append(checkbox,name,count);details.appendChild(label);
+      });
+      root.appendChild(details);
+    });
+  }
+  function renderCustomGrammarChoices(){
+    const root=document.getElementById('custom-set-grammar-options');if(!root)return;
+    const query=String(document.getElementById('custom-set-grammar-search')?.value||'').trim().toLocaleLowerCase();
+    root.replaceChildren();
+    const levels=[...new Set(grammarEntries.map(entry=>entry.level||'Other'))].sort((a,b)=>a.localeCompare(b));
+    if(!grammarEntries.length){const empty=document.createElement('p');empty.className='personal-deck-empty';empty.textContent='Grammar patterns are loading.';root.appendChild(empty);return;}
+    let visibleCount=0;
+    levels.forEach(level=>{
+      const entries=grammarEntries.filter(entry=>(entry.level||'Other')===level&&(!query||`${entry.title} ${entry.meaning} ${entry.category||entry.cat||''}`.toLocaleLowerCase().includes(query)));
+      if(!entries.length)return;
+      const details=document.createElement('details');details.className='custom-grammar-level';
+      const summary=document.createElement('summary');summary.textContent=`${level} · ${entries.length} patterns`;details.appendChild(summary);
+      entries.forEach(entry=>{
+        visibleCount++;
+        const label=document.createElement('label');label.className='custom-set-option';
+        const checkbox=document.createElement('input');checkbox.type='checkbox';const ref=grammarReference(entry);checkbox.checked=customSetSelectedGrammarIds.has(ref);
+        checkbox.addEventListener('change',()=>checkbox.checked?customSetSelectedGrammarIds.add(ref):customSetSelectedGrammarIds.delete(ref));
+        const text=document.createElement('span');text.lang='ja';text.textContent=entry.title;
+        const meaning=document.createElement('small');meaning.textContent=String(entry.meaning||'').replace(/<[^>]*>/g,'').slice(0,72);
+        label.append(checkbox,text,meaning);details.appendChild(label);
+      });
+      if(query)details.open=true;
+      root.appendChild(details);
+    });
+    if(!visibleCount){const empty=document.createElement('p');empty.className='personal-deck-empty';empty.textContent='No grammar patterns match that search.';root.appendChild(empty);}
+  }
+  function customPracticeCards(set){
+    const cards=[],seen=new Set();
+    (set.deckRefs||[]).forEach(ref=>{
+      let deck=null;
+      if(ref.startsWith('personal:'))deck=personalDecks.find(item=>item.id===ref.slice(9));
+      else if(ref.startsWith('builtin:'))deck=sheetCandidates.find(item=>!item.isPersonal&&item.name===ref.slice(8));
+      const chosenGroups=new Set(set.deckGroups?.[ref]||[]);
+      (deck?.cards||[]).filter(card=>!chosenGroups.size||chosenGroups.has(card.group||'Ungrouped')).forEach(card=>{
+        const key=JSON.stringify([card.kanji||card.front,card.furigana||'',card.meaning||'']);if(seen.has(key))return;seen.add(key);cards.push(card);
+      });
+    });
+    const selectedGrammar=new Set(set.grammarIds||[]);
+    grammarEntries.filter(entry=>selectedGrammar.has(grammarReference(entry))).forEach(entry=>{
+      const key=`grammar:${grammarReference(entry)}`;if(seen.has(key))return;seen.add(key);
+      const extras=[];
+      if(entry.formation)extras.push({label:'Formation',value:entry.formation});
+      (entry.examples||[]).slice(0,2).forEach((example,index)=>extras.push({label:`Example ${index+1}`,value:`${example.jp} — ${example.en}`}));
+      cards.push({front:entry.title,kanji:entry.title,furigana:'',romaji:'',meaning:entry.meaning||'',group:`Grammar · ${entry.category||entry.cat||entry.level||''}`,extras,practiceReference:key});
+    });
+    return cards;
+  }
+  function renderCustomPracticeSets(){
+    const root=document.getElementById('custom-practice-set-list');if(!root)return;
+    root.replaceChildren();
+    if(!customPracticeSets.length){const empty=document.createElement('p');empty.className='personal-deck-empty';empty.textContent='Your saved practice sets will appear here.';root.appendChild(empty);return;}
+    customPracticeSets.forEach(set=>{
+      const cards=customPracticeCards(set),article=document.createElement('article');article.className='deck-card custom-set-card';
+      const eyebrow=document.createElement('span');eyebrow.className='level-tag';eyebrow.textContent='Custom practice';
+      const title=document.createElement('h3');title.textContent=set.name;
+      const count=document.createElement('p');count.textContent=`${cards.length.toLocaleString()} unique cards and patterns`;
+      const actions=document.createElement('div');actions.className='personal-deck-card-actions';
+      const start=document.createElement('button');start.type='button';start.className='deck-start';start.textContent='Study this set →';start.disabled=!cards.length;
+      start.addEventListener('click',()=>{
+        allCards=cards;currentSheetName=set.name;startStudy();
+        if(set.activity==='conjugation'){settings.drillFocus=set.focus||'all';saveSettings();mode='drill';setGroup('All');}
+      });
+      const remove=document.createElement('button');remove.type='button';remove.className='text-link';remove.textContent='Remove set';
+      remove.addEventListener('click',()=>{
+        if(!window.confirm(`Remove the “${set.name}” practice set? Its source decks and progress will stay untouched.`))return;
+        customPracticeSets=customPracticeSets.filter(item=>item.id!==set.id);
+        try{localStorage.setItem(CUSTOM_PRACTICE_SETS_KEY,JSON.stringify(customPracticeSets));}catch(e){}
+        renderCustomPracticeSets();document.getElementById('custom-set-status').textContent=`Removed “${set.name}”.`;
+      });
+      actions.append(start,remove);article.append(eyebrow,title,count,actions);root.appendChild(article);
     });
   }
 
@@ -1079,21 +1344,44 @@
     const unique=Array.from(new Set(labels.filter(label=>label&&label!==answer)));
     const options=shuffleGrammar([answer,...shuffleGrammar(unique).slice(0,3)]);return {entry,askMeaning,options,correctIndex:options.indexOf(answer)};
   }
-  function startGrammarQuiz(count,topicPool=null){
-    const pool=grammarFilteredEntries();if(!pool.length)return;
-    const chosen=shuffleGrammar(topicPool&&topicPool.length?topicPool:pool).slice(0,Math.min(count,topicPool&&topicPool.length?topicPool.length:pool.length));
-    grammarQuiz={phase:'active',questions:chosen.map(entry=>createGrammarQuestion(entry,pool)),index:0,correct:0,answered:false,selected:-1};renderGrammarQuiz();
+  function repeatGrammarPool(pool,count){
+    const result=[];if(!pool.length)return result;
+    while(result.length<count){let round=shuffleGrammar(pool);if(result.length&&round.length>1&&round[0]===result[result.length-1])[round[0],round[1]]=[round[1],round[0]];result.push(...round.slice(0,count-result.length));}
+    return result;
+  }
+  function startGrammarQuiz(count,topicPool=null,activity='recognition'){
+    count=Math.max(1,Math.min(200,Math.floor(Number(count)||1)));
+    const pool=topicPool&&topicPool.length?topicPool:grammarFilteredEntries();if(!pool.length)return;
+    const allowed=new Set(pool.map(entry=>entry.id));
+    if(activity==='recognition'){
+      const chosen=repeatGrammarPool(pool,count);
+      grammarQuiz={phase:'active',activity,questions:chosen.map(entry=>createGrammarQuestion(entry,grammarFilteredEntries())),index:0,correct:0,answered:false,selected:-1,userAnswer:''};
+    }else{
+      let questions=grammarPracticeQuestions.filter(question=>allowed.has(question.grammarId)&&(activity==='mixed'||question.type===activity));
+      if(!questions.length){grammarQuiz={phase:'setup',activity,questions:[],index:0,correct:0,answered:false,selected:-1,userAnswer:''};renderGrammarQuiz();return;}
+      questions=repeatGrammarPool(questions,count);
+      grammarQuiz={phase:'active',activity,questions,index:0,correct:0,answered:false,selected:-1,userAnswer:'',isCorrect:false};
+    }
+    renderGrammarQuiz();
   }
   function renderGrammarQuiz(){
     const root=document.getElementById('grammar-quiz-view');if(!root)return;
     if(!grammarEntries.length){root.innerHTML='';return;}
     if(grammarQuiz.phase==='setup'){
-      root.innerHTML=`<div class="grammar-quiz-card"><h3>Practice grammar</h3><p>Answer short questions about patterns and meanings. Choose a size for a mixed review of ${grammarLevel==='all'?'all levels':escapeGrammar(grammarLevel)}.</p><div class="grammar-quiz-counts">${[5,10,15].map(n=>`<button type="button" class="header-btn" data-grammar-start="${n}">${n} questions</button>`).join('')}</div>${grammarTopicKey?`<button type="button" class="deck-start" data-grammar-topic-practice>Practice ${escapeGrammar((grammarCategories.find(category=>category.key===grammarTopicKey)||{}).label||'this topic')}</button>`:''}</div>`;return;
+      const activity=grammarQuiz.activity||'recognition';
+      root.innerHTML=`<div class="grammar-quiz-card"><h3>Practice grammar</h3><p>Choose how you want to practise ${grammarLevel==='all'?'grammar':escapeGrammar(grammarLevel)}.</p><label class="grammar-practice-select-label" for="grammar-practice-type">Practice style</label><select id="grammar-practice-type" class="grammar-practice-type"><option value="recognition" ${activity==='recognition'?'selected':''}>Recognise a pattern</option><option value="recall" ${activity==='recall'?'selected':''}>Recall a pattern from its meaning</option><option value="sentence-completion" ${activity==='sentence-completion'?'selected':''}>Complete a Japanese sentence</option><option value="mixed" ${activity==='mixed'?'selected':''}>Mix recall and sentences</option></select><p class="grammar-practice-note">Recall and sentence practice use typed answers. Your answer is checked after you submit it.</p><div class="grammar-quiz-counts">${[5,10,15].map(n=>`<button type="button" class="header-btn" data-grammar-start="${n}">${n} questions</button>`).join('')}</div><form class="grammar-custom-count" data-grammar-custom-form><label for="grammar-custom-count">Or choose your own number</label><div><input id="grammar-custom-count" type="number" min="1" max="200" step="1" value="20" required><button type="button" class="deck-start" data-grammar-custom-start>Start session</button></div><small>Choose 1–200. Questions repeat after a round if you ask for more than are available.</small></form>${grammarTopicKey?`<button type="button" class="deck-start" data-grammar-topic-practice>Practice ${escapeGrammar((grammarCategories.find(category=>category.key===grammarTopicKey)||{}).label||'this topic')}</button>`:''}</div>`;return;
     }
     if(grammarQuiz.phase==='result'){
       root.innerHTML=`<div class="grammar-quiz-card grammar-quiz-result"><span class="grammar-level-tag">${escapeGrammar(grammarLevel==='all'?'Mixed levels':grammarLevel)}</span><h3>Quiz complete</h3><p>You got <b>${grammarQuiz.correct} of ${grammarQuiz.questions.length}</b> correct.</p><button type="button" class="deck-start" data-grammar-restart>Try another quiz</button></div>`;return;
     }
-    const q=grammarQuiz.questions[grammarQuiz.index],answerLabel=i=>q.askMeaning?escapeGrammar(q.options[i]):grammarHtml(q.options[i]);
+    const q=grammarQuiz.questions[grammarQuiz.index];
+    if(grammarQuiz.activity!=='recognition'){
+      const entry=grammarEntries.find(item=>item.id===q.grammarId)||{};const recall=q.type==='recall';
+      const result=grammarQuiz.answered?`<div class="grammar-quiz-feedback ${grammarQuiz.isCorrect?'correct':'incorrect'}"><b>${grammarQuiz.isCorrect?'Correct!':'Not quite.'}</b>${!grammarQuiz.isCorrect?`<p>Your answer: <span lang="ja">${escapeGrammar(grammarQuiz.userAnswer)}</span></p>`:''}<p>Answer: <span lang="ja">${grammarHtml(q.answer)}</span></p>${q.sentence?`<p class="grammar-completed-sentence" lang="ja">${grammarHtml(q.sentence).replace('___',`<strong>${grammarHtml(q.answer)}</strong>`)}</p>`:''}${q.explanation?`<p>${escapeGrammar(q.explanation)}</p>`:''}<p>${grammarHtml(entry.meaning||'')}</p>${entry.formation?`<p><b>Formation:</b> ${grammarHtml(entry.formation)}</p>`:''}</div><button type="button" class="deck-start" data-grammar-next>${grammarQuiz.index+1===grammarQuiz.questions.length?'See result':'Next question'} →</button>`:'';
+      const prompt=recall?escapeGrammar(q.prompt):escapeGrammar(q.prompt);
+      root.innerHTML=`<div class="grammar-quiz-card"><div class="grammar-quiz-progress"><span>${grammarQuiz.index+1} / ${grammarQuiz.questions.length}</span><div><i style="width:${Math.round(grammarQuiz.index/grammarQuiz.questions.length*100)}%"></i></div></div><p class="eyebrow">${recall?'RECALL THE PATTERN':'COMPLETE THE SENTENCE'}</p><h3 class="grammar-quiz-prompt">${prompt}</h3>${q.sentence?`<div class="grammar-practice-sentence" lang="ja">${grammarHtml(q.sentence).replace('___','<span class="grammar-answer-blank">＿＿＿</span>')}</div>`:''}${!grammarQuiz.answered?`<form data-grammar-answer-form class="grammar-answer-form"><label for="grammar-answer-input">Your answer</label><input id="grammar-answer-input" name="answer" type="text" autocomplete="off" lang="ja" ${recall?'placeholder="Type the grammar pattern"':'placeholder="Type the missing Japanese"'} required><button type="submit" class="deck-start">Check answer</button></form>${q.hint?`<details class="grammar-hint"><summary>Show hint</summary><p>${escapeGrammar(q.hint)}</p></details>`:''}`:result}</div>`;return;
+    }
+    const answerLabel=i=>q.askMeaning?escapeGrammar(q.options[i]):grammarHtml(q.options[i]);
     const choices=q.options.map((label,i)=>{let cls='grammar-quiz-choice';if(grammarQuiz.answered){if(i===q.correctIndex)cls+=' correct';else if(i===grammarQuiz.selected)cls+=' incorrect';}return `<button type="button" class="${cls}" data-grammar-choice="${i}" ${grammarQuiz.answered?'disabled':''}>${answerLabel(i)}</button>`;}).join('');
     const progress=Math.round(grammarQuiz.index/grammarQuiz.questions.length*100);
     const feedback=grammarQuiz.answered?`<div class="grammar-quiz-feedback ${grammarQuiz.selected===q.correctIndex?'correct':'incorrect'}"><b>${grammarQuiz.selected===q.correctIndex?'Correct!':'Not quite.'}</b> ${grammarHtml(q.entry.meaning)}${q.entry.formation?`<br><b>Formation:</b> ${grammarHtml(q.entry.formation)}`:''}${q.entry.examples?.length?`<br><span lang="ja">${grammarHtml(q.entry.examples[0].jp)}</span> — ${escapeGrammar(q.entry.examples[0].en)}`:''}</div><button type="button" class="deck-start" data-grammar-next>${grammarQuiz.index+1===grammarQuiz.questions.length?'See result':'Next question'} →</button>`:'';
@@ -1407,19 +1695,23 @@
     const dropzone = document.getElementById('dropzone');
     const loading = document.getElementById('built-in-loading');
     try{
-      const [databaseResponse, hintsResponse, readingsResponse, grammarResult, kanaResult] = await Promise.all([
+      const [databaseResponse, hintsResponse, readingsResponse, grammarResult, grammarPracticeResult, kanaResult, learningPathResult] = await Promise.all([
         fetch('json/database.json'), fetch('json/hints.json'), fetch('json/readings.json'),
         fetch('json/grammar.json').then(response=>response.ok?response.json():null).catch(()=>null),
-        fetch('json/kana.json').then(response=>response.ok?response.json():null).catch(()=>null)
+        fetch('json/grammar-practice.json').then(response=>response.ok?response.json():null).catch(()=>null),
+        fetch('json/kana.json').then(response=>response.ok?response.json():null).catch(()=>null),
+        fetch('json/learning-paths.json').then(response=>response.ok?response.json():null).catch(()=>null)
       ]);
       if(!databaseResponse.ok || !hintsResponse.ok || !readingsResponse.ok) throw new Error('Could not fetch the built-in data files');
       const [database, hintDatabase, readingData] = await Promise.all([databaseResponse.json(), hintsResponse.json(), readingsResponse.json()]);
       readingStories = [...(Array.isArray(readingData.stories) ? readingData.stories : []),...personalReadings];
       buildKanaDecks(kanaResult);
+      learningPaths=Array.isArray(learningPathResult?.paths)?learningPathResult.paths:[];
       grammarEntries = grammarResult && Array.isArray(grammarResult.entries) ? grammarResult.entries : [];
       grammarCategories = grammarResult && Array.isArray(grammarResult.categories) ? grammarResult.categories : [];
       grammarComparisons = grammarResult && Array.isArray(grammarResult.comparisons) ? grammarResult.comparisons : [];
-      renderReadingList();renderGrammarPage();
+      grammarPracticeQuestions = grammarPracticeResult && Array.isArray(grammarPracticeResult.questions) ? grammarPracticeResult.questions : [];
+      renderReadingList();renderGrammarPage();renderLearningPaths();
       loadWorkbook(workbookFromDatabase(database, hintDatabase));
     }catch(err){
       if(loading){ loading.textContent = 'The built-in decks could not load. Start a local web server or choose an Excel file below.'; }
@@ -1493,10 +1785,18 @@
     closePersonalImport();
   });
 
-  function startStudy(){
+  function startStudy(options={}){
+    if(!Array.isArray(allCards)||allCards.length===0){
+      setPage('flashcards');
+      const status=document.getElementById('learning-path-status');
+      if(status){status.hidden=false;status.textContent='This study set did not load any cards. Reload the page; if it keeps happening, check that the site data files were deployed with the app.';}
+      return;
+    }
+    const pathStatus=document.getElementById('learning-path-status');if(pathStatus){pathStatus.hidden=true;pathStatus.textContent='';}
+    if(!options.fromDaily)dailyPlan=null;
     isKanaDeck=allCards.length>0&&allCards.every(card=>card.isKana);
     setPage('study');
-    deckCount.textContent = allCards.length + ' cards loaded';
+    if(deckCount)deckCount.textContent = allCards.length + ' cards loaded';
     document.getElementById('tabs-btn').style.display = 'inline-block';
     document.getElementById('study-title').textContent = currentSheetName;
     mode = 'cards';
@@ -1508,6 +1808,11 @@
     buildSettings();
     buildGroupChips();
     setGroup(isKanaDeck?'Basic':'All');
+    if(Array.isArray(options.dailyWords)){
+      activeGroup='All';filteredCards=options.dailyWords.slice();queue=filteredCards.map((_,index)=>index);pos=0;cardHistory=[];historyPos=-1;displayedCardIndex=null;knownCount=0;sessionTotal=filteredCards.length;buildGroupChips();renderCard();
+    }else if(Array.isArray(options.weakTasks)){
+      mode='drill';drillStarted=true;drillTasks=options.weakTasks;queue=drillTasks.map((_,index)=>index);pos=0;cardHistory=[];historyPos=-1;displayedCardIndex=null;knownCount=0;sessionTotal=queue.length;updateModeUI();renderCard();
+    }
   }
 
   function buildGroupChips(){
@@ -1693,20 +1998,75 @@
   // ---------- Practice memory (saved in this browser) ----------
   const MEM_KEY = 'kotoba-drill-memory-v1';
   let HINT_AFTER = 3;     // show the rule after this many net mistakes on the same form (changeable in Settings)
-  let memory = { miss:{}, seen:{}, last:{} };
+  let memory = { miss:{}, seen:{}, last:{}, skills:{} };
   try{
     const raw = localStorage.getItem(MEM_KEY);
-    if(raw){ const m = JSON.parse(raw); memory = { miss:m.miss||{}, seen:m.seen||{}, last:m.last||{} }; }
+    if(raw){ const m = JSON.parse(raw); memory = { miss:m.miss||{}, seen:m.seen||{}, last:m.last||{}, skills:m.skills||{} }; }
   }catch(e){ /* storage unavailable: memory just lasts for this visit */ }
   function saveMemory(){ try{ localStorage.setItem(MEM_KEY, JSON.stringify(memory)); }catch(e){} }
   const missKey = label => currentSheetName + '|' + label;
   const wordKey = c => currentSheetName + '|' + c.front + '|' + (c.furigana || '');
   const missCount = label => memory.miss[missKey(label)] || 0;
   const readingOf = c => c.furigana || c.kanji || c.front;
+  function conjugationSkillKey(card,label){return JSON.stringify([norm(card.kanji||card.front),norm(card.furigana||''),norm(card.meaning||''),normForm(label)]);}
+  function conjugationSkill(card,label){return memory.skills[conjugationSkillKey(card,label)]||{attempts:0,correct:0,cleanStreak:0,wrongStreak:0};}
+  function conjugationSkillStatus(stats){
+    if(!stats.attempts)return 'New';
+    const accuracy=stats.correct/stats.attempts;
+    if(stats.cleanStreak>=3)return 'Mastered';
+    if(stats.wrongStreak>=2||(stats.attempts>=4&&accuracy<.5))return 'Needs practice';
+    if(stats.attempts>=4&&accuracy>=.75&&stats.wrongStreak===0)return 'Familiar';
+    return 'Learning';
+  }
+  function renderConjugationSkillStatus(card,label){
+    const el=document.getElementById('d-skill-status');if(!el)return;
+    const stats=conjugationSkill(card,label),status=conjugationSkillStatus(stats);
+    el.textContent=stats.attempts?`${status} · ${stats.correct}/${stats.attempts} correct`:'New · not practised yet';
+    el.dataset.status=status.toLowerCase().replace(/\s+/g,'-');
+  }
+  function recordConjugationSkill(card,label,correct,assisted){
+    const key=conjugationSkillKey(card,label),prior=conjugationSkill(card,label);
+    const stats={...prior,attempts:prior.attempts+1,correct:prior.correct+(correct?1:0),wrongStreak:correct?0:(prior.wrongStreak||0)+1,cleanStreak:correct&&!assisted?(prior.cleanStreak||0)+1:0,lastCorrect:correct,lastAssisted:!!assisted,lastReviewed:Date.now()};
+    memory.skills[key]=stats;saveMemory();return stats;
+  }
+  function updateFormSkillProgress(){
+    const root=document.getElementById('form-skill-progress'),summary=document.getElementById('form-skill-summary');if(!root||!summary)return;
+    root.replaceChildren();
+    const labels=formLabels.slice().sort((a,b)=>formOrder(a)-formOrder(b));
+    const practicedLabels=labels.filter(label=>allCards.some(card=>formsFor(card).some(form=>normForm(form.label)===normForm(label)&&form.value)));
+    const touched=new Set();let practicedForms=0;
+    practicedLabels.forEach(label=>{
+      const totals={'New':0,'Learning':0,'Needs practice':0,'Familiar':0,'Mastered':0};
+      allCards.forEach(card=>{
+        if(!formsFor(card).some(form=>normForm(form.label)===normForm(label)&&form.value))return;
+        const key=conjugationSkillKey(card,label);if(touched.has(`${normForm(label)}|${key}`))return;touched.add(`${normForm(label)}|${key}`);
+        const status=conjugationSkillStatus(conjugationSkill(card,label));totals[status]++;
+      });
+      const attempted=Object.entries(totals).filter(([status])=>status!=='New').reduce((sum,[,count])=>sum+count,0);
+      if(attempted)practicedForms++;
+      const row=document.createElement('div');row.className='skill-progress-row';
+      const name=document.createElement('strong');name.textContent=labelText(label);
+      const counts=document.createElement('span');counts.textContent=Object.entries(totals).filter(([,count])=>count>0).map(([status,count])=>`${status} ${count}`).join(' · ');
+      row.append(name,counts);root.appendChild(row);
+    });
+    summary.textContent=`Progress by form · ${practicedForms} of ${practicedLabels.length} practised`;
+    if(!practicedLabels.length){const empty=document.createElement('p');empty.className='skill-progress-empty';empty.textContent='No conjugation forms are available in this deck.';root.appendChild(empty);}
+  }
 
   // ---------- Settings (saved in this browser) ----------
   const SET_KEY = 'kotoba-settings-v1';
-  let settings = { disabled: null, showReading: true, showFormLabel: true, hintAfter: 3, flipKey: 'Space', showReviewTip: true };
+  const REVIEW_PRESETS={
+    balanced:{againAfterCards:2,againMinutes:10,hardAfterCards:5,hardMinutes:60,goodDays:1,easyDays:4},
+    quick:{againAfterCards:1,againMinutes:5,hardAfterCards:3,hardMinutes:15,goodDays:1,easyDays:3},
+    relaxed:{againAfterCards:3,againMinutes:15,hardAfterCards:6,hardMinutes:120,goodDays:2,easyDays:5}
+  };
+  function normalizeReviewSchedule(value={}){
+    value=value||{};
+    const fallback=REVIEW_PRESETS.balanced;const n=(key,min,max)=>Math.max(min,Math.min(max,Math.floor(Number(value[key])||fallback[key])));
+    const preset=['balanced','quick','relaxed','custom'].includes(value.preset)?value.preset:'balanced';
+    return {preset,againAfterCards:n('againAfterCards',1,50),againMinutes:n('againMinutes',1,1440),hardAfterCards:n('hardAfterCards',1,50),hardMinutes:n('hardMinutes',1,4320),goodDays:n('goodDays',1,365),easyDays:n('easyDays',1,365)};
+  }
+  let settings = { disabled: null, showReading: true, showFormLabel: true, hintAfter: 3, flipKey: 'Space', showReviewTip: true, drillQuestionCount: '10', drillAnswerMode: 'type', drillFocus: 'all', reviewSchedule:normalizeReviewSchedule(), dailyGoalMode:'time', dailyGoalValue:'5', dailyIncludeNew:false };
   let waitingForFlipKey = false;
   try{
     const rawS = localStorage.getItem(SET_KEY);
@@ -1716,11 +2076,120 @@
                    showFormLabel: st.showFormLabel !== false,
                    hintAfter: Math.max(1, Math.min(10, parseInt(st.hintAfter) || 3)),
                    flipKey: typeof st.flipKey === 'string' && st.flipKey ? st.flipKey : 'Space',
-                   showReviewTip: st.showReviewTip !== false };
+                   showReviewTip: st.showReviewTip !== false,
+                   drillQuestionCount: ['5','10','20','all'].includes(String(st.drillQuestionCount))?String(st.drillQuestionCount):'10',
+                   drillAnswerMode: st.drillAnswerMode==='choice'?'choice':'type',
+                   drillFocus: ['all','learning','needs-practice'].includes(st.drillFocus)?st.drillFocus:'all',
+                   reviewSchedule:normalizeReviewSchedule(st.reviewSchedule),
+                   dailyGoalMode:st.dailyGoalMode==='questions'?'questions':'time',
+                   dailyGoalValue:String(st.dailyGoalValue||'5'),dailyIncludeNew:st.dailyIncludeNew===true };
     }
   }catch(e){ /* settings just last for this visit */ }
   HINT_AFTER = settings.hintAfter;
   function saveSettings(){ try{ localStorage.setItem(SET_KEY, JSON.stringify(settings)); }catch(e){} }
+  function formatReviewMinutes(minutes){return minutes<60?`${minutes} min`:minutes%60===0?`${minutes/60} hr${minutes===60?'':'s'}`:`${Math.floor(minutes/60)} hr ${minutes%60} min`;}
+  function updateReviewScheduleHint(){
+    const schedule=settings.reviewSchedule||normalizeReviewSchedule();
+    const copy=document.getElementById('grade-help-copy');
+    if(copy)copy.textContent=`Again returns after ${schedule.againAfterCards} other card${schedule.againAfterCards===1?'':'s'} when available; its later due time is ${formatReviewMinutes(schedule.againMinutes)}. Hard returns after ${schedule.hardAfterCards} other cards; due later in ${formatReviewMinutes(schedule.hardMinutes)}. Good starts at ${schedule.goodDays} day${schedule.goodDays===1?'':'s'}, Easy at ${schedule.easyDays} days; later intervals grow with successful reviews.`;
+    document.getElementById('grade-again').title=`Return after ${schedule.againAfterCards} other cards when available; due later in ${formatReviewMinutes(schedule.againMinutes)}`;
+    document.getElementById('grade-hard').title=`Return after ${schedule.hardAfterCards} other cards when available; due later in ${formatReviewMinutes(schedule.hardMinutes)}`;
+    document.getElementById('grade-good').title=`Start with a ${schedule.goodDays}-day interval; later intervals grow with successful reviews`;
+    document.getElementById('grade-easy').title=`Start with a ${schedule.easyDays}-day interval; later intervals grow with successful reviews`;
+  }
+  function renderReviewScheduleSettings(){
+    const schedule=settings.reviewSchedule||normalizeReviewSchedule();
+    document.getElementById('review-preset').value=schedule.preset;
+    document.getElementById('review-custom-controls').hidden=schedule.preset!=='custom';
+    document.getElementById('review-again-cards').value=schedule.againAfterCards;
+    document.getElementById('review-again-minutes').value=schedule.againMinutes;
+    document.getElementById('review-hard-cards').value=schedule.hardAfterCards;
+    document.getElementById('review-hard-minutes').value=schedule.hardMinutes;
+    document.getElementById('review-good-days').value=schedule.goodDays;
+    document.getElementById('review-easy-days').value=schedule.easyDays;
+    document.getElementById('review-schedule-description').textContent=`Again: after ${schedule.againAfterCards} other card${schedule.againAfterCards===1?'':'s'} in this session; due later in ${formatReviewMinutes(schedule.againMinutes)}. Hard: after ${schedule.hardAfterCards} other cards; due later in ${formatReviewMinutes(schedule.hardMinutes)}. Good starts at ${schedule.goodDays} day${schedule.goodDays===1?'':'s'}, Easy at ${schedule.easyDays} days; successful reviews gradually extend these intervals.`;
+    updateReviewScheduleHint();
+  }
+  function setReviewPreset(preset){
+    const prior=settings.reviewSchedule||normalizeReviewSchedule();
+    settings.reviewSchedule=preset==='custom'?{...prior,preset:'custom'}:{...REVIEW_PRESETS[preset],preset};
+    renderReviewScheduleSettings();saveSettings();
+  }
+  function updateCustomReviewSchedule(input){
+    if(!input.checkValidity()){input.reportValidity();return;}
+    const key={
+      'review-again-cards':'againAfterCards','review-again-minutes':'againMinutes',
+      'review-hard-cards':'hardAfterCards','review-hard-minutes':'hardMinutes',
+      'review-good-days':'goodDays','review-easy-days':'easyDays'
+    }[input.id];if(!key)return;
+    settings.reviewSchedule=normalizeReviewSchedule({...settings.reviewSchedule,[key]:Number(input.value),preset:'custom'});
+    renderReviewScheduleSettings();saveSettings();
+  }
+  function renderDailyGoalControls(){
+    const modeInput=document.getElementById('daily-goal-mode'),valueInput=document.getElementById('daily-goal-value');
+    modeInput.value=settings.dailyGoalMode;
+    const values=settings.dailyGoalMode==='time'?[['5','5 minutes'],['10','10 minutes'],['15','15 minutes'],['20','20 minutes']]:[['5','5 questions'],['10','10 questions'],['20','20 questions'],['30','30 questions'],['50','50 questions']];
+    valueInput.replaceChildren(...values.map(([value,label])=>{const option=document.createElement('option');option.value=value;option.textContent=label;return option;}));
+    if(!values.some(([value])=>value===String(settings.dailyGoalValue)))settings.dailyGoalValue=values[0][0];
+    valueInput.value=String(settings.dailyGoalValue);document.getElementById('daily-include-new').checked=settings.dailyIncludeNew;
+  }
+  function dailyQuestionBudget(){const value=Math.max(1,Number(settings.dailyGoalValue)||5);return settings.dailyGoalMode==='time'?value*2:value;}
+  function getWeakPracticeTasks(){
+    const tasks=[];const seen=new Set();
+    sheetCandidates.forEach(deck=>deck.cards.forEach(card=>eligibleForms(card).forEach(form=>{
+      const key=conjugationSkillKey(card,form.label);if(seen.has(key))return;
+      const stats=conjugationSkill(card,form.label);if(conjugationSkillStatus(stats)!=='Needs practice')return;
+      seen.add(key);tasks.push({card,formLabel:form.label,wrongStreak:stats.wrongStreak||0,attempts:stats.attempts||0});
+    })));
+    return tasks.sort((a,b)=>b.wrongStreak-a.wrongStreak||b.attempts-a.attempts);
+  }
+  function getNewPracticeWords(){
+    const seen=new Set();return sheetCandidates.flatMap(deck=>deck.cards).filter(card=>{
+      if(!card||(card.kanji||card.front)==null)return false;
+      const key=cardReviewKey(card);if(seen.has(key)||reviewProgress[key])return false;seen.add(key);return true;
+    });
+  }
+  function buildDailyPracticePlan(){
+    const budget=dailyQuestionBudget(),due=dueWordCards(),weak=getWeakPracticeTasks(),includeNew=settings.dailyIncludeNew;
+    const newWords=includeNew?getNewPracticeWords():[];
+    let weakCount=Math.min(weak.length,Math.ceil(budget*.3));
+    let dueCount=Math.min(due.length,budget-weakCount);
+    weakCount+=Math.min(weak.length-weakCount,budget-dueCount-weakCount);
+    if(!includeNew){let room=budget-dueCount-weakCount;const moreDue=Math.min(due.length-dueCount,room);dueCount+=moreDue;room-=moreDue;weakCount+=Math.min(weak.length-weakCount,room);}
+    const remaining=Math.max(0,budget-dueCount-weakCount);const newCount=Math.min(newWords.length,includeNew?remaining:0);
+    const wordCards=[...due.slice(0,dueCount),...newWords.slice(0,newCount)];
+    const steps=[];
+    if(wordCards.length)steps.push({type:'words',label:'Word cards',cards:wordCards,dueCount:Math.min(dueCount,wordCards.length),newCount});
+    if(weakCount)steps.push({type:'weak',label:'Weak conjugation forms',tasks:weak.slice(0,weakCount)});
+    return {steps,dueAvailable:due.length,weakAvailable:weak.length,newAvailable:newWords.length,budget};
+  }
+  function updateDailyPracticeSuggestion(){
+    renderDailyGoalControls();const plan=buildDailyPracticePlan();
+    const goal=settings.dailyGoalMode==='time'?`up to about ${plan.budget} quick prompts for a ${settings.dailyGoalValue}-minute goal`:`up to ${settings.dailyGoalValue} questions`;
+    document.getElementById('daily-practice-summary').textContent=`A flexible suggestion based on your reviews and practice history: ${goal}. A time goal is an estimate, not a timer.`;
+    const parts=[];
+    parts.push(`Due reviews: ${plan.dueAvailable}${plan.steps.find(step=>step.type==='words')?` · ${plan.steps.find(step=>step.type==='words').dueCount} in this session`:''}`);
+    parts.push(`Weak conjugation forms: ${plan.weakAvailable}${plan.steps.find(step=>step.type==='weak')?` · ${plan.steps.find(step=>step.type==='weak').tasks.length} in this session`:''}`);
+    if(settings.dailyIncludeNew)parts.push(`New cards: ${plan.newAvailable}${plan.steps.find(step=>step.type==='words')?` · ${plan.steps.find(step=>step.type==='words').newCount} in this session`:''}`);
+    document.getElementById('daily-practice-breakdown').textContent=parts.join('  ·  ');
+    const button=document.getElementById('daily-practice-start');button.disabled=!plan.steps.length;
+    button.textContent=plan.steps.length?'Start this suggestion →':'Nothing due or weak right now';
+    if(!plan.steps.length)document.getElementById('daily-practice-summary').textContent=settings.dailyIncludeNew&&plan.newAvailable===0?'You are caught up, and there are no unreviewed words in the current decks. Browse Flashcards to choose something new.':'You are caught up. Turn on new vocabulary to add fresh cards, or browse the decks at your own pace.';
+    return plan;
+  }
+  function startDailyPractice(){
+    const plan=updateDailyPracticeSuggestion();if(!plan.steps.length)return;
+    dailyPlan={steps:plan.steps,index:0};startDailyPracticeStep();
+  }
+  function startDailyPracticeStep(){
+    if(!dailyPlan)return;const step=dailyPlan.steps[dailyPlan.index];if(!step)return;
+    if(step.type==='words'){
+      allCards=step.cards.slice();currentSheetName='Daily practice · vocabulary';reviewSessionKeys=allCards.map(cardReviewKey);startStudy({fromDaily:true,dailyWords:allCards});
+    }else{
+      const cards=[];const cardIndices=new Map();step.tasks.forEach(task=>{const key=cardReviewKey(task.card);if(!cardIndices.has(key)){cardIndices.set(key,cards.length);cards.push(task.card);}});
+      allCards=cards;currentSheetName='Daily practice · weak forms';startStudy({fromDaily:true,weakTasks:step.tasks.map(task=>({cardIndex:cardIndices.get(cardReviewKey(task.card)),formLabel:task.formLabel}))});
+    }
+  }
   // first time: only N5 forms are switched on, so nothing is overwhelming
   function defaultDisabled(){ return Object.keys(FORM_INFO).filter(k => FORM_INFO[k].level !== 'N5'); }
   function disabledList(){ if(!settings.disabled) settings.disabled = defaultDisabled(); return settings.disabled; }
@@ -1738,16 +2207,17 @@
     const levels = levelsPresent();
     levels.forEach(lv => {
       const labels = formLabels.filter(l => levelOf(l) === lv).sort((a, b) => formOrder(a) - formOrder(b));
-      const sec = document.createElement('div'); sec.className = 'set-level';
+      const sec = document.createElement('details'); sec.className = 'set-level';
+      const head = document.createElement('summary'); head.className = 'set-level-head';
       if(levels.length > 1){
-        const head = document.createElement('label'); head.className = 'set-level-head';
         const lvCb = document.createElement('input'); lvCb.type = 'checkbox'; lvCb.dataset.level = lv;
         const t = document.createElement('span'); t.textContent = lv === 'Other' ? 'Other forms' : lv + ' forms';
         const cnt = document.createElement('span'); cnt.className = 'set-count';
         head.appendChild(lvCb); head.appendChild(t); head.appendChild(cnt);
+        lvCb.addEventListener('click',event=>event.stopPropagation());
         lvCb.addEventListener('change', () => { labels.forEach(l => setFormOn(l, lvCb.checked)); saveSettings(); refreshSettingsUI(); applySettings(); });
-        sec.appendChild(head);
-      }
+      }else{head.textContent=lv==='Other'?'Other forms':lv+' forms';}
+      sec.appendChild(head);
       const grid = document.createElement('div'); grid.className = 'set-grid';
       if(levels.length <= 1) grid.style.marginLeft = '0';
       labels.forEach(l => {
@@ -1777,10 +2247,14 @@
     document.getElementById('opt-reading').checked = settings.showReading;
     document.getElementById('opt-form-label').checked = settings.showFormLabel;
     document.getElementById('opt-hint').value = settings.hintAfter;
+    document.getElementById('drill-question-count').value=settings.drillQuestionCount;
+    document.getElementById('drill-focus').value=settings.drillFocus;
+    document.querySelectorAll('input[name="drill-answer-mode"]').forEach(input=>input.checked=input.value===settings.drillAnswerMode);
     document.getElementById('flip-key-display').textContent=flipLabel;
     document.getElementById('flip-key-change').textContent=waitingForFlipKey?'Press a key…':'Choose a key';
     document.getElementById('flip-hint').textContent=`tap or press ${flipLabel} to reveal`;
     document.getElementById('card').setAttribute('aria-label',`Flashcard. Press ${flipLabel} to reveal the other side.`);
+    updateFormSkillProgress();
   }
   function keyLabel(code){
     if(code==='Space')return 'Space';
@@ -2051,13 +2525,14 @@
     const sw = document.getElementById('mode-switch');
     sw.style.display = formLabels.length && !isKanaDeck ? 'inline-flex' : 'none';
     sw.querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+    document.getElementById('drill-setup').style.display=mode==='drill'&&!drillStarted?'block':'none';
     refreshSettingsUI();
   }
 
-  function renderDrill(c){
+  function renderDrill(c,formLabel){
     const options = eligibleForms(c);
-    const pick = chooseForm(c, options);
-    drill = { card: c, pick: pick, answered: false };
+    const pick = options.find(option=>normForm(option.label)===normForm(formLabel))||chooseForm(c, options);
+    drill = { card: c, pick: pick, answered: false, usedHint: false };
 
     document.getElementById('d-tag').textContent = c.group;
     document.getElementById('d-idx').textContent = (pos+1) + ' / ' + queue.length;
@@ -2066,13 +2541,24 @@
     document.getElementById('d-meaning').textContent = c.meaning || '';
     const pr = document.getElementById('d-prompt');
     setDrillPrompt(pr, pick.label);
+    renderConjugationSkillStatus(c,pick.label);
     const input = document.getElementById('d-input');
     input.value = ''; input.disabled = false; input.className = '';
+    document.getElementById('d-primary').disabled=settings.drillAnswerMode==='choice';
+    document.getElementById('d-primary').textContent=settings.drillAnswerMode==='choice'?'Choose an answer above':'Check';
+    const choiceRoot=document.getElementById('d-choice-options');choiceRoot.replaceChildren();choiceRoot.hidden=settings.drillAnswerMode!=='choice';
+    input.hidden=settings.drillAnswerMode==='choice';
+    if(settings.drillAnswerMode==='choice'){
+      const correct=norm(pick.value),distractors=[];
+      filteredCards.forEach(other=>eligibleForms(other).forEach(form=>{const value=String(form.value||'').trim();if(value&&norm(value)!==correct&&!distractors.some(item=>norm(item)===norm(value)))distractors.push(value);}));
+      const optionsForQuestion=shuffle([pick.value,...shuffle(distractors).slice(0,3)]);
+      optionsForQuestion.forEach(value=>{const button=document.createElement('button');button.type='button';button.className='d-choice';button.textContent=value;button.lang='ja';choiceRoot.appendChild(button);});
+    }
     const fb = document.getElementById('d-feedback');
     fb.textContent = ''; fb.className = 'd-feedback';
     document.getElementById('d-extras').innerHTML = '';
+    document.getElementById('d-matrix-title').hidden=true;
     document.getElementById('d-show').style.display = '';
-    document.getElementById('d-primary').textContent = 'Check';
     document.getElementById('d-hint').style.display = 'none';
     document.getElementById('d-hint-btn').style.display = missCount(pick.label) >= HINT_AFTER ? '' : 'none';
     document.getElementById('mem-reset').style.display = 'inline-block';
@@ -2080,7 +2566,31 @@
     document.getElementById('progress-label').textContent = pos + ' / ' + sessionTotal;
     document.getElementById('known-label').textContent = knownCount + ' known';
     document.getElementById('progress-fill').style.width = (sessionTotal ? (pos/sessionTotal*100) : 0) + '%';
-    input.focus();
+    if(settings.drillAnswerMode==='choice')choiceRoot.querySelector('.d-choice')?.focus();else input.focus();
+  }
+
+  function renderDrillSetup(){
+    const selectedForms=new Set(filteredCards.flatMap(card=>eligibleForms(card).map(form=>normForm(form.label))));
+    const tasks=filteredCards.flatMap(card=>eligibleForms(card).filter(form=>drillFormMatchesFocus(card,form.label)));
+    const countLabel=settings.drillQuestionCount==='all'?'all available':settings.drillQuestionCount;
+    const modeLabel=settings.drillAnswerMode==='choice'?'choose an answer':'type the answer';
+    document.getElementById('drill-setup-summary').textContent=`${selectedForms.size} form${selectedForms.size===1?'':'s'} selected · ${tasks.length} matching questions · ${countLabel} questions · ${modeLabel}. Change forms, focus, or answer type in Settings.`;
+    document.getElementById('drill-start').disabled=tasks.length===0;
+  }
+
+  function startConjugationDrill(){
+    const available=filteredCards.flatMap((card,cardIndex)=>eligibleForms(card).filter(form=>drillFormMatchesFocus(card,form.label)).map(form=>({cardIndex,formLabel:form.label})));
+    if(!available.length){renderDrillSetup();return;}
+    drillTasks=shuffle(available);
+    if(settings.drillQuestionCount!=='all')drillTasks=drillTasks.slice(0,Number(settings.drillQuestionCount));
+    queue=drillTasks.map((_,index)=>index);pos=0;knownCount=0;sessionTotal=queue.length;drillStarted=true;
+    document.getElementById('done-screen').style.display='none';renderCard();
+  }
+
+  function drillFormMatchesFocus(card,label){
+    const focus=settings.drillFocus||'all';if(focus==='all')return true;
+    const status=conjugationSkillStatus(conjugationSkill(card,label));
+    return focus==='needs-practice'?status==='Needs practice':status==='Learning'||status==='Needs practice';
   }
 
   function revealDrill(correct, gaveUp){
@@ -2088,9 +2598,18 @@
     drill.answered = true;
     drill.correct = correct;
     const c = drill.card, answer = drill.pick.value;
+    recordConjugationSkill(c,drill.pick.label,correct,gaveUp||drill.usedHint);
+    renderConjugationSkillStatus(c,drill.pick.label);
+    updateFormSkillProgress();
     const input = document.getElementById('d-input');
     const fb = document.getElementById('d-feedback');
     input.disabled = true;
+    document.querySelectorAll('#d-choice-options .d-choice').forEach(button=>{
+      button.disabled=true;
+      const matches=norm(button.textContent)===norm(answer);
+      if(matches)button.classList.add('correct');
+      else if(button.dataset.selected==='true')button.classList.add('incorrect');
+    });
     input.className = correct ? 'ok' : 'bad';
     const mk = missKey(drill.pick.label);
     memory.miss[mk] = correct ? Math.max(0, (memory.miss[mk] || 0) - 1) : (memory.miss[mk] || 0) + 1;
@@ -2110,19 +2629,18 @@
     }
     // show every form of this word, highlighting the one that was asked
     const ex = document.getElementById('d-extras');
-    ex.innerHTML = '';
-    const shownR = shownExtras(c);
-    ex.classList.toggle('dense', shownR.length > 40);
+    ex.replaceChildren();
+    const shownR = formsFor(c);
     document.getElementById('d-reading').textContent = furiganaToShow(c);
     shownR.forEach(x => {
-      const d = document.createElement('div');
-      d.className = 'extra' + (x.value.length > 14 ? ' wide' : '') + (x === drill.pick ? ' hit' : '');
-      const l = document.createElement('span'); l.className = 'lbl'; l.textContent = labelText(x.label);
-      const v = document.createElement('span'); v.className = 'val'; v.textContent = x.value;
-      d.appendChild(l); d.appendChild(v);
-      ex.appendChild(d);
+      const row=document.createElement('tr');if(normForm(x.label)===normForm(drill.pick.label))row.className='hit';
+      const label=document.createElement('th');label.scope='row';label.textContent=labelText(x.label);
+      const value=document.createElement('td');value.textContent=x.value;
+      row.append(label,value);ex.appendChild(row);
     });
     document.getElementById('d-show').style.display = 'none';
+    document.getElementById('d-matrix-title').hidden=false;
+    document.getElementById('d-primary').disabled=false;
     document.getElementById('d-primary').textContent = 'Next →';
     if(!correct && missCount(drill.pick.label) >= HINT_AFTER) showHint(true);
     else document.getElementById('d-hint').style.display = 'none';
@@ -2131,6 +2649,7 @@
   function drillPrimary(){
     if(!drill) return;
     if(!drill.answered){
+      if(settings.drillAnswerMode==='choice')return;
       const typed = norm(romajiToKana(document.getElementById('d-input').value, true));
       if(!typed) return;
       const answer = norm(drill.pick.value);
@@ -2151,24 +2670,31 @@
   }
 
   document.getElementById('d-primary').addEventListener('click', drillPrimary);
+  document.getElementById('drill-start').addEventListener('click',startConjugationDrill);
+  document.getElementById('d-choice-options').addEventListener('click',event=>{
+    const button=event.target.closest('.d-choice');if(!button||!drill||drill.answered)return;
+    button.dataset.selected='true';
+    revealDrill(norm(button.textContent)===norm(drill.pick.value),false);
+  });
   document.getElementById('cheat-btn').addEventListener('click', ()=>{
     const box = document.getElementById('cheat');
     if(box.style.display === 'block'){ box.style.display = 'none'; return; }
     renderCheat(); box.style.display = 'block';
   });
-  document.getElementById('d-hint-btn').addEventListener('click', ()=>{ if(drill && !drill.answered) showHint(false); });
+  document.getElementById('d-hint-btn').addEventListener('click', ()=>{ if(drill && !drill.answered){drill.usedHint=true;showHint(false);} });
   (function(){
     const btn = document.getElementById('mem-reset'); let armed = false, timer = null;
     btn.addEventListener('click', ()=>{
       if(!armed){
-        armed = true; btn.textContent = 'Tap again to erase your mistake history';
-        timer = setTimeout(()=>{ armed = false; btn.textContent = 'Reset practice memory'; }, 4000);
+        armed = true; btn.textContent = 'Tap again to erase drill progress and mistakes';
+        timer = setTimeout(()=>{ armed = false; btn.textContent = 'Reset drill progress'; }, 4000);
         return;
       }
       clearTimeout(timer); armed = false;
-      memory = { miss:{}, seen:{}, last:{} }; saveMemory();
+      memory = { miss:{}, seen:{}, last:{}, skills:{} }; saveMemory();
       btn.textContent = 'Memory cleared ✓';
-      setTimeout(()=>{ btn.textContent = 'Reset practice memory'; }, 2000);
+      updateFormSkillProgress();
+      setTimeout(()=>{ btn.textContent = 'Reset drill progress'; }, 2000);
       updateModeUI();
     });
   })();
@@ -2195,6 +2721,26 @@
     setGroup(activeGroup);
   });
   document.getElementById('groups').addEventListener('change',e=>setGroup(e.target.value));
+  document.getElementById('custom-set-grammar-search').addEventListener('input',renderCustomGrammarChoices);
+  document.getElementById('custom-set-activity').addEventListener('change',event=>{document.getElementById('custom-set-focus').disabled=event.target.value!=='conjugation';});
+  document.getElementById('custom-set-save').addEventListener('click',()=>{
+    const name=document.getElementById('custom-set-name').value.trim();
+    const deckRefs=[...customSetSelectedDeckRefs],grammarIds=[...customSetSelectedGrammarIds];
+    const status=document.getElementById('custom-set-status');
+    if(!name){status.textContent='Give the set a name first.';return;}
+    if(!deckRefs.length&&!grammarIds.length){status.textContent='Choose at least one vocabulary deck or grammar pattern.';return;}
+    const activity=document.getElementById('custom-set-activity').value;
+    const focus=activity==='conjugation'?document.getElementById('custom-set-focus').value:'all';
+    const deckGroups=Object.fromEntries([...customSetSelectedGroups].map(([ref,groups])=>[ref,[...groups]]));
+    const set={id:`set-${Date.now()}-${Math.random().toString(36).slice(2,7)}`,name,deckRefs,deckGroups,grammarIds,activity,focus,createdAt:Date.now()};
+    const next=[...customPracticeSets,set];
+    try{localStorage.setItem(CUSTOM_PRACTICE_SETS_KEY,JSON.stringify(next));}
+    catch(error){status.textContent='Could not save this set in the browser. Try selecting fewer items.';return;}
+    customPracticeSets=next;customSetSelectedDeckRefs.clear();customSetSelectedGroups.clear();customSetSelectedGrammarIds.clear();
+    document.getElementById('custom-set-name').value='';document.getElementById('custom-set-builder').open=false;
+    document.getElementById('custom-set-activity').value='cards';document.getElementById('custom-set-focus').value='all';document.getElementById('custom-set-focus').disabled=true;
+    renderCustomPracticeUI();status.textContent=`Saved “${name}”.`;
+  });
 
   function shuffle(arr){
     const a = arr.slice();
@@ -2207,6 +2753,7 @@
 
   function setGroup(g){
     activeGroup = g;
+    drillStarted=false;drillTasks=[];
     filteredCards = g==='All' ? allCards.slice() : allCards.filter(c=>c.group===g);
     if(mode === 'drill') filteredCards = filteredCards.filter(c => eligibleForms(c).length > 0);
     queue = shuffle(filteredCards.map((_,i)=>i));
@@ -2222,7 +2769,8 @@
     document.getElementById('card-navigation').style.display = mode==='cards' ? 'flex' : 'none';
     document.getElementById('controls').style.display = mode==='cards' ? 'flex' : 'none';
     document.getElementById('grade-help').hidden = mode!=='cards'||!settings.showReviewTip;
-    document.getElementById('drill').style.display = mode==='drill' ? 'flex' : 'none';
+    document.getElementById('drill').style.display = 'none';
+    document.getElementById('drill-setup').style.display = mode==='drill' ? 'block' : 'none';
     updateModeUI();
     renderCard();
   }
@@ -2232,6 +2780,7 @@
     return reading&&kanji!==reading&&/[\u3400-\u4DBF\u4E00-\u9FFF々]/.test(kanji)?reading:'';
   }
   function renderCard(){
+    updateReviewScheduleHint();
     const card = document.getElementById('card');
     card.classList.remove('flipped');
     setGradeButtonsEnabled(queue.includes(displayedCardIndex));
@@ -2239,11 +2788,22 @@
     emptyMsg.style.display = 'none';
     if(mode === 'drill' && filteredCards.length === 0){
       document.getElementById('drill').style.display = 'none';
+      document.getElementById('drill-setup').style.display = 'none';
       emptyMsg.style.display = 'block';
       return;
     }
+    if(mode === 'drill'){
+      if(!drillStarted){document.getElementById('drill').style.display='none';document.getElementById('drill-setup').style.display='block';renderDrillSetup();return;}
+      if(pos >= queue.length){showDone();return;}
+      const task=drillTasks[queue[pos]];if(!task){showDone();return;}
+      displayedCardIndex=task.cardIndex;
+      document.getElementById('drill-setup').style.display='none';document.getElementById('drill').style.display='flex';
+      renderDrill(filteredCards[task.cardIndex],task.formLabel);
+      return;
+    }
     if(!queue.length){
-      showDone();
+      if(!filteredCards.length)showEmptyStudyState();
+      else showDone();
       return;
     }
     if(displayedCardIndex===null){displayedCardIndex=queue[pos];cardHistory=[displayedCardIndex];historyPos=0;}
@@ -2251,7 +2811,7 @@
     setGradeButtonsEnabled(pendingPos>=0);
     if(pendingPos>=0)pos=pendingPos;
     const c = filteredCards[displayedCardIndex];
-    if(mode === 'drill'){ renderDrill(c); return; }
+    if(!c){showEmptyStudyState();return;}
     const frontKanji=document.getElementById('front-kanji');
     frontKanji.classList.toggle('grammar-prompt',currentSheetName==='Japanese Patterns');
     frontKanji.textContent = c.front;
@@ -2290,6 +2850,19 @@
     document.getElementById('progress-fill').style.width = (sessionTotal ? (knownCount/sessionTotal*100) : 0) + '%';
   }
 
+  function showEmptyStudyState(){
+    document.getElementById('stage').style.display='none';
+    document.getElementById('card-navigation').style.display='none';
+    document.getElementById('controls').style.display='none';
+    document.getElementById('grade-help').hidden=true;
+    document.getElementById('done-screen').style.display='none';
+    document.getElementById('drill').style.display='none';
+    document.getElementById('drill-setup').style.display='none';
+    const message=document.getElementById('drill-empty');
+    message.textContent='No cards were available in this selection. Use “← Flashcards” above to choose another deck.';
+    message.style.display='block';
+  }
+
   function setGradeButtonsEnabled(enabled){document.querySelectorAll('#controls [data-grade]').forEach(button=>{button.disabled=!enabled;});}
   function flipStudyCard(){
     const card=document.getElementById('card');
@@ -2304,7 +2877,8 @@
     queue.splice(queuePos,1);
     pos=queuePos;
     if(grade==='again'||grade==='hard'){
-      const waitFor=grade==='again'?2:5;
+      const schedule=settings.reviewSchedule||normalizeReviewSchedule();
+      const waitFor=grade==='again'?schedule.againAfterCards:schedule.hardAfterCards;
       const insertAt=pos+waitFor;
       if(insertAt>=queue.length){queue.push(cardIndex);pos=0;}
       else queue.splice(insertAt,0,cardIndex);
@@ -2322,9 +2896,15 @@
     document.getElementById('controls').style.display = 'none';
     document.getElementById('grade-help').hidden = true;
     document.getElementById('drill').style.display = 'none';
+    document.getElementById('drill-setup').style.display = 'none';
     document.getElementById('done-screen').style.display = 'block';
-    document.getElementById('done-summary').textContent =
-      `You rated all ${sessionTotal} card${sessionTotal===1?'':'s'}. Cards marked Again or Hard returned during the session.`;
+    const continueButton=document.getElementById('daily-continue');
+    const nextDailyStep=dailyPlan&&dailyPlan.steps[dailyPlan.index+1];
+    continueButton.hidden=!nextDailyStep;
+    if(nextDailyStep){const count=nextDailyStep.type==='words'?nextDailyStep.cards.length:nextDailyStep.tasks.length;continueButton.textContent=`Continue with ${nextDailyStep.label.toLowerCase()} (${count}) →`;}
+    document.getElementById('done-summary').textContent = mode==='drill'
+      ? `You completed ${sessionTotal} conjugation question${sessionTotal===1?'':'s'}.`
+      : `You rated all ${sessionTotal} card${sessionTotal===1?'':'s'}. Cards marked Again or Hard returned during the session.`;
     document.getElementById('progress-fill').style.width = '100%';
     document.getElementById('progress-label').textContent = sessionTotal + ' / ' + sessionTotal;
   }
@@ -2381,7 +2961,7 @@
   document.querySelectorAll('#controls [data-grade]').forEach(button=>button.addEventListener('click',()=>gradeCurrentCard(button.dataset.grade)));
   document.getElementById('restart-btn').addEventListener('click', ()=> setGroup(activeGroup));
   function goToTabs(){
-    deckCount.textContent = '';
+    if(deckCount)deckCount.textContent = '';
     renderDeckPicker();
     goBackToPage('flashcards');
   }
@@ -2411,6 +2991,15 @@
     let v = parseInt(e.target.value) || 3; v = Math.max(1, Math.min(10, v));
     e.target.value = v; settings.hintAfter = v; HINT_AFTER = v; saveSettings(); refreshSettingsUI();
   });
+  document.getElementById('drill-question-count').addEventListener('change',event=>{
+    settings.drillQuestionCount=event.target.value;saveSettings();if(mode==='drill')setGroup(activeGroup);
+  });
+  document.getElementById('drill-focus').addEventListener('change',event=>{
+    settings.drillFocus=event.target.value;saveSettings();if(mode==='drill')setGroup(activeGroup);
+  });
+  document.querySelectorAll('input[name="drill-answer-mode"]').forEach(input=>input.addEventListener('change',event=>{
+    if(!event.target.checked)return;settings.drillAnswerMode=event.target.value;saveSettings();if(mode==='drill')setGroup(activeGroup);
+  }));
 
   document.getElementById('flip-key-change').addEventListener('click',()=>{
     waitingForFlipKey=true;
