@@ -1,0 +1,5510 @@
+{
+  "questions": [
+    {
+      "id": "b1-recall-01",
+      "grammarId": "b1",
+      "type": "recall",
+      "prompt": "You are telling someone your job politely: “I am a company employee.” Which basic pattern do you use?",
+      "answer": "NはNです",
+      "acceptedAnswers": [
+        "NはNです",
+        "〜は〜です"
+      ],
+      "hint": "は marks the topic; the sentence ends politely.",
+      "explanation": "“A is B”: topic + は + noun + です."
+    },
+    {
+      "id": "b1-use-01",
+      "grammarId": "b1",
+      "type": "sentence-completion",
+      "prompt": "My mother is a nurse.",
+      "sentence": "母[はは]は看護師[かんごし]___。",
+      "answer": "です",
+      "acceptedAnswers": [
+        "です"
+      ],
+      "explanation": "です is the polite “is”."
+    },
+    {
+      "id": "b1-use-02",
+      "grammarId": "b1",
+      "type": "sentence-completion",
+      "prompt": "Today is Sunday. (add the topic particle)",
+      "sentence": "今日[きょう]___日曜日[にちようび]です。",
+      "answer": "は",
+      "acceptedAnswers": [
+        "は"
+      ],
+      "explanation": "は marks the topic and is read “wa”."
+    },
+    {
+      "id": "b2-recall-01",
+      "grammarId": "b2",
+      "type": "recall",
+      "prompt": "You want to ask politely, “Is that a dictionary?” Which pattern do you use?",
+      "answer": "NはNですか",
+      "acceptedAnswers": [
+        "NはNですか",
+        "〜は〜ですか"
+      ],
+      "hint": "Take the “A is B” sentence and add one particle.",
+      "explanation": "Adding か to です makes a yes/no question."
+    },
+    {
+      "id": "b2-use-01",
+      "grammarId": "b2",
+      "type": "sentence-completion",
+      "prompt": "Are you a university student?",
+      "sentence": "あなたは大学生[だいがくせい]です___。",
+      "answer": "か",
+      "acceptedAnswers": [
+        "か"
+      ],
+      "explanation": "か turns the statement into a question."
+    },
+    {
+      "id": "b2-use-02",
+      "grammarId": "b2",
+      "type": "sentence-completion",
+      "prompt": "Is this your key? (finish politely)",
+      "sentence": "これはあなたの鍵[かぎ]___。",
+      "answer": "ですか",
+      "acceptedAnswers": [
+        "ですか"
+      ],
+      "explanation": "Noun + ですか."
+    },
+    {
+      "id": "b3-recall-01",
+      "grammarId": "b3",
+      "type": "recall",
+      "prompt": "You want to correct someone politely: “I am not a teacher.” Which ending replaces です?",
+      "answer": "じゃありません",
+      "acceptedAnswers": [
+        "じゃありません",
+        "ではありません",
+        "NはNじゃありません"
+      ],
+      "hint": "It is the polite negative of です.",
+      "explanation": "じゃありません (spoken) or ではありません (more formal)."
+    },
+    {
+      "id": "b3-use-01",
+      "grammarId": "b3",
+      "type": "sentence-completion",
+      "prompt": "This is not my bag.",
+      "sentence": "これは私[わたし]のかばん___。",
+      "answer": "じゃありません",
+      "acceptedAnswers": [
+        "じゃありません",
+        "ではありません",
+        "じゃないです"
+      ],
+      "explanation": "Negative of です."
+    },
+    {
+      "id": "b3-use-02",
+      "grammarId": "b3",
+      "type": "sentence-completion",
+      "prompt": "He is not Japanese.",
+      "sentence": "彼[かれ]は日本人[にほんじん]___。",
+      "answer": "じゃありません",
+      "acceptedAnswers": [
+        "じゃありません",
+        "ではありません",
+        "じゃないです"
+      ],
+      "explanation": "Noun + じゃありません."
+    },
+    {
+      "id": "b4-recall-01",
+      "grammarId": "b4",
+      "type": "recall",
+      "prompt": "You want to say politely that yesterday “was” a holiday, and that it “was not”. Which pair of endings do you use?",
+      "answer": "でした / じゃありませんでした",
+      "acceptedAnswers": [
+        "でした / じゃありませんでした",
+        "でした、じゃありませんでした",
+        "でした・じゃありませんでした",
+        "でした じゃありませんでした",
+        "でした / ではありませんでした"
+      ],
+      "hint": "Past forms of です.",
+      "explanation": "でした = was; じゃありませんでした = was not."
+    },
+    {
+      "id": "b4-use-01",
+      "grammarId": "b4",
+      "type": "sentence-completion",
+      "prompt": "Last night's dinner was curry.",
+      "sentence": "昨日[きのう]の晩[ばん]ご飯[はん]はカレー___。",
+      "answer": "でした",
+      "acceptedAnswers": [
+        "でした"
+      ],
+      "explanation": "Past of です."
+    },
+    {
+      "id": "b4-use-02",
+      "grammarId": "b4",
+      "type": "sentence-completion",
+      "prompt": "Ten years ago, he was not a doctor. (polite)",
+      "sentence": "十年前[じゅうねんまえ]、彼[かれ]は医者[いしゃ]___。",
+      "answer": "じゃありませんでした",
+      "acceptedAnswers": [
+        "じゃありませんでした",
+        "ではありませんでした",
+        "じゃなかったです"
+      ],
+      "explanation": "Past negative of です."
+    },
+    {
+      "id": "b5-recall-01",
+      "grammarId": "b5",
+      "type": "recall",
+      "prompt": "You want to say “my friend's car” by linking two nouns. Which pattern do you use?",
+      "answer": "NのN",
+      "acceptedAnswers": [
+        "NのN",
+        "のN",
+        "の"
+      ],
+      "hint": "One particle shows possession.",
+      "explanation": "N1のN2: N1 describes or owns N2."
+    },
+    {
+      "id": "b5-use-01",
+      "grammarId": "b5",
+      "type": "sentence-completion",
+      "prompt": "This is a Japanese-language book.",
+      "sentence": "これは日本語[にほんご]___本[ほん]です。",
+      "answer": "の",
+      "acceptedAnswers": [
+        "の"
+      ],
+      "explanation": "の links the two nouns."
+    },
+    {
+      "id": "b5-use-02",
+      "grammarId": "b5",
+      "type": "sentence-completion",
+      "prompt": "Tanaka's umbrella is red.",
+      "sentence": "田中[たなか]さん___傘[かさ]は赤[あか]いです。",
+      "answer": "の",
+      "acceptedAnswers": [
+        "の"
+      ],
+      "explanation": "の shows possession."
+    },
+    {
+      "id": "b6-recall-01",
+      "grammarId": "b6",
+      "type": "recall",
+      "prompt": "You are pointing at things without naming them: “this / that / that over there / which one”. List the four words.",
+      "answer": "これ・それ・あれ・どれ",
+      "acceptedAnswers": [
+        "これ・それ・あれ・どれ",
+        "これ それ あれ どれ",
+        "これ、それ、あれ、どれ",
+        "こそあど"
+      ],
+      "hint": "They stand alone and all end in れ.",
+      "explanation": "These replace a noun."
+    },
+    {
+      "id": "b6-use-01",
+      "grammarId": "b6",
+      "type": "sentence-completion",
+      "prompt": "(The object is in your own hand.) What is the name of this?",
+      "sentence": "___の名前[なまえ]は何[なん]ですか。",
+      "answer": "これ",
+      "acceptedAnswers": [
+        "これ"
+      ],
+      "explanation": "これ = near the speaker."
+    },
+    {
+      "id": "b6-use-02",
+      "grammarId": "b6",
+      "type": "sentence-completion",
+      "prompt": "(Three bags are lined up.) Which one is yours?",
+      "sentence": "あなたのかばんは___ですか。",
+      "answer": "どれ",
+      "acceptedAnswers": [
+        "どれ"
+      ],
+      "explanation": "どれ = which one (of three or more)."
+    },
+    {
+      "id": "b7-recall-01",
+      "grammarId": "b7",
+      "type": "recall",
+      "prompt": "You want to say “this / that / that over there / which” directly before a noun. List the four words.",
+      "answer": "この・その・あの・どの",
+      "acceptedAnswers": [
+        "この・その・あの・どの",
+        "この その あの どの",
+        "この、その、あの、どの",
+        "この・その・あの・どの + N"
+      ],
+      "hint": "All end in の.",
+      "explanation": "They must be followed by a noun."
+    },
+    {
+      "id": "b7-use-01",
+      "grammarId": "b7",
+      "type": "sentence-completion",
+      "prompt": "(The cake is right in front of you.) This cake is delicious.",
+      "sentence": "___ケーキはおいしいです。",
+      "answer": "この",
+      "acceptedAnswers": [
+        "この"
+      ],
+      "explanation": "この + noun, near the speaker."
+    },
+    {
+      "id": "b7-use-02",
+      "grammarId": "b7",
+      "type": "sentence-completion",
+      "prompt": "Which person is Mr. Sato?",
+      "sentence": "___人[ひと]が佐藤[さとう]さんですか。",
+      "answer": "どの",
+      "acceptedAnswers": [
+        "どの"
+      ],
+      "explanation": "どの + noun = which."
+    },
+    {
+      "id": "q1-recall-01",
+      "grammarId": "q1",
+      "type": "recall",
+      "prompt": "You are asking about locations: “here / there / over there / where”. List the four words.",
+      "answer": "ここ・そこ・あそこ・どこ",
+      "acceptedAnswers": [
+        "ここ・そこ・あそこ・どこ",
+        "ここ そこ あそこ どこ",
+        "ここ、そこ、あそこ、どこ"
+      ],
+      "hint": "Same こ・そ・あ・ど pattern, for places.",
+      "explanation": "Location words."
+    },
+    {
+      "id": "q1-use-01",
+      "grammarId": "q1",
+      "type": "sentence-completion",
+      "prompt": "Excuse me, where is the station?",
+      "sentence": "すみません、駅[えき]は___ですか。",
+      "answer": "どこ",
+      "acceptedAnswers": [
+        "どこ"
+      ],
+      "explanation": "どこ = where."
+    },
+    {
+      "id": "q1-use-02",
+      "grammarId": "q1",
+      "type": "sentence-completion",
+      "prompt": "(Pointing far from both people) The bank is over there.",
+      "sentence": "銀行[ぎんこう]は___です。",
+      "answer": "あそこ",
+      "acceptedAnswers": [
+        "あそこ"
+      ],
+      "explanation": "あそこ = far from both."
+    },
+    {
+      "id": "q2-recall-01",
+      "grammarId": "q2",
+      "type": "recall",
+      "prompt": "Which question word means “what”, with two readings depending on what follows?",
+      "answer": "何",
+      "acceptedAnswers": [
+        "何",
+        "なに",
+        "なん",
+        "何 / 何"
+      ],
+      "hint": "One kanji, read two ways.",
+      "explanation": "なん before です, の and counters; なに alone or before most particles."
+    },
+    {
+      "id": "q2-use-01",
+      "grammarId": "q2",
+      "type": "sentence-completion",
+      "prompt": "What time is it now?",
+      "sentence": "今[いま]、___時[じ]ですか。",
+      "answer": "何",
+      "acceptedAnswers": [
+        "何",
+        "なん"
+      ],
+      "explanation": "なん before a counter."
+    },
+    {
+      "id": "q2-use-02",
+      "grammarId": "q2",
+      "type": "sentence-completion",
+      "prompt": "What will you drink?",
+      "sentence": "___を飲[の]みますか。",
+      "answer": "何",
+      "acceptedAnswers": [
+        "何",
+        "なに"
+      ],
+      "explanation": "なに before を."
+    },
+    {
+      "id": "q3-recall-01",
+      "grammarId": "q3",
+      "type": "recall",
+      "prompt": "Which words mean “who”: the ordinary one and the more polite one?",
+      "answer": "だれ・どなた",
+      "acceptedAnswers": [
+        "だれ・どなた",
+        "だれ、どなた",
+        "だれ どなた",
+        "誰・どなた"
+      ],
+      "hint": "The polite one starts with ど.",
+      "explanation": "どなた is for people you should be respectful toward."
+    },
+    {
+      "id": "q3-use-01",
+      "grammarId": "q3",
+      "type": "sentence-completion",
+      "prompt": "Who made this cake?",
+      "sentence": "___がこのケーキを作[つく]りましたか。",
+      "answer": "だれ",
+      "acceptedAnswers": [
+        "だれ",
+        "誰",
+        "どなた"
+      ],
+      "explanation": "だれ + が asks for the subject."
+    },
+    {
+      "id": "q3-use-02",
+      "grammarId": "q3",
+      "type": "sentence-completion",
+      "prompt": "(Very politely, to a visitor) Who are you, may I ask?",
+      "sentence": "失礼[しつれい]ですが、___ですか。",
+      "answer": "どなた",
+      "acceptedAnswers": [
+        "どなた"
+      ],
+      "explanation": "どなた is polite “who”."
+    },
+    {
+      "id": "q4-recall-01",
+      "grammarId": "q4",
+      "type": "recall",
+      "prompt": "Which question word asks about a point in time and needs no particle after it?",
+      "answer": "いつ",
+      "acceptedAnswers": [
+        "いつ"
+      ],
+      "hint": "It means “when”.",
+      "explanation": "いつ = when."
+    },
+    {
+      "id": "q4-use-01",
+      "grammarId": "q4",
+      "type": "sentence-completion",
+      "prompt": "When is the test?",
+      "sentence": "テストは___ですか。",
+      "answer": "いつ",
+      "acceptedAnswers": [
+        "いつ"
+      ],
+      "explanation": "いつ = when."
+    },
+    {
+      "id": "q4-use-02",
+      "grammarId": "q4",
+      "type": "sentence-completion",
+      "prompt": "When will you return to your country?",
+      "sentence": "___国[くに]へ帰[かえ]りますか。",
+      "answer": "いつ",
+      "acceptedAnswers": [
+        "いつ"
+      ],
+      "explanation": "No に after いつ."
+    },
+    {
+      "id": "q5-recall-01",
+      "grammarId": "q5",
+      "type": "recall",
+      "prompt": "Which two question words mean “how many” and “how much (price)”?",
+      "answer": "いくつ・いくら",
+      "acceptedAnswers": [
+        "いくつ・いくら",
+        "いくつ、いくら",
+        "いくつ いくら"
+      ],
+      "hint": "Both begin with いく.",
+      "explanation": "いくつ counts things; いくら asks price."
+    },
+    {
+      "id": "q5-use-01",
+      "grammarId": "q5",
+      "type": "sentence-completion",
+      "prompt": "How much is this T-shirt?",
+      "sentence": "このTシャツは___ですか。",
+      "answer": "いくら",
+      "acceptedAnswers": [
+        "いくら"
+      ],
+      "explanation": "Price → いくら."
+    },
+    {
+      "id": "q5-use-02",
+      "grammarId": "q5",
+      "type": "sentence-completion",
+      "prompt": "How many eggs do you need?",
+      "sentence": "卵[たまご]は___要[い]りますか。",
+      "answer": "いくつ",
+      "acceptedAnswers": [
+        "いくつ"
+      ],
+      "explanation": "Number of items → いくつ."
+    },
+    {
+      "id": "p1-recall-01",
+      "grammarId": "p1",
+      "type": "recall",
+      "prompt": "Which particle marks the topic of a sentence and is pronounced “wa”?",
+      "answer": "は",
+      "acceptedAnswers": [
+        "は"
+      ],
+      "hint": "It is written with a kana normally read “ha”.",
+      "explanation": "は introduces what you are talking about."
+    },
+    {
+      "id": "p1-use-01",
+      "grammarId": "p1",
+      "type": "sentence-completion",
+      "prompt": "As for weekends, I usually sleep late.",
+      "sentence": "週末[しゅうまつ]___たいてい遅[おそ]くまで寝[ね]ます。",
+      "answer": "は",
+      "acceptedAnswers": [
+        "は"
+      ],
+      "explanation": "Topic marker."
+    },
+    {
+      "id": "p1-use-02",
+      "grammarId": "p1",
+      "type": "sentence-completion",
+      "prompt": "As for natto, I do not eat it.",
+      "sentence": "納豆[なっとう]___食[た]べません。",
+      "answer": "は",
+      "acceptedAnswers": [
+        "は"
+      ],
+      "explanation": "は sets natto as the (contrasted) topic."
+    },
+    {
+      "id": "p2-recall-01",
+      "grammarId": "p2",
+      "type": "recall",
+      "prompt": "Someone asks “Who cooked?” Which particle marks the person in your answer as the subject (new information)?",
+      "answer": "が",
+      "acceptedAnswers": [
+        "が"
+      ],
+      "hint": "It follows question words used as subjects.",
+      "explanation": "が marks the subject and new information."
+    },
+    {
+      "id": "p2-use-01",
+      "grammarId": "p2",
+      "type": "sentence-completion",
+      "prompt": "Who is in the room?",
+      "sentence": "部屋[へや]にだれ___いますか。",
+      "answer": "が",
+      "acceptedAnswers": [
+        "が"
+      ],
+      "explanation": "Question word as subject takes が."
+    },
+    {
+      "id": "p2-use-02",
+      "grammarId": "p2",
+      "type": "sentence-completion",
+      "prompt": "(Looking out the window) Oh, it is snowing!",
+      "sentence": "あ、雪[ゆき]___降[ふ]っています。",
+      "answer": "が",
+      "acceptedAnswers": [
+        "が"
+      ],
+      "explanation": "が presents a newly noticed event."
+    },
+    {
+      "id": "p3-recall-01",
+      "grammarId": "p3",
+      "type": "recall",
+      "prompt": "Which particle marks the thing an action is done to?",
+      "answer": "を",
+      "acceptedAnswers": [
+        "を",
+        "お"
+      ],
+      "hint": "Used before verbs such as 食べる or 読む.",
+      "explanation": "を marks the direct object."
+    },
+    {
+      "id": "p3-use-01",
+      "grammarId": "p3",
+      "type": "sentence-completion",
+      "prompt": "I read the newspaper every morning.",
+      "sentence": "毎朝[まいあさ]、新聞[しんぶん]___読[よ]みます。",
+      "answer": "を",
+      "acceptedAnswers": [
+        "を"
+      ],
+      "explanation": "Direct object."
+    },
+    {
+      "id": "p3-use-02",
+      "grammarId": "p3",
+      "type": "sentence-completion",
+      "prompt": "I bought new shoes.",
+      "sentence": "新[あたら]しい靴[くつ]___買[か]いました。",
+      "answer": "を",
+      "acceptedAnswers": [
+        "を"
+      ],
+      "explanation": "Direct object."
+    },
+    {
+      "id": "p4-recall-01",
+      "grammarId": "p4",
+      "type": "recall",
+      "prompt": "Which particle marks a specific clock time or the target of an action?",
+      "answer": "に",
+      "acceptedAnswers": [
+        "に"
+      ],
+      "hint": "“At 3 o'clock”, “to a friend”.",
+      "explanation": "に marks time points and targets."
+    },
+    {
+      "id": "p4-use-01",
+      "grammarId": "p4",
+      "type": "sentence-completion",
+      "prompt": "The class starts at nine.",
+      "sentence": "授業[じゅぎょう]は九時[くじ]___始[はじ]まります。",
+      "answer": "に",
+      "acceptedAnswers": [
+        "に"
+      ],
+      "explanation": "Specific time + に."
+    },
+    {
+      "id": "p4-use-02",
+      "grammarId": "p4",
+      "type": "sentence-completion",
+      "prompt": "I wrote a letter to my grandmother.",
+      "sentence": "祖母[そぼ]___手紙[てがみ]を書[か]きました。",
+      "answer": "に",
+      "acceptedAnswers": [
+        "に"
+      ],
+      "explanation": "Target of the action."
+    },
+    {
+      "id": "p5-recall-01",
+      "grammarId": "p5",
+      "type": "recall",
+      "prompt": "Which particle marks where an action happens, or the tool used to do it?",
+      "answer": "で",
+      "acceptedAnswers": [
+        "で"
+      ],
+      "hint": "“At the library”, “by bus”.",
+      "explanation": "で = place of action or means."
+    },
+    {
+      "id": "p5-use-01",
+      "grammarId": "p5",
+      "type": "sentence-completion",
+      "prompt": "I ate lunch in the park.",
+      "sentence": "公園[こうえん]___昼[ひる]ご飯[はん]を食[た]べました。",
+      "answer": "で",
+      "acceptedAnswers": [
+        "で"
+      ],
+      "explanation": "Place of action."
+    },
+    {
+      "id": "p5-use-02",
+      "grammarId": "p5",
+      "type": "sentence-completion",
+      "prompt": "Japanese people eat with chopsticks.",
+      "sentence": "日本人[にほんじん]は箸[はし]___食[た]べます。",
+      "answer": "で",
+      "acceptedAnswers": [
+        "で"
+      ],
+      "explanation": "Means or tool."
+    },
+    {
+      "id": "p6-recall-01",
+      "grammarId": "p6",
+      "type": "recall",
+      "prompt": "Which particle shows direction, like “toward”, and is pronounced “e”?",
+      "answer": "へ",
+      "acceptedAnswers": [
+        "へ"
+      ],
+      "hint": "It is written with a kana normally read “he”.",
+      "explanation": "へ marks direction."
+    },
+    {
+      "id": "p6-use-01",
+      "grammarId": "p6",
+      "type": "sentence-completion",
+      "prompt": "I am heading to Tokyo tomorrow. (direction particle, not に)",
+      "sentence": "明日[あした]、東京[とうきょう]___向[む]かいます。",
+      "answer": "へ",
+      "acceptedAnswers": [
+        "へ"
+      ],
+      "explanation": "Direction of movement."
+    },
+    {
+      "id": "p6-use-02",
+      "grammarId": "p6",
+      "type": "sentence-completion",
+      "prompt": "Welcome to Japan!",
+      "sentence": "日本[にほん]___ようこそ！",
+      "answer": "へ",
+      "acceptedAnswers": [
+        "へ"
+      ],
+      "explanation": "へようこそ = welcome to."
+    },
+    {
+      "id": "p7-recall-01",
+      "grammarId": "p7",
+      "type": "recall",
+      "prompt": "Which particle joins nouns in a complete list and also means “together with”?",
+      "answer": "と",
+      "acceptedAnswers": [
+        "と"
+      ],
+      "hint": "“A and B”, “with my friend”.",
+      "explanation": "と = and / with."
+    },
+    {
+      "id": "p7-use-01",
+      "grammarId": "p7",
+      "type": "sentence-completion",
+      "prompt": "I went shopping with my older sister.",
+      "sentence": "姉[あね]___買[か]い物[もの]に行[い]きました。",
+      "answer": "と",
+      "acceptedAnswers": [
+        "と"
+      ],
+      "explanation": "Together with."
+    },
+    {
+      "id": "p7-use-02",
+      "grammarId": "p7",
+      "type": "sentence-completion",
+      "prompt": "There are only two things in the bag: a wallet and a key.",
+      "sentence": "かばんの中[なか]にあるのは財布[さいふ]___鍵[かぎ]だけです。",
+      "answer": "と",
+      "acceptedAnswers": [
+        "と"
+      ],
+      "explanation": "Complete list."
+    },
+    {
+      "id": "p8-recall-01",
+      "grammarId": "p8",
+      "type": "recall",
+      "prompt": "Which particle means “also / too” and replaces は or が?",
+      "answer": "も",
+      "acceptedAnswers": [
+        "も"
+      ],
+      "hint": "“Me too” uses it.",
+      "explanation": "も = also."
+    },
+    {
+      "id": "p8-use-01",
+      "grammarId": "p8",
+      "type": "sentence-completion",
+      "prompt": "I like cats. I like dogs too.",
+      "sentence": "猫[ねこ]が好[す]きです。犬[いぬ]___好[す]きです。",
+      "answer": "も",
+      "acceptedAnswers": [
+        "も"
+      ],
+      "explanation": "も replaces が."
+    },
+    {
+      "id": "p8-use-02",
+      "grammarId": "p8",
+      "type": "sentence-completion",
+      "prompt": "Mr. Lee is Korean. Ms. Park is Korean too.",
+      "sentence": "リーさんは韓国人[かんこくじん]です。パクさん___韓国人[かんこくじん]です。",
+      "answer": "も",
+      "acceptedAnswers": [
+        "も"
+      ],
+      "explanation": "も replaces は."
+    },
+    {
+      "id": "p9-recall-01",
+      "grammarId": "p9",
+      "type": "recall",
+      "prompt": "Which particle can stand in for a noun to mean “the one belonging to …” (e.g. “mine”)?",
+      "answer": "の",
+      "acceptedAnswers": [
+        "の"
+      ],
+      "hint": "It also means possession.",
+      "explanation": "の can replace a known noun."
+    },
+    {
+      "id": "p9-use-01",
+      "grammarId": "p9",
+      "type": "sentence-completion",
+      "prompt": "That bicycle is my younger brother's.",
+      "sentence": "その自転車[じてんしゃ]は弟[おとうと]___です。",
+      "answer": "の",
+      "acceptedAnswers": [
+        "の"
+      ],
+      "explanation": "弟の = my brother's."
+    },
+    {
+      "id": "p9-use-02",
+      "grammarId": "p9",
+      "type": "sentence-completion",
+      "prompt": "Whose is this? It is the teacher's.",
+      "sentence": "これはだれのですか。先生[せんせい]___です。",
+      "answer": "の",
+      "acceptedAnswers": [
+        "の"
+      ],
+      "explanation": "先生の = the teacher's."
+    },
+    {
+      "id": "p10-recall-01",
+      "grammarId": "p10",
+      "type": "recall",
+      "prompt": "You want to give a range: “from Monday to Friday”. Which pattern do you use?",
+      "answer": "〜から〜まで",
+      "acceptedAnswers": [
+        "〜から〜まで",
+        "から〜まで",
+        "からまで"
+      ],
+      "hint": "Two particles: start and end.",
+      "explanation": "から = from, まで = until."
+    },
+    {
+      "id": "p10-use-01",
+      "grammarId": "p10",
+      "type": "sentence-completion",
+      "prompt": "The shop is open from ten.",
+      "sentence": "店[みせ]は十時[じゅうじ]___開[あ]いています。",
+      "answer": "から",
+      "acceptedAnswers": [
+        "から"
+      ],
+      "explanation": "Starting point."
+    },
+    {
+      "id": "p10-use-02",
+      "grammarId": "p10",
+      "type": "sentence-completion",
+      "prompt": "I studied until midnight.",
+      "sentence": "夜中[よなか]___勉強[べんきょう]しました。",
+      "answer": "まで",
+      "acceptedAnswers": [
+        "まで"
+      ],
+      "explanation": "End point."
+    },
+    {
+      "id": "p11-recall-01",
+      "grammarId": "p11",
+      "type": "recall",
+      "prompt": "Which particle lists a few examples out of a larger group (“A, B and such”)?",
+      "answer": "や",
+      "acceptedAnswers": [
+        "や"
+      ],
+      "hint": "Unlike と, the list is incomplete.",
+      "explanation": "や = and, among others."
+    },
+    {
+      "id": "p11-use-01",
+      "grammarId": "p11",
+      "type": "sentence-completion",
+      "prompt": "I bought fruit such as apples and bananas.",
+      "sentence": "りんご___バナナなどの果物[くだもの]を買[か]いました。",
+      "answer": "や",
+      "acceptedAnswers": [
+        "や"
+      ],
+      "explanation": "Incomplete list."
+    },
+    {
+      "id": "p11-use-02",
+      "grammarId": "p11",
+      "type": "sentence-completion",
+      "prompt": "In Kyoto there are temples, shrines and other things.",
+      "sentence": "京都[きょうと]にはお寺[てら]___神社[じんじゃ]などがあります。",
+      "answer": "や",
+      "acceptedAnswers": [
+        "や"
+      ],
+      "explanation": "や … など."
+    },
+    {
+      "id": "p12-recall-01",
+      "grammarId": "p12",
+      "type": "recall",
+      "prompt": "Which particle placed between nouns means “or”?",
+      "answer": "か",
+      "acceptedAnswers": [
+        "か"
+      ],
+      "hint": "It also ends questions.",
+      "explanation": "N か N = N or N."
+    },
+    {
+      "id": "p12-use-01",
+      "grammarId": "p12",
+      "type": "sentence-completion",
+      "prompt": "Please answer by Monday or Tuesday.",
+      "sentence": "月曜日[げつようび]___火曜日[かようび]までに返事[へんじ]してください。",
+      "answer": "か",
+      "acceptedAnswers": [
+        "か"
+      ],
+      "explanation": "Choice between two."
+    },
+    {
+      "id": "p12-use-02",
+      "grammarId": "p12",
+      "type": "sentence-completion",
+      "prompt": "I will go by train or by bus.",
+      "sentence": "電車[でんしゃ]___バスで行[い]きます。",
+      "answer": "か",
+      "acceptedAnswers": [
+        "か"
+      ],
+      "explanation": "Either one."
+    },
+    {
+      "id": "v1-recall-01",
+      "grammarId": "v1",
+      "type": "recall",
+      "prompt": "Which verb form is used for polite present or future actions, with an affirmative and a negative ending?",
+      "answer": "ます形",
+      "acceptedAnswers": [
+        "ます形",
+        "ます",
+        "〜ます",
+        "ますけい"
+      ],
+      "hint": "Negative ends in ません.",
+      "explanation": "ます = do / will do; ません = do not / will not."
+    },
+    {
+      "id": "v1-use-01",
+      "grammarId": "v1",
+      "type": "sentence-completion",
+      "prompt": "I get up at six every day. (起きる)",
+      "sentence": "毎日[まいにち]六時[ろくじ]に___。",
+      "answer": "起きます",
+      "acceptedAnswers": [
+        "起きます",
+        "おきます"
+      ],
+      "explanation": "起きる → 起きます."
+    },
+    {
+      "id": "v1-use-02",
+      "grammarId": "v1",
+      "type": "sentence-completion",
+      "prompt": "I do not drink alcohol. (飲む)",
+      "sentence": "お酒[さけ]は___。",
+      "answer": "飲みません",
+      "acceptedAnswers": [
+        "飲みません",
+        "のみません"
+      ],
+      "explanation": "飲む → 飲みません."
+    },
+    {
+      "id": "v2-recall-01",
+      "grammarId": "v2",
+      "type": "recall",
+      "prompt": "Which two polite endings mean “did” and “did not”?",
+      "answer": "ました / ませんでした",
+      "acceptedAnswers": [
+        "ました / ませんでした",
+        "ました、ませんでした",
+        "ました・ませんでした",
+        "ました ませんでした"
+      ],
+      "hint": "Past of ます.",
+      "explanation": "ました = did; ませんでした = did not."
+    },
+    {
+      "id": "v2-use-01",
+      "grammarId": "v2",
+      "type": "sentence-completion",
+      "prompt": "I met a friend last week. (会う)",
+      "sentence": "先週[せんしゅう]、友達[ともだち]に___。",
+      "answer": "会いました",
+      "acceptedAnswers": [
+        "会いました",
+        "あいました"
+      ],
+      "explanation": "会う → 会いました."
+    },
+    {
+      "id": "v2-use-02",
+      "grammarId": "v2",
+      "type": "sentence-completion",
+      "prompt": "I did not sleep at all last night. (寝る)",
+      "sentence": "昨夜[ゆうべ]は全然[ぜんぜん]___。",
+      "answer": "寝ませんでした",
+      "acceptedAnswers": [
+        "寝ませんでした",
+        "ねませんでした"
+      ],
+      "explanation": "全然 + past negative."
+    },
+    {
+      "id": "v3-recall-01",
+      "grammarId": "v3",
+      "type": "recall",
+      "prompt": "Which pattern describes an action in progress or a continuing state?",
+      "answer": "〜ています",
+      "acceptedAnswers": [
+        "〜ています",
+        "ています",
+        "〜ている",
+        "ている"
+      ],
+      "hint": "て-form + いる.",
+      "explanation": "ています = is doing / is in a state."
+    },
+    {
+      "id": "v3-use-01",
+      "grammarId": "v3",
+      "type": "sentence-completion",
+      "prompt": "My father is cooking right now. (料理する)",
+      "sentence": "父[ちち]は今[いま]、___。",
+      "answer": "料理しています",
+      "acceptedAnswers": [
+        "料理しています",
+        "りょうりしています"
+      ],
+      "explanation": "する → しています."
+    },
+    {
+      "id": "v3-use-02",
+      "grammarId": "v3",
+      "type": "sentence-completion",
+      "prompt": "My sister lives in Osaka. (住む)",
+      "sentence": "姉[あね]は大阪[おおさか]に___。",
+      "answer": "住んでいます",
+      "acceptedAnswers": [
+        "住んでいます",
+        "すんでいます"
+      ],
+      "explanation": "住む → 住んでいる (state)."
+    },
+    {
+      "id": "v4-recall-01",
+      "grammarId": "v4",
+      "type": "recall",
+      "prompt": "You want to politely ask someone to do something. Which pattern follows the て-form?",
+      "answer": "〜てください",
+      "acceptedAnswers": [
+        "〜てください",
+        "てください"
+      ],
+      "hint": "“Please …”.",
+      "explanation": "て-form + ください."
+    },
+    {
+      "id": "v4-use-01",
+      "grammarId": "v4",
+      "type": "sentence-completion",
+      "prompt": "Please wait a moment. (待つ)",
+      "sentence": "ちょっと___。",
+      "answer": "待ってください",
+      "acceptedAnswers": [
+        "待ってください",
+        "まってください"
+      ],
+      "explanation": "待つ → 待って."
+    },
+    {
+      "id": "v4-use-02",
+      "grammarId": "v4",
+      "type": "sentence-completion",
+      "prompt": "Please speak slowly. (話す)",
+      "sentence": "ゆっくり___。",
+      "answer": "話してください",
+      "acceptedAnswers": [
+        "話してください",
+        "はなしてください"
+      ],
+      "explanation": "話す → 話して."
+    },
+    {
+      "id": "v5-recall-01",
+      "grammarId": "v5",
+      "type": "recall",
+      "prompt": "You want to ask permission: “May I …?” Which pattern do you build the question on?",
+      "answer": "〜てもいいです",
+      "acceptedAnswers": [
+        "〜てもいいです",
+        "てもいいです",
+        "〜てもいい",
+        "てもいいですか"
+      ],
+      "hint": "て-form + も + “good”.",
+      "explanation": "てもいいです = it is okay to."
+    },
+    {
+      "id": "v5-use-01",
+      "grammarId": "v5",
+      "type": "sentence-completion",
+      "prompt": "May I sit here? (座る)",
+      "sentence": "ここに___か。",
+      "answer": "座ってもいいです",
+      "acceptedAnswers": [
+        "座ってもいいです",
+        "すわってもいいです"
+      ],
+      "explanation": "座る → 座ってもいい."
+    },
+    {
+      "id": "v5-use-02",
+      "grammarId": "v5",
+      "type": "sentence-completion",
+      "prompt": "You may go home now. (帰る)",
+      "sentence": "もう___よ。",
+      "answer": "帰ってもいいです",
+      "acceptedAnswers": [
+        "帰ってもいいです",
+        "かえってもいいです"
+      ],
+      "explanation": "帰る → 帰ってもいい."
+    },
+    {
+      "id": "v6-recall-01",
+      "grammarId": "v6",
+      "type": "recall",
+      "prompt": "A sign forbids something: “You must not …”. Which pattern follows the て-form?",
+      "answer": "〜てはいけません",
+      "acceptedAnswers": [
+        "〜てはいけません",
+        "てはいけません",
+        "〜てはいけない"
+      ],
+      "hint": "“It cannot go” if you do.",
+      "explanation": "てはいけません = must not."
+    },
+    {
+      "id": "v6-use-01",
+      "grammarId": "v6",
+      "type": "sentence-completion",
+      "prompt": "You must not swim here. (泳ぐ)",
+      "sentence": "ここで___。",
+      "answer": "泳いではいけません",
+      "acceptedAnswers": [
+        "泳いではいけません",
+        "およいではいけません"
+      ],
+      "explanation": "泳ぐ → 泳いで + はいけません."
+    },
+    {
+      "id": "v6-use-02",
+      "grammarId": "v6",
+      "type": "sentence-completion",
+      "prompt": "You must not use your phone during the exam. (使う)",
+      "sentence": "試験中[しけんちゅう]にスマホを___。",
+      "answer": "使ってはいけません",
+      "acceptedAnswers": [
+        "使ってはいけません",
+        "つかってはいけません"
+      ],
+      "explanation": "使う → 使って."
+    },
+    {
+      "id": "v7-recall-01",
+      "grammarId": "v7",
+      "type": "recall",
+      "prompt": "What is the plain (casual) negative verb form called, ending in “not”?",
+      "answer": "ない形",
+      "acceptedAnswers": [
+        "ない形",
+        "ない",
+        "〜ない",
+        "ないけい"
+      ],
+      "hint": "Casual equivalent of ません.",
+      "explanation": "ない form = plain negative."
+    },
+    {
+      "id": "v7-use-01",
+      "grammarId": "v7",
+      "type": "sentence-completion",
+      "prompt": "(Casual) I do not eat meat. (食べる)",
+      "sentence": "肉[にく]は___。",
+      "answer": "食べない",
+      "acceptedAnswers": [
+        "食べない",
+        "たべない"
+      ],
+      "explanation": "る-verb: drop る + ない."
+    },
+    {
+      "id": "v7-use-02",
+      "grammarId": "v7",
+      "type": "sentence-completion",
+      "prompt": "(Casual) He never drinks coffee. (飲む)",
+      "sentence": "彼[かれ]はコーヒーを全然[ぜんぜん]___。",
+      "answer": "飲まない",
+      "acceptedAnswers": [
+        "飲まない",
+        "のまない"
+      ],
+      "explanation": "飲む → 飲まない."
+    },
+    {
+      "id": "v8-recall-01",
+      "grammarId": "v8",
+      "type": "recall",
+      "prompt": "You want to politely ask someone NOT to do something. Which pattern do you use?",
+      "answer": "〜ないでください",
+      "acceptedAnswers": [
+        "〜ないでください",
+        "ないでください"
+      ],
+      "hint": "ない form + で + please.",
+      "explanation": "ないでください = please do not."
+    },
+    {
+      "id": "v8-use-01",
+      "grammarId": "v8",
+      "type": "sentence-completion",
+      "prompt": "Please do not take photos here. (撮る)",
+      "sentence": "ここで写真[しゃしん]を___。",
+      "answer": "撮らないでください",
+      "acceptedAnswers": [
+        "撮らないでください",
+        "とらないでください"
+      ],
+      "explanation": "撮る → 撮らない."
+    },
+    {
+      "id": "v8-use-02",
+      "grammarId": "v8",
+      "type": "sentence-completion",
+      "prompt": "Please do not forget your umbrella. (忘れる)",
+      "sentence": "傘[かさ]を___。",
+      "answer": "忘れないでください",
+      "acceptedAnswers": [
+        "忘れないでください",
+        "わすれないでください"
+      ],
+      "explanation": "忘れる → 忘れない."
+    },
+    {
+      "id": "v9-recall-01",
+      "grammarId": "v9",
+      "type": "recall",
+      "prompt": "You want to express your own wish to do something politely. Which pattern attaches to the ます stem?",
+      "answer": "〜たいです",
+      "acceptedAnswers": [
+        "〜たいです",
+        "たいです",
+        "〜たい",
+        "たい"
+      ],
+      "hint": "It conjugates like an い-adjective.",
+      "explanation": "ます stem + たいです = want to."
+    },
+    {
+      "id": "v9-use-01",
+      "grammarId": "v9",
+      "type": "sentence-completion",
+      "prompt": "I want to drink water. (飲む)",
+      "sentence": "水[みず]が___。",
+      "answer": "飲みたいです",
+      "acceptedAnswers": [
+        "飲みたいです",
+        "のみたいです"
+      ],
+      "explanation": "飲み + たい."
+    },
+    {
+      "id": "v9-use-02",
+      "grammarId": "v9",
+      "type": "sentence-completion",
+      "prompt": "I do not want to go anywhere today. (行く)",
+      "sentence": "今日[きょう]はどこにも___。",
+      "answer": "行きたくないです",
+      "acceptedAnswers": [
+        "行きたくないです",
+        "いきたくないです",
+        "行きたくありません"
+      ],
+      "explanation": "たい → たくない."
+    },
+    {
+      "id": "v10-recall-01",
+      "grammarId": "v10",
+      "type": "recall",
+      "prompt": "You do two actions at the same time. Which pattern attaches to the ます stem of the side action?",
+      "answer": "〜ながら",
+      "acceptedAnswers": [
+        "〜ながら",
+        "ながら"
+      ],
+      "hint": "“While …ing”.",
+      "explanation": "ます stem + ながら."
+    },
+    {
+      "id": "v10-use-01",
+      "grammarId": "v10",
+      "type": "sentence-completion",
+      "prompt": "I walk while looking at a map. (見る)",
+      "sentence": "地図[ちず]を___歩[ある]きます。",
+      "answer": "見ながら",
+      "acceptedAnswers": [
+        "見ながら",
+        "みながら"
+      ],
+      "explanation": "見ます → 見ながら."
+    },
+    {
+      "id": "v10-use-02",
+      "grammarId": "v10",
+      "type": "sentence-completion",
+      "prompt": "We talked while drinking tea. (飲む)",
+      "sentence": "お茶[ちゃ]を___話[はな]しました。",
+      "answer": "飲みながら",
+      "acceptedAnswers": [
+        "飲みながら",
+        "のみながら"
+      ],
+      "explanation": "飲みます → 飲みながら."
+    },
+    {
+      "id": "v11-recall-01",
+      "grammarId": "v11",
+      "type": "recall",
+      "prompt": "You list a few example activities among many. Which pattern do you use?",
+      "answer": "〜たり〜たりします",
+      "acceptedAnswers": [
+        "〜たり〜たりします",
+        "たりたりします",
+        "〜たり〜たりする",
+        "たり〜たり"
+      ],
+      "hint": "Based on the た form, usually twice.",
+      "explanation": "Vたり Vたりする."
+    },
+    {
+      "id": "v11-use-01",
+      "grammarId": "v11",
+      "type": "sentence-completion",
+      "prompt": "On holidays I do things like cleaning and cooking. (掃除する)",
+      "sentence": "休[やす]みの日[ひ]は___、料理[りょうり]したりします。",
+      "answer": "掃除したり",
+      "acceptedAnswers": [
+        "掃除したり",
+        "そうじしたり"
+      ],
+      "explanation": "した + り."
+    },
+    {
+      "id": "v11-use-02",
+      "grammarId": "v11",
+      "type": "sentence-completion",
+      "prompt": "At the party we sang and danced, among other things. (踊る)",
+      "sentence": "パーティーで歌[うた]ったり、___しました。",
+      "answer": "踊ったり",
+      "acceptedAnswers": [
+        "踊ったり",
+        "おどったり"
+      ],
+      "explanation": "踊った + り."
+    },
+    {
+      "id": "v12-recall-01",
+      "grammarId": "v12",
+      "type": "recall",
+      "prompt": "You want to talk about past experience: “I have … before”. Which pattern do you use?",
+      "answer": "〜たことがあります",
+      "acceptedAnswers": [
+        "〜たことがあります",
+        "たことがあります",
+        "〜たことがある",
+        "たことがある"
+      ],
+      "hint": "た form + “the thing exists”.",
+      "explanation": "Vた + ことがあります."
+    },
+    {
+      "id": "v12-use-01",
+      "grammarId": "v12",
+      "type": "sentence-completion",
+      "prompt": "I have been to Kyoto before. (行く)",
+      "sentence": "京都[きょうと]へ___ことがあります。",
+      "answer": "行った",
+      "acceptedAnswers": [
+        "行った",
+        "いった"
+      ],
+      "explanation": "行く → 行った."
+    },
+    {
+      "id": "v12-use-02",
+      "grammarId": "v12",
+      "type": "sentence-completion",
+      "prompt": "I have never ridden a horse. (乗る)",
+      "sentence": "馬[うま]に___ことがありません。",
+      "answer": "乗った",
+      "acceptedAnswers": [
+        "乗った",
+        "のった"
+      ],
+      "explanation": "乗る → 乗った."
+    },
+    {
+      "id": "v13-recall-01",
+      "grammarId": "v13",
+      "type": "recall",
+      "prompt": "Which pair of patterns means “before doing” and “after doing”?",
+      "answer": "〜まえに / 〜たあとで",
+      "acceptedAnswers": [
+        "〜まえに / 〜たあとで",
+        "まえに / たあとで",
+        "まえに、たあとで",
+        "まえに・あとで",
+        "前に・後で"
+      ],
+      "hint": "One takes the dictionary form, the other the た form.",
+      "explanation": "辞書形 + まえに; た form + あとで."
+    },
+    {
+      "id": "v13-use-01",
+      "grammarId": "v13",
+      "type": "sentence-completion",
+      "prompt": "Wash your hands before eating. (食べる)",
+      "sentence": "___まえに、手[て]を洗[あら]ってください。",
+      "answer": "食べる",
+      "acceptedAnswers": [
+        "食べる",
+        "たべる"
+      ],
+      "explanation": "まえに takes the dictionary form."
+    },
+    {
+      "id": "v13-use-02",
+      "grammarId": "v13",
+      "type": "sentence-completion",
+      "prompt": "After finishing work, I went to the gym. (終わる)",
+      "sentence": "仕事[しごと]が___あとで、ジムに行[い]きました。",
+      "answer": "終わった",
+      "acceptedAnswers": [
+        "終わった",
+        "おわった"
+      ],
+      "explanation": "あとで takes the た form."
+    },
+    {
+      "id": "v14-recall-01",
+      "grammarId": "v14",
+      "type": "recall",
+      "prompt": "You want to say you “can” do something using the dictionary form. Which pattern follows it?",
+      "answer": "〜ことができます",
+      "acceptedAnswers": [
+        "〜ことができます",
+        "ことができます",
+        "〜ことができる",
+        "ことができる"
+      ],
+      "hint": "“The act is possible.”",
+      "explanation": "辞書形 + ことができます."
+    },
+    {
+      "id": "v14-use-01",
+      "grammarId": "v14",
+      "type": "sentence-completion",
+      "prompt": "I can swim 100 meters. (泳ぐ)",
+      "sentence": "百[ひゃく]メートル___ことができます。",
+      "answer": "泳ぐ",
+      "acceptedAnswers": [
+        "泳ぐ",
+        "およぐ"
+      ],
+      "explanation": "Dictionary form + ことができる."
+    },
+    {
+      "id": "v14-use-02",
+      "grammarId": "v14",
+      "type": "sentence-completion",
+      "prompt": "You can pay by card at this shop.",
+      "sentence": "この店[みせ]ではカードで払[はら]う___。",
+      "answer": "ことができます",
+      "acceptedAnswers": [
+        "ことができます"
+      ],
+      "explanation": "ことができます = can."
+    },
+    {
+      "id": "v15-recall-01",
+      "grammarId": "v15",
+      "type": "recall",
+      "prompt": "You suggest doing something together: “Let's …”. Which polite ending do you use?",
+      "answer": "〜ましょう",
+      "acceptedAnswers": [
+        "〜ましょう",
+        "ましょう"
+      ],
+      "hint": "Replace ます.",
+      "explanation": "ます stem + ましょう."
+    },
+    {
+      "id": "v15-use-01",
+      "grammarId": "v15",
+      "type": "sentence-completion",
+      "prompt": "Let's take a short break. (休む)",
+      "sentence": "少[すこ]し___。",
+      "answer": "休みましょう",
+      "acceptedAnswers": [
+        "休みましょう",
+        "やすみましょう"
+      ],
+      "explanation": "休みます → 休みましょう."
+    },
+    {
+      "id": "v15-use-02",
+      "grammarId": "v15",
+      "type": "sentence-completion",
+      "prompt": "Let's meet in front of the station. (会う)",
+      "sentence": "駅[えき]の前[まえ]で___。",
+      "answer": "会いましょう",
+      "acceptedAnswers": [
+        "会いましょう",
+        "あいましょう"
+      ],
+      "explanation": "会います → 会いましょう."
+    },
+    {
+      "id": "v16-recall-01",
+      "grammarId": "v16",
+      "type": "recall",
+      "prompt": "Which two endings are used to offer help (“Shall I …?”) and to invite (“Won't you …?”)?",
+      "answer": "〜ましょうか / 〜ませんか",
+      "acceptedAnswers": [
+        "〜ましょうか / 〜ませんか",
+        "ましょうか / ませんか",
+        "ましょうか、ませんか",
+        "ましょうか・ませんか"
+      ],
+      "hint": "One is volitional + question; one is negative + question.",
+      "explanation": "ましょうか offers; ませんか invites."
+    },
+    {
+      "id": "v16-use-01",
+      "grammarId": "v16",
+      "type": "sentence-completion",
+      "prompt": "It is hot. Shall I open the window? (開ける)",
+      "sentence": "暑[あつ]いですね。窓[まど]を___。",
+      "answer": "開けましょうか",
+      "acceptedAnswers": [
+        "開けましょうか",
+        "あけましょうか"
+      ],
+      "explanation": "Offer → ましょうか."
+    },
+    {
+      "id": "v16-use-02",
+      "grammarId": "v16",
+      "type": "sentence-completion",
+      "prompt": "Would you like to have dinner with us this weekend? (invite, 食べる)",
+      "sentence": "今週末[こんしゅうまつ]、一緒[いっしょ]に夕食[ゆうしょく]を___。",
+      "answer": "食べませんか",
+      "acceptedAnswers": [
+        "食べませんか",
+        "たべませんか"
+      ],
+      "explanation": "Invitation → ませんか."
+    },
+    {
+      "id": "a1-recall-01",
+      "grammarId": "a1",
+      "type": "recall",
+      "prompt": "How do you make the polite negative of an い-adjective in the present? Give the ending that replaces い.",
+      "answer": "くないです",
+      "acceptedAnswers": [
+        "くないです",
+        "〜くないです",
+        "くない",
+        "くありません"
+      ],
+      "hint": "Drop い first.",
+      "explanation": "おいしい → おいしくないです."
+    },
+    {
+      "id": "a1-use-01",
+      "grammarId": "a1",
+      "type": "sentence-completion",
+      "prompt": "This bag is not expensive. (高い)",
+      "sentence": "このかばんは___。",
+      "answer": "高くないです",
+      "acceptedAnswers": [
+        "高くないです",
+        "たかくないです",
+        "高くありません"
+      ],
+      "explanation": "高い → 高くない."
+    },
+    {
+      "id": "a1-use-02",
+      "grammarId": "a1",
+      "type": "sentence-completion",
+      "prompt": "This movie is interesting. (面白い)",
+      "sentence": "この映画[えいが]は___。",
+      "answer": "面白いです",
+      "acceptedAnswers": [
+        "面白いです",
+        "おもしろいです"
+      ],
+      "explanation": "Plain い-adjective + です."
+    },
+    {
+      "id": "a2-recall-01",
+      "grammarId": "a2",
+      "type": "recall",
+      "prompt": "Which ending replaces い to put an い-adjective into the past affirmative?",
+      "answer": "かったです",
+      "acceptedAnswers": [
+        "かったです",
+        "〜かったです",
+        "かった"
+      ],
+      "hint": "Drop い first.",
+      "explanation": "寒い → 寒かったです."
+    },
+    {
+      "id": "a2-use-01",
+      "grammarId": "a2",
+      "type": "sentence-completion",
+      "prompt": "The trip was fun. (楽しい)",
+      "sentence": "旅行[りょこう]は___。",
+      "answer": "楽しかったです",
+      "acceptedAnswers": [
+        "楽しかったです",
+        "たのしかったです"
+      ],
+      "explanation": "楽しい → 楽しかった."
+    },
+    {
+      "id": "a2-use-02",
+      "grammarId": "a2",
+      "type": "sentence-completion",
+      "prompt": "Yesterday was not busy. (忙しい)",
+      "sentence": "昨日[きのう]は___。",
+      "answer": "忙しくなかったです",
+      "acceptedAnswers": [
+        "忙しくなかったです",
+        "いそがしくなかったです",
+        "忙しくありませんでした"
+      ],
+      "explanation": "くなかった = past negative."
+    },
+    {
+      "id": "a3-recall-01",
+      "grammarId": "a3",
+      "type": "recall",
+      "prompt": "What polite negative ending does a な-adjective take in the present?",
+      "answer": "じゃないです",
+      "acceptedAnswers": [
+        "じゃないです",
+        "じゃありません",
+        "ではありません",
+        "〜じゃないです"
+      ],
+      "hint": "Same as for nouns.",
+      "explanation": "な-adj + じゃないです."
+    },
+    {
+      "id": "a3-use-01",
+      "grammarId": "a3",
+      "type": "sentence-completion",
+      "prompt": "This area is not convenient. (便利)",
+      "sentence": "この辺[へん]は___。",
+      "answer": "便利じゃないです",
+      "acceptedAnswers": [
+        "便利じゃないです",
+        "べんりじゃないです",
+        "便利じゃありません",
+        "便利ではありません",
+        "べんりじゃありません",
+        "べんりではありません"
+      ],
+      "explanation": "Stem + じゃないです."
+    },
+    {
+      "id": "a3-use-02",
+      "grammarId": "a3",
+      "type": "sentence-completion",
+      "prompt": "My room is clean. (きれい)",
+      "sentence": "私[わたし]の部屋[へや]は___。",
+      "answer": "きれいです",
+      "acceptedAnswers": [
+        "きれいです"
+      ],
+      "explanation": "きれい is a な-adjective."
+    },
+    {
+      "id": "a4-recall-01",
+      "grammarId": "a4",
+      "type": "recall",
+      "prompt": "What polite ending puts a な-adjective into the past affirmative?",
+      "answer": "でした",
+      "acceptedAnswers": [
+        "でした",
+        "〜でした"
+      ],
+      "hint": "Same as for nouns.",
+      "explanation": "な-adj + でした."
+    },
+    {
+      "id": "a4-use-01",
+      "grammarId": "a4",
+      "type": "sentence-completion",
+      "prompt": "The festival was lively. (にぎやか)",
+      "sentence": "お祭[まつ]りは___。",
+      "answer": "にぎやかでした",
+      "acceptedAnswers": [
+        "にぎやかでした"
+      ],
+      "explanation": "な-adj + でした."
+    },
+    {
+      "id": "a4-use-02",
+      "grammarId": "a4",
+      "type": "sentence-completion",
+      "prompt": "The question was not simple. (簡単)",
+      "sentence": "問題[もんだい]は___。",
+      "answer": "簡単じゃなかったです",
+      "acceptedAnswers": [
+        "簡単じゃなかったです",
+        "かんたんじゃなかったです",
+        "簡単じゃありませんでした",
+        "簡単ではありませんでした",
+        "かんたんじゃありませんでした",
+        "かんたんではありませんでした"
+      ],
+      "explanation": "Past negative."
+    },
+    {
+      "id": "a5-recall-01",
+      "grammarId": "a5",
+      "type": "recall",
+      "prompt": "You join two adjectives (“… and …”). Which endings are used for い-adjectives and な-adjectives?",
+      "answer": "〜くて / 〜で",
+      "acceptedAnswers": [
+        "〜くて / 〜で",
+        "くて / で",
+        "くて、で",
+        "くて・で"
+      ],
+      "hint": "One for each adjective type.",
+      "explanation": "い → くて; な-adj + で."
+    },
+    {
+      "id": "a5-use-01",
+      "grammarId": "a5",
+      "type": "sentence-completion",
+      "prompt": "This apartment is new and spacious. (新しい)",
+      "sentence": "このアパートは___広[ひろ]いです。",
+      "answer": "新しくて",
+      "acceptedAnswers": [
+        "新しくて",
+        "あたらしくて"
+      ],
+      "explanation": "い → くて."
+    },
+    {
+      "id": "a5-use-02",
+      "grammarId": "a5",
+      "type": "sentence-completion",
+      "prompt": "He is kind and interesting. (親切)",
+      "sentence": "彼[かれ]は___面白[おもしろ]いです。",
+      "answer": "親切で",
+      "acceptedAnswers": [
+        "親切で",
+        "しんせつで"
+      ],
+      "explanation": "な-adj + で."
+    },
+    {
+      "id": "e1-recall-01",
+      "grammarId": "e1",
+      "type": "recall",
+      "prompt": "You say an object or plant exists somewhere. Which pattern do you use?",
+      "answer": "〜があります",
+      "acceptedAnswers": [
+        "〜があります",
+        "があります",
+        "〜がある",
+        "Nがあります"
+      ],
+      "hint": "For inanimate things.",
+      "explanation": "Place に N があります."
+    },
+    {
+      "id": "e1-use-01",
+      "grammarId": "e1",
+      "type": "sentence-completion",
+      "prompt": "There is a convenience store near my house.",
+      "sentence": "家[いえ]の近[ちか]くにコンビニが___。",
+      "answer": "あります",
+      "acceptedAnswers": [
+        "あります"
+      ],
+      "explanation": "Inanimate → ある."
+    },
+    {
+      "id": "e1-use-02",
+      "grammarId": "e1",
+      "type": "sentence-completion",
+      "prompt": "There is no milk in the fridge.",
+      "sentence": "冷蔵庫[れいぞうこ]に牛乳[ぎゅうにゅう]が___。",
+      "answer": "ありません",
+      "acceptedAnswers": [
+        "ありません",
+        "ないです"
+      ],
+      "explanation": "Negative of あります."
+    },
+    {
+      "id": "e2-recall-01",
+      "grammarId": "e2",
+      "type": "recall",
+      "prompt": "You say a person or animal exists somewhere. Which pattern do you use?",
+      "answer": "〜がいます",
+      "acceptedAnswers": [
+        "〜がいます",
+        "がいます",
+        "〜がいる",
+        "Nがいます"
+      ],
+      "hint": "For living beings that move.",
+      "explanation": "Place に N がいます."
+    },
+    {
+      "id": "e2-use-01",
+      "grammarId": "e2",
+      "type": "sentence-completion",
+      "prompt": "There is a dog under the chair.",
+      "sentence": "椅子[いす]の下[した]に犬[いぬ]が___。",
+      "answer": "います",
+      "acceptedAnswers": [
+        "います"
+      ],
+      "explanation": "Animate → いる."
+    },
+    {
+      "id": "e2-use-02",
+      "grammarId": "e2",
+      "type": "sentence-completion",
+      "prompt": "There is nobody in the office.",
+      "sentence": "事務所[じむしょ]にはだれも___。",
+      "answer": "いません",
+      "acceptedAnswers": [
+        "いません",
+        "いないです"
+      ],
+      "explanation": "Negative of います."
+    },
+    {
+      "id": "c1-recall-01",
+      "grammarId": "c1",
+      "type": "recall",
+      "prompt": "You compare: “A is more … than B”. Which pattern do you use?",
+      "answer": "AはBより〜",
+      "acceptedAnswers": [
+        "AはBより〜",
+        "AはBより",
+        "〜は〜より",
+        "より"
+      ],
+      "hint": "One particle follows the standard of comparison.",
+      "explanation": "A は B より adj."
+    },
+    {
+      "id": "c1-use-01",
+      "grammarId": "c1",
+      "type": "sentence-completion",
+      "prompt": "Tokyo is bigger than Kyoto.",
+      "sentence": "東京[とうきょう]は京都[きょうと]___大[おお]きいです。",
+      "answer": "より",
+      "acceptedAnswers": [
+        "より"
+      ],
+      "explanation": "B + より = than B."
+    },
+    {
+      "id": "c1-use-02",
+      "grammarId": "c1",
+      "type": "sentence-completion",
+      "prompt": "Today is warmer than yesterday.",
+      "sentence": "今日[きょう]は昨日[きのう]___暖[あたた]かいです。",
+      "answer": "より",
+      "acceptedAnswers": [
+        "より"
+      ],
+      "explanation": "より = than."
+    },
+    {
+      "id": "c2-recall-01",
+      "grammarId": "c2",
+      "type": "recall",
+      "prompt": "You ask which of exactly two things is more …. Which pattern do you use?",
+      "answer": "AとBとどちらが〜",
+      "acceptedAnswers": [
+        "AとBとどちらが〜",
+        "AとBとどちらが",
+        "とどちらが",
+        "どちらが"
+      ],
+      "hint": "It uses a two-choice “which”.",
+      "explanation": "A と B とどちらが adj か."
+    },
+    {
+      "id": "c2-use-01",
+      "grammarId": "c2",
+      "type": "sentence-completion",
+      "prompt": "Which is more difficult, kanji or grammar?",
+      "sentence": "漢字[かんじ]と文法[ぶんぽう]と___が難[むずか]しいですか。",
+      "answer": "どちら",
+      "acceptedAnswers": [
+        "どちら",
+        "どっち"
+      ],
+      "explanation": "Two items → どちら."
+    },
+    {
+      "id": "c2-use-02",
+      "grammarId": "c2",
+      "type": "sentence-completion",
+      "prompt": "Which do you like better, summer or winter?",
+      "sentence": "夏[なつ]___冬[ふゆ]とどちらが好[す]きですか。",
+      "answer": "と",
+      "acceptedAnswers": [
+        "と"
+      ],
+      "explanation": "A と B と."
+    },
+    {
+      "id": "c3-recall-01",
+      "grammarId": "c3",
+      "type": "recall",
+      "prompt": "You name the “most” among a group. Which pattern do you use?",
+      "answer": "〜の中で〜が一番",
+      "acceptedAnswers": [
+        "〜の中で〜が一番",
+        "の中で一番",
+        "のなかで〜がいちばん",
+        "中で一番"
+      ],
+      "hint": "“Inside … , number one”.",
+      "explanation": "N の中で X が一番 adj."
+    },
+    {
+      "id": "c3-use-01",
+      "grammarId": "c3",
+      "type": "sentence-completion",
+      "prompt": "Of all sports, I like soccer the best.",
+      "sentence": "スポーツの中[なか]でサッカーが___好[す]きです。",
+      "answer": "一番",
+      "acceptedAnswers": [
+        "一番",
+        "いちばん"
+      ],
+      "explanation": "一番 = most."
+    },
+    {
+      "id": "c3-use-02",
+      "grammarId": "c3",
+      "type": "sentence-completion",
+      "prompt": "Who is the tallest in your family?",
+      "sentence": "家族[かぞく]の___だれが一番[いちばん]背[せ]が高[たか]いですか。",
+      "answer": "中で",
+      "acceptedAnswers": [
+        "中で",
+        "なかで"
+      ],
+      "explanation": "の中で = among."
+    },
+    {
+      "id": "g1-recall-01",
+      "grammarId": "g1",
+      "type": "recall",
+      "prompt": "You (or someone on your side) give something to another person. Which pattern do you use?",
+      "answer": "〜をあげます",
+      "acceptedAnswers": [
+        "〜をあげます",
+        "をあげます",
+        "あげます",
+        "あげる"
+      ],
+      "hint": "The giver is the subject, moving outward.",
+      "explanation": "あげる = give (outward)."
+    },
+    {
+      "id": "g1-use-01",
+      "grammarId": "g1",
+      "type": "sentence-completion",
+      "prompt": "I will give my mother flowers.",
+      "sentence": "私[わたし]は母[はは]に花[はな]を___。",
+      "answer": "あげます",
+      "acceptedAnswers": [
+        "あげます"
+      ],
+      "explanation": "Giving from the speaker."
+    },
+    {
+      "id": "g1-use-02",
+      "grammarId": "g1",
+      "type": "sentence-completion",
+      "prompt": "My younger brother gave his friend a game. (past)",
+      "sentence": "弟[おとうと]は友達[ともだち]にゲームを___。",
+      "answer": "あげました",
+      "acceptedAnswers": [
+        "あげました"
+      ],
+      "explanation": "Speaker's side gives outward."
+    },
+    {
+      "id": "g2-recall-01",
+      "grammarId": "g2",
+      "type": "recall",
+      "prompt": "You receive something from someone, with the receiver as subject. Which pattern do you use?",
+      "answer": "〜をもらいます",
+      "acceptedAnswers": [
+        "〜をもらいます",
+        "をもらいます",
+        "もらいます",
+        "もらう"
+      ],
+      "hint": "The giver takes に or から.",
+      "explanation": "もらう = receive."
+    },
+    {
+      "id": "g2-use-01",
+      "grammarId": "g2",
+      "type": "sentence-completion",
+      "prompt": "I received a watch from my father.",
+      "sentence": "私[わたし]は父[ちち]に時計[とけい]を___。",
+      "answer": "もらいました",
+      "acceptedAnswers": [
+        "もらいました"
+      ],
+      "explanation": "Receiver is the subject."
+    },
+    {
+      "id": "g2-use-02",
+      "grammarId": "g2",
+      "type": "sentence-completion",
+      "prompt": "I got an email from the school.",
+      "sentence": "学校[がっこう]___メールをもらいました。",
+      "answer": "から",
+      "acceptedAnswers": [
+        "から"
+      ],
+      "explanation": "Institutions take から."
+    },
+    {
+      "id": "n4-1-recall-01",
+      "grammarId": "n4-1",
+      "type": "recall",
+      "prompt": "Judging from appearance, you say something “looks like” it will happen. Which pattern attaches to the stem?",
+      "answer": "ます形+そうです",
+      "acceptedAnswers": [
+        "ます形+そうです",
+        "ます形そうです",
+        "stem+そうです",
+        "そうです"
+      ],
+      "hint": "Stem, not plain form.",
+      "explanation": "Stem + そうです = looks like."
+    },
+    {
+      "id": "n4-1-use-01",
+      "grammarId": "n4-1",
+      "type": "sentence-completion",
+      "prompt": "The bag looks like it is about to break. (破れる)",
+      "sentence": "袋[ふくろ]が___です。",
+      "answer": "破れそう",
+      "acceptedAnswers": [
+        "破れそう",
+        "やぶれそう"
+      ],
+      "explanation": "Verb stem + そう."
+    },
+    {
+      "id": "n4-1-use-02",
+      "grammarId": "n4-1",
+      "type": "sentence-completion",
+      "prompt": "That bag looks heavy. (重い)",
+      "sentence": "その荷物[にもつ]は___ですね。",
+      "answer": "重そう",
+      "acceptedAnswers": [
+        "重そう",
+        "おもそう"
+      ],
+      "explanation": "Drop い + そう."
+    },
+    {
+      "id": "n4-2-recall-01",
+      "grammarId": "n4-2",
+      "type": "recall",
+      "prompt": "You pass on information you heard. Which pattern attaches to the plain form?",
+      "answer": "plain form+そうです",
+      "acceptedAnswers": [
+        "plain form+そうです",
+        "plain form そうです",
+        "そうです",
+        "普通形そうです"
+      ],
+      "hint": "Same word as “looks like”, different attachment.",
+      "explanation": "Plain form + そうです = I heard."
+    },
+    {
+      "id": "n4-2-use-01",
+      "grammarId": "n4-2",
+      "type": "sentence-completion",
+      "prompt": "I heard the new restaurant is delicious. (おいしい)",
+      "sentence": "新[あたら]しいレストランは___そうです。",
+      "answer": "おいしい",
+      "acceptedAnswers": [
+        "おいしい"
+      ],
+      "explanation": "Keep the plain form."
+    },
+    {
+      "id": "n4-2-use-02",
+      "grammarId": "n4-2",
+      "type": "sentence-completion",
+      "prompt": "I heard classes are cancelled tomorrow. (休み)",
+      "sentence": "明日[あした]は授業[じゅぎょう]が___そうです。",
+      "answer": "休みだ",
+      "acceptedAnswers": [
+        "休みだ",
+        "やすみだ"
+      ],
+      "explanation": "Noun + だ + そう."
+    },
+    {
+      "id": "n4-3-recall-01",
+      "grammarId": "n4-3",
+      "type": "recall",
+      "prompt": "From what you observe, you conclude “it seems that”. Give one of the two patterns (formal or casual).",
+      "answer": "〜ようです / 〜みたいです",
+      "acceptedAnswers": [
+        "〜ようです / 〜みたいです",
+        "ようです",
+        "みたいです",
+        "ようだ",
+        "みたいだ"
+      ],
+      "hint": "One is more conversational.",
+      "explanation": "ようです / みたいです = seems."
+    },
+    {
+      "id": "n4-3-use-01",
+      "grammarId": "n4-3",
+      "type": "sentence-completion",
+      "prompt": "The road is wet. It seems it rained. (formal)",
+      "sentence": "道[みち]がぬれています。雨[あめ]が降[ふ]った___。",
+      "answer": "ようです",
+      "acceptedAnswers": [
+        "ようです",
+        "みたいです"
+      ],
+      "explanation": "Plain past + ようです."
+    },
+    {
+      "id": "n4-3-use-02",
+      "grammarId": "n4-3",
+      "type": "sentence-completion",
+      "prompt": "That shop seems to be closed today. (N, formal)",
+      "sentence": "あの店[みせ]は今日[きょう]、休[やす]み___ようです。",
+      "answer": "の",
+      "acceptedAnswers": [
+        "の"
+      ],
+      "explanation": "N + の + ようです."
+    },
+    {
+      "id": "n4-4-recall-01",
+      "grammarId": "n4-4",
+      "type": "recall",
+      "prompt": "Which pattern means “apparently” and also “typical of” after a noun?",
+      "answer": "〜らしい",
+      "acceptedAnswers": [
+        "〜らしい",
+        "らしい",
+        "らしいです"
+      ],
+      "hint": "It describes hearsay or typical character.",
+      "explanation": "らしい = apparently / -like."
+    },
+    {
+      "id": "n4-4-use-01",
+      "grammarId": "n4-4",
+      "type": "sentence-completion",
+      "prompt": "Apparently Mr. Kim is going to quit. (辞める)",
+      "sentence": "キムさんは会社[かいしゃ]を辞[や]める___です。",
+      "answer": "らしい",
+      "acceptedAnswers": [
+        "らしい"
+      ],
+      "explanation": "Plain form + らしい."
+    },
+    {
+      "id": "n4-4-use-02",
+      "grammarId": "n4-4",
+      "type": "sentence-completion",
+      "prompt": "Today's weather is very spring-like.",
+      "sentence": "今日[きょう]は春[はる]___天気[てんき]ですね。",
+      "answer": "らしい",
+      "acceptedAnswers": [
+        "らしい"
+      ],
+      "explanation": "N + らしい = typical of."
+    },
+    {
+      "id": "n4-5-recall-01",
+      "grammarId": "n4-5",
+      "type": "recall",
+      "prompt": "You are unsure: “might / maybe”. Which polite pattern do you use?",
+      "answer": "〜かもしれません",
+      "acceptedAnswers": [
+        "〜かもしれません",
+        "かもしれません",
+        "かもしれない"
+      ],
+      "hint": "About a 50% chance or less.",
+      "explanation": "Plain form + かもしれません."
+    },
+    {
+      "id": "n4-5-use-01",
+      "grammarId": "n4-5",
+      "type": "sentence-completion",
+      "prompt": "I might be late. (遅れる)",
+      "sentence": "___かもしれません。",
+      "answer": "遅れる",
+      "acceptedAnswers": [
+        "遅れる",
+        "おくれる"
+      ],
+      "explanation": "Dictionary form + かもしれません."
+    },
+    {
+      "id": "n4-5-use-02",
+      "grammarId": "n4-5",
+      "type": "sentence-completion",
+      "prompt": "That person might be a famous singer.",
+      "sentence": "あの人[ひと]は有名[ゆうめい]な歌手[かしゅ]___。",
+      "answer": "かもしれません",
+      "acceptedAnswers": [
+        "かもしれません",
+        "かもしれない"
+      ],
+      "explanation": "N + かもしれません (no だ)."
+    },
+    {
+      "id": "n4-6-recall-01",
+      "grammarId": "n4-6",
+      "type": "recall",
+      "prompt": "You expect something to be true for a reason: “should be”. Which pattern do you use?",
+      "answer": "〜はずです",
+      "acceptedAnswers": [
+        "〜はずです",
+        "はずです",
+        "はず",
+        "はずだ"
+      ],
+      "hint": "Logical expectation, not advice.",
+      "explanation": "はず = expected to be."
+    },
+    {
+      "id": "n4-6-use-01",
+      "grammarId": "n4-6",
+      "type": "sentence-completion",
+      "prompt": "The package should arrive today. (届く)",
+      "sentence": "荷物[にもつ]は今日[きょう]___はずです。",
+      "answer": "届く",
+      "acceptedAnswers": [
+        "届く",
+        "とどく"
+      ],
+      "explanation": "Plain form + はず."
+    },
+    {
+      "id": "n4-6-use-02",
+      "grammarId": "n4-6",
+      "type": "sentence-completion",
+      "prompt": "He studied in France, so he should be good at French. (上手)",
+      "sentence": "フランスに留学[りゅうがく]していたから、フランス語[ご]が___はずです。",
+      "answer": "上手な",
+      "acceptedAnswers": [
+        "上手な",
+        "じょうずな"
+      ],
+      "explanation": "な-adj + な + はず."
+    },
+    {
+      "id": "n4-7-recall-01",
+      "grammarId": "n4-7",
+      "type": "recall",
+      "prompt": "You guess about something: “probably”. Give the polite or plain pattern.",
+      "answer": "〜でしょう / 〜だろう",
+      "acceptedAnswers": [
+        "〜でしょう / 〜だろう",
+        "でしょう",
+        "だろう"
+      ],
+      "hint": "Heard in weather forecasts.",
+      "explanation": "でしょう polite; だろう plain."
+    },
+    {
+      "id": "n4-7-use-01",
+      "grammarId": "n4-7",
+      "type": "sentence-completion",
+      "prompt": "(Forecast) It will probably be cloudy tonight.",
+      "sentence": "今夜[こんや]は曇[くも]り___。",
+      "answer": "でしょう",
+      "acceptedAnswers": [
+        "でしょう"
+      ],
+      "explanation": "Polite conjecture."
+    },
+    {
+      "id": "n4-7-use-02",
+      "grammarId": "n4-7",
+      "type": "sentence-completion",
+      "prompt": "(Casual, to yourself) He is probably asleep already.",
+      "sentence": "彼[かれ]はもう寝[ね]ている___。",
+      "answer": "だろう",
+      "acceptedAnswers": [
+        "だろう"
+      ],
+      "explanation": "Plain conjecture."
+    },
+    {
+      "id": "n4-8-recall-01",
+      "grammarId": "n4-8",
+      "type": "recall",
+      "prompt": "You give advice: “you should / should not”. Which pattern do you use?",
+      "answer": "〜たほうがいい / 〜ないほうがいい",
+      "acceptedAnswers": [
+        "〜たほうがいい / 〜ないほうがいい",
+        "たほうがいい",
+        "ほうがいい",
+        "ないほうがいい"
+      ],
+      "hint": "“That side is better.”",
+      "explanation": "Vた / Vない + ほうがいい."
+    },
+    {
+      "id": "n4-8-use-01",
+      "grammarId": "n4-8",
+      "type": "sentence-completion",
+      "prompt": "You should go to the hospital. (行く)",
+      "sentence": "病院[びょういん]に___ほうがいいですよ。",
+      "answer": "行った",
+      "acceptedAnswers": [
+        "行った",
+        "いった"
+      ],
+      "explanation": "Positive advice uses た form."
+    },
+    {
+      "id": "n4-8-use-02",
+      "grammarId": "n4-8",
+      "type": "sentence-completion",
+      "prompt": "You had better not drive when you are tired. (運転する)",
+      "sentence": "疲[つか]れている時[とき]は___ほうがいいです。",
+      "answer": "運転しない",
+      "acceptedAnswers": [
+        "運転しない",
+        "うんてんしない"
+      ],
+      "explanation": "Negative advice uses ない form."
+    },
+    {
+      "id": "n4-9-recall-01",
+      "grammarId": "n4-9",
+      "type": "recall",
+      "prompt": "You express obligation: “must”. Give a polite pattern built on the ない form.",
+      "answer": "〜なければなりません",
+      "acceptedAnswers": [
+        "〜なければなりません",
+        "なければなりません",
+        "なくてはいけません",
+        "〜なくてはいけません"
+      ],
+      "hint": "“If not …, it will not do.”",
+      "explanation": "Vなければなりません."
+    },
+    {
+      "id": "n4-9-use-01",
+      "grammarId": "n4-9",
+      "type": "sentence-completion",
+      "prompt": "I must return this book by Friday. (返す)",
+      "sentence": "金曜日[きんようび]までにこの本[ほん]を___なりません。",
+      "answer": "返さなければ",
+      "acceptedAnswers": [
+        "返さなければ",
+        "かえさなければ"
+      ],
+      "explanation": "返さない → 返さなければ."
+    },
+    {
+      "id": "n4-9-use-02",
+      "grammarId": "n4-9",
+      "type": "sentence-completion",
+      "prompt": "I have to get up early tomorrow. (起きる)",
+      "sentence": "明日[あした]は早[はや]く起[お]き___いけません。",
+      "answer": "なくては",
+      "acceptedAnswers": [
+        "なくては",
+        "なければ",
+        "なくちゃ"
+      ],
+      "explanation": "なくてはいけない / なければいけない."
+    },
+    {
+      "id": "n4-10-recall-01",
+      "grammarId": "n4-10",
+      "type": "recall",
+      "prompt": "You say something is not necessary: “don't have to”. Which pattern do you use?",
+      "answer": "〜なくてもいいです",
+      "acceptedAnswers": [
+        "〜なくてもいいです",
+        "なくてもいいです",
+        "なくてもいい"
+      ],
+      "hint": "“Even if not, it's fine.”",
+      "explanation": "Vなくてもいいです."
+    },
+    {
+      "id": "n4-10-use-01",
+      "grammarId": "n4-10",
+      "type": "sentence-completion",
+      "prompt": "You do not have to take off your shoes. (脱ぐ)",
+      "sentence": "靴[くつ]を___いいです。",
+      "answer": "脱がなくても",
+      "acceptedAnswers": [
+        "脱がなくても",
+        "ぬがなくても"
+      ],
+      "explanation": "脱がない → 脱がなくても."
+    },
+    {
+      "id": "n4-10-use-02",
+      "grammarId": "n4-10",
+      "type": "sentence-completion",
+      "prompt": "You do not need to pay today. (払う)",
+      "sentence": "今日[きょう]は___いいですよ。",
+      "answer": "払わなくても",
+      "acceptedAnswers": [
+        "払わなくても",
+        "はらわなくても"
+      ],
+      "explanation": "払わない → 払わなくても."
+    },
+    {
+      "id": "n4-11-recall-01",
+      "grammarId": "n4-11",
+      "type": "recall",
+      "prompt": "You state your intention: “I intend to”. Which pattern follows the plain form?",
+      "answer": "〜つもりです",
+      "acceptedAnswers": [
+        "〜つもりです",
+        "つもりです",
+        "つもり"
+      ],
+      "hint": "A personal plan in your mind.",
+      "explanation": "V辞書形 + つもりです."
+    },
+    {
+      "id": "n4-11-use-01",
+      "grammarId": "n4-11",
+      "type": "sentence-completion",
+      "prompt": "I intend to change jobs next year. (変える)",
+      "sentence": "来年[らいねん]、仕事[しごと]を___つもりです。",
+      "answer": "変える",
+      "acceptedAnswers": [
+        "変える",
+        "かえる"
+      ],
+      "explanation": "Dictionary form."
+    },
+    {
+      "id": "n4-11-use-02",
+      "grammarId": "n4-11",
+      "type": "sentence-completion",
+      "prompt": "I intend not to buy a car. (買う)",
+      "sentence": "車[くるま]は___つもりです。",
+      "answer": "買わない",
+      "acceptedAnswers": [
+        "買わない",
+        "かわない"
+      ],
+      "explanation": "ない form + つもり."
+    },
+    {
+      "id": "n4-12-recall-01",
+      "grammarId": "n4-12",
+      "type": "recall",
+      "prompt": "You describe a fixed schedule: “scheduled to”. Which pattern do you use?",
+      "answer": "〜予定です",
+      "acceptedAnswers": [
+        "〜予定です",
+        "予定です",
+        "よていです",
+        "予定"
+      ],
+      "hint": "The word means “plan/schedule”.",
+      "explanation": "V辞書形 / Nの + 予定です."
+    },
+    {
+      "id": "n4-12-use-01",
+      "grammarId": "n4-12",
+      "type": "sentence-completion",
+      "prompt": "The plane is scheduled to arrive at three. (着く)",
+      "sentence": "飛行機[ひこうき]は三時[さんじ]に___予定[よてい]です。",
+      "answer": "着く",
+      "acceptedAnswers": [
+        "着く",
+        "つく"
+      ],
+      "explanation": "Dictionary form."
+    },
+    {
+      "id": "n4-12-use-02",
+      "grammarId": "n4-12",
+      "type": "sentence-completion",
+      "prompt": "There is a meeting scheduled for tomorrow.",
+      "sentence": "明日[あした]は会議[かいぎ]___予定[よてい]です。",
+      "answer": "の",
+      "acceptedAnswers": [
+        "の"
+      ],
+      "explanation": "N + の + 予定."
+    },
+    {
+      "id": "n4-13-recall-01",
+      "grammarId": "n4-13",
+      "type": "recall",
+      "prompt": "You say “I'm thinking of doing …”. Which pattern do you use?",
+      "answer": "volitional form+と思っています",
+      "acceptedAnswers": [
+        "volitional form+と思っています",
+        "意向形と思っています",
+        "ようと思っています",
+        "と思っています",
+        "おうと思っています"
+      ],
+      "hint": "Volitional form + a verb of thinking.",
+      "explanation": "意向形 + と思っています."
+    },
+    {
+      "id": "n4-13-use-01",
+      "grammarId": "n4-13",
+      "type": "sentence-completion",
+      "prompt": "I am thinking of starting piano. (始める)",
+      "sentence": "ピアノを___と思[おも]っています。",
+      "answer": "始めよう",
+      "acceptedAnswers": [
+        "始めよう",
+        "はじめよう"
+      ],
+      "explanation": "始める → 始めよう."
+    },
+    {
+      "id": "n4-13-use-02",
+      "grammarId": "n4-13",
+      "type": "sentence-completion",
+      "prompt": "I am thinking of living alone. (住む)",
+      "sentence": "一人[ひとり]で___と思[おも]っています。",
+      "answer": "住もう",
+      "acceptedAnswers": [
+        "住もう",
+        "すもう"
+      ],
+      "explanation": "住む → 住もう."
+    },
+    {
+      "id": "n4-14-recall-01",
+      "grammarId": "n4-14",
+      "type": "recall",
+      "prompt": "You report your own decision or habit: “I decided to”. Which pattern do you use?",
+      "answer": "〜ことにする / 〜ことにしている",
+      "acceptedAnswers": [
+        "〜ことにする / 〜ことにしている",
+        "ことにする",
+        "ことにしている",
+        "ことにしました"
+      ],
+      "hint": "The speaker does the deciding (に + する).",
+      "explanation": "ことにする = decide to."
+    },
+    {
+      "id": "n4-14-use-01",
+      "grammarId": "n4-14",
+      "type": "sentence-completion",
+      "prompt": "I decided to quit smoking. (吸う, negative)",
+      "sentence": "たばこは___ことにしました。",
+      "answer": "吸わない",
+      "acceptedAnswers": [
+        "吸わない",
+        "すわない"
+      ],
+      "explanation": "ない form + ことにする."
+    },
+    {
+      "id": "n4-14-use-02",
+      "grammarId": "n4-14",
+      "type": "sentence-completion",
+      "prompt": "I make it a rule to read before bed.",
+      "sentence": "寝[ね]る前[まえ]に本[ほん]を読[よ]むことに___います。",
+      "answer": "して",
+      "acceptedAnswers": [
+        "して"
+      ],
+      "explanation": "ことにしている = habit by choice."
+    },
+    {
+      "id": "n4-15-recall-01",
+      "grammarId": "n4-15",
+      "type": "recall",
+      "prompt": "A decision was made by others or by rules: “it has been decided that”. Which pattern do you use?",
+      "answer": "〜ことになる / 〜ことになっている",
+      "acceptedAnswers": [
+        "〜ことになる / 〜ことになっている",
+        "ことになる",
+        "ことになっている",
+        "ことになりました"
+      ],
+      "hint": "に + なる, not する.",
+      "explanation": "ことになる = it is decided."
+    },
+    {
+      "id": "n4-15-use-01",
+      "grammarId": "n4-15",
+      "type": "sentence-completion",
+      "prompt": "(Company decision) It has been decided that I will study in Canada.",
+      "sentence": "カナダに留学[りゅうがく]することに___。",
+      "answer": "なりました",
+      "acceptedAnswers": [
+        "なりました"
+      ],
+      "explanation": "Decided externally."
+    },
+    {
+      "id": "n4-15-use-02",
+      "grammarId": "n4-15",
+      "type": "sentence-completion",
+      "prompt": "By rule, students are supposed to wear uniforms.",
+      "sentence": "学生[がくせい]は制服[せいふく]を着[き]ることに___います。",
+      "answer": "なって",
+      "acceptedAnswers": [
+        "なって"
+      ],
+      "explanation": "ことになっている = rule."
+    },
+    {
+      "id": "n4-16-recall-01",
+      "grammarId": "n4-16",
+      "type": "recall",
+      "prompt": "You make an effort to keep doing something: “try to / make sure to”. Which pattern do you use?",
+      "answer": "〜ようにする",
+      "acceptedAnswers": [
+        "〜ようにする",
+        "ようにする",
+        "ようにしています"
+      ],
+      "hint": "Effort, not a one-time attempt.",
+      "explanation": "V + ようにする."
+    },
+    {
+      "id": "n4-16-use-01",
+      "grammarId": "n4-16",
+      "type": "sentence-completion",
+      "prompt": "I try to walk to the station every day. (歩く)",
+      "sentence": "毎日[まいにち]、駅[えき]まで___ようにしています。",
+      "answer": "歩く",
+      "acceptedAnswers": [
+        "歩く",
+        "あるく"
+      ],
+      "explanation": "Dictionary form."
+    },
+    {
+      "id": "n4-16-use-02",
+      "grammarId": "n4-16",
+      "type": "sentence-completion",
+      "prompt": "Please make sure not to be late.",
+      "sentence": "遅[おく]れない___してください。",
+      "answer": "ように",
+      "acceptedAnswers": [
+        "ように"
+      ],
+      "explanation": "ないようにする."
+    },
+    {
+      "id": "n4-17-recall-01",
+      "grammarId": "n4-17",
+      "type": "recall",
+      "prompt": "You describe a change in ability or habit: “come to / become able to”. Which pattern do you use?",
+      "answer": "〜ようになる",
+      "acceptedAnswers": [
+        "〜ようになる",
+        "ようになる",
+        "ようになりました"
+      ],
+      "hint": "よう + become.",
+      "explanation": "V + ようになる."
+    },
+    {
+      "id": "n4-17-use-01",
+      "grammarId": "n4-17",
+      "type": "sentence-completion",
+      "prompt": "I became able to ride a bicycle. (乗れる)",
+      "sentence": "自転車[じてんしゃ]に___ようになりました。",
+      "answer": "乗れる",
+      "acceptedAnswers": [
+        "乗れる",
+        "のれる"
+      ],
+      "explanation": "Potential form + ようになる."
+    },
+    {
+      "id": "n4-17-use-02",
+      "grammarId": "n4-17",
+      "type": "sentence-completion",
+      "prompt": "Recently my son has started eating vegetables.",
+      "sentence": "最近[さいきん]、息子[むすこ]は野菜[やさい]を食[た]べる___なりました。",
+      "answer": "ように",
+      "acceptedAnswers": [
+        "ように"
+      ],
+      "explanation": "Change of habit."
+    },
+    {
+      "id": "n4-18-recall-01",
+      "grammarId": "n4-18",
+      "type": "recall",
+      "prompt": "Which two patterns express “in order to / so that”?",
+      "answer": "〜ために / 〜ように",
+      "acceptedAnswers": [
+        "〜ために / 〜ように",
+        "ために",
+        "ように",
+        "ために、ように"
+      ],
+      "hint": "One follows volitional verbs, one potential or negative verbs.",
+      "explanation": "ために for intentional actions; ように for states."
+    },
+    {
+      "id": "n4-18-use-01",
+      "grammarId": "n4-18",
+      "type": "sentence-completion",
+      "prompt": "I am saving money to buy a computer.",
+      "sentence": "パソコンを買[か]う___、お金[かね]を貯[た]めています。",
+      "answer": "ために",
+      "acceptedAnswers": [
+        "ために"
+      ],
+      "explanation": "Intentional verb → ために."
+    },
+    {
+      "id": "n4-18-use-02",
+      "grammarId": "n4-18",
+      "type": "sentence-completion",
+      "prompt": "I write big letters so that everyone can read them.",
+      "sentence": "みんなが読[よ]める___、大[おお]きく書[か]きます。",
+      "answer": "ように",
+      "acceptedAnswers": [
+        "ように"
+      ],
+      "explanation": "Potential → ように."
+    },
+    {
+      "id": "n4-19-recall-01",
+      "grammarId": "n4-19",
+      "type": "recall",
+      "prompt": "Which pattern means “too much”?",
+      "answer": "〜すぎる",
+      "acceptedAnswers": [
+        "〜すぎる",
+        "すぎる",
+        "すぎます",
+        "過ぎる"
+      ],
+      "hint": "Attach to a stem.",
+      "explanation": "Stem + すぎる."
+    },
+    {
+      "id": "n4-19-use-01",
+      "grammarId": "n4-19",
+      "type": "sentence-completion",
+      "prompt": "I drank too much last night. (飲む)",
+      "sentence": "昨夜[ゆうべ]は___。",
+      "answer": "飲みすぎました",
+      "acceptedAnswers": [
+        "飲みすぎました",
+        "のみすぎました"
+      ],
+      "explanation": "飲み + すぎる."
+    },
+    {
+      "id": "n4-19-use-02",
+      "grammarId": "n4-19",
+      "type": "sentence-completion",
+      "prompt": "This question is too difficult. (難しい)",
+      "sentence": "この問題[もんだい]は___。",
+      "answer": "難しすぎます",
+      "acceptedAnswers": [
+        "難しすぎます",
+        "むずかしすぎます"
+      ],
+      "explanation": "Drop い + すぎる."
+    },
+    {
+      "id": "n4-20-recall-01",
+      "grammarId": "n4-20",
+      "type": "recall",
+      "prompt": "Which pair attaches to a verb stem to mean “easy to” and “hard to”?",
+      "answer": "〜やすい / 〜にくい",
+      "acceptedAnswers": [
+        "〜やすい / 〜にくい",
+        "やすい・にくい",
+        "やすい、にくい",
+        "やすいにくい"
+      ],
+      "hint": "Both conjugate like い-adjectives.",
+      "explanation": "やすい easy; にくい hard."
+    },
+    {
+      "id": "n4-20-use-01",
+      "grammarId": "n4-20",
+      "type": "sentence-completion",
+      "prompt": "This smartphone is easy to use. (使う)",
+      "sentence": "このスマホは___です。",
+      "answer": "使いやすい",
+      "acceptedAnswers": [
+        "使いやすい",
+        "つかいやすい"
+      ],
+      "explanation": "使い + やすい."
+    },
+    {
+      "id": "n4-20-use-02",
+      "grammarId": "n4-20",
+      "type": "sentence-completion",
+      "prompt": "This pill is hard to swallow. (飲む)",
+      "sentence": "この薬[くすり]は___です。",
+      "answer": "飲みにくい",
+      "acceptedAnswers": [
+        "飲みにくい",
+        "のみにくい"
+      ],
+      "explanation": "飲み + にくい."
+    },
+    {
+      "id": "n4-21-recall-01",
+      "grammarId": "n4-21",
+      "type": "recall",
+      "prompt": "You try doing something to see what it is like. Which pattern follows the て-form?",
+      "answer": "〜てみる",
+      "acceptedAnswers": [
+        "〜てみる",
+        "てみる",
+        "てみます"
+      ],
+      "hint": "て + “see”.",
+      "explanation": "てみる = try doing."
+    },
+    {
+      "id": "n4-21-use-01",
+      "grammarId": "n4-21",
+      "type": "sentence-completion",
+      "prompt": "May I try these clothes on? (着る)",
+      "sentence": "この服[ふく]を___もいいですか。",
+      "answer": "着てみて",
+      "acceptedAnswers": [
+        "着てみて",
+        "きてみて"
+      ],
+      "explanation": "着てみる → 着てみてもいい."
+    },
+    {
+      "id": "n4-21-use-02",
+      "grammarId": "n4-21",
+      "type": "sentence-completion",
+      "prompt": "I want to try climbing that mountain. (登る)",
+      "sentence": "あの山[やま]に___たいです。",
+      "answer": "登ってみ",
+      "acceptedAnswers": [
+        "登ってみ",
+        "のぼってみ"
+      ],
+      "explanation": "登ってみる + たい."
+    },
+    {
+      "id": "n4-22-recall-01",
+      "grammarId": "n4-22",
+      "type": "recall",
+      "prompt": "You do something in advance as preparation. Which pattern follows the て-form?",
+      "answer": "〜ておく",
+      "acceptedAnswers": [
+        "〜ておく",
+        "ておく",
+        "ておきます"
+      ],
+      "hint": "て + “put”.",
+      "explanation": "ておく = do ahead."
+    },
+    {
+      "id": "n4-22-use-01",
+      "grammarId": "n4-22",
+      "type": "sentence-completion",
+      "prompt": "Please read the materials before the meeting. (読む)",
+      "sentence": "会議[かいぎ]の前[まえ]に資料[しりょう]を___ください。",
+      "answer": "読んでおいて",
+      "acceptedAnswers": [
+        "読んでおいて",
+        "よんでおいて"
+      ],
+      "explanation": "読んでおく."
+    },
+    {
+      "id": "n4-22-use-02",
+      "grammarId": "n4-22",
+      "type": "sentence-completion",
+      "prompt": "I will buy drinks beforehand. (買う)",
+      "sentence": "飲[の]み物[もの]を___ます。",
+      "answer": "買っておき",
+      "acceptedAnswers": [
+        "買っておき",
+        "かっておき"
+      ],
+      "explanation": "買っておく."
+    },
+    {
+      "id": "n4-23-recall-01",
+      "grammarId": "n4-23",
+      "type": "recall",
+      "prompt": "Which pattern shows an action completed fully, often with regret?",
+      "answer": "〜てしまう",
+      "acceptedAnswers": [
+        "〜てしまう",
+        "てしまう",
+        "てしまいました",
+        "ちゃう"
+      ],
+      "hint": "て + しまう.",
+      "explanation": "てしまう = completion or regret."
+    },
+    {
+      "id": "n4-23-use-01",
+      "grammarId": "n4-23",
+      "type": "sentence-completion",
+      "prompt": "Oh no, I lost my ticket. (なくす)",
+      "sentence": "切符[きっぷ]を___。",
+      "answer": "なくしてしまいました",
+      "acceptedAnswers": [
+        "なくしてしまいました",
+        "なくしてしまった"
+      ],
+      "explanation": "Regret."
+    },
+    {
+      "id": "n4-23-use-02",
+      "grammarId": "n4-23",
+      "type": "sentence-completion",
+      "prompt": "I finished the whole book in one day. (読む)",
+      "sentence": "一日[いちにち]で本[ほん]を全部[ぜんぶ]___。",
+      "answer": "読んでしまいました",
+      "acceptedAnswers": [
+        "読んでしまいました",
+        "よんでしまいました",
+        "読んでしまった"
+      ],
+      "explanation": "Complete finish."
+    },
+    {
+      "id": "n4-24-recall-01",
+      "grammarId": "n4-24",
+      "type": "recall",
+      "prompt": "Someone did something on purpose and the result remains. Which pattern follows a transitive て-form?",
+      "answer": "〜てある",
+      "acceptedAnswers": [
+        "〜てある",
+        "てある",
+        "てあります"
+      ],
+      "hint": "て + “exist”.",
+      "explanation": "他動詞て + ある."
+    },
+    {
+      "id": "n4-24-use-01",
+      "grammarId": "n4-24",
+      "type": "sentence-completion",
+      "prompt": "The date is written on the blackboard. (書く)",
+      "sentence": "黒板[こくばん]に日[ひ]にちが___あります。",
+      "answer": "書いて",
+      "acceptedAnswers": [
+        "書いて",
+        "かいて"
+      ],
+      "explanation": "書いてある."
+    },
+    {
+      "id": "n4-24-use-02",
+      "grammarId": "n4-24",
+      "type": "sentence-completion",
+      "prompt": "The beer has been chilled already (for the guests). (冷やす)",
+      "sentence": "ビールはもう___あります。",
+      "answer": "冷やして",
+      "acceptedAnswers": [
+        "冷やして",
+        "ひやして"
+      ],
+      "explanation": "冷やしてある."
+    },
+    {
+      "id": "n4-25-recall-01",
+      "grammarId": "n4-25",
+      "type": "recall",
+      "prompt": "Which three patterns express giving and receiving favours?",
+      "answer": "〜てあげる / 〜てくれる / 〜てもらう",
+      "acceptedAnswers": [
+        "〜てあげる / 〜てくれる / 〜てもらう",
+        "てあげる・てくれる・てもらう",
+        "てあげる、てくれる、てもらう",
+        "てあげる てくれる てもらう"
+      ],
+      "hint": "Based on the three giving/receiving verbs.",
+      "explanation": "てあげる, てくれる, てもらう."
+    },
+    {
+      "id": "n4-25-use-01",
+      "grammarId": "n4-25",
+      "type": "sentence-completion",
+      "prompt": "My friend kindly drove me home. (送る)",
+      "sentence": "友達[ともだち]が家[いえ]まで___くれました。",
+      "answer": "送って",
+      "acceptedAnswers": [
+        "送って",
+        "おくって"
+      ],
+      "explanation": "Someone does a favour for me."
+    },
+    {
+      "id": "n4-25-use-02",
+      "grammarId": "n4-25",
+      "type": "sentence-completion",
+      "prompt": "I had the teacher check my pronunciation.",
+      "sentence": "先生[せんせい]に発音[はつおん]をチェックして___。",
+      "answer": "もらいました",
+      "acceptedAnswers": [
+        "もらいました"
+      ],
+      "explanation": "I receive the action (に)."
+    },
+    {
+      "id": "n4-26-recall-01",
+      "grammarId": "n4-26",
+      "type": "recall",
+      "prompt": "You want someone else to do something. Which pattern follows the て-form?",
+      "answer": "〜てほしい",
+      "acceptedAnswers": [
+        "〜てほしい",
+        "てほしい",
+        "てほしいです"
+      ],
+      "hint": "て + “wanted”.",
+      "explanation": "Person に Vてほしい."
+    },
+    {
+      "id": "n4-26-use-01",
+      "grammarId": "n4-26",
+      "type": "sentence-completion",
+      "prompt": "I want my parents to stay healthy. (いる)",
+      "sentence": "両親[りょうしん]には元気[げんき]で___ほしいです。",
+      "answer": "いて",
+      "acceptedAnswers": [
+        "いて"
+      ],
+      "explanation": "いる → いて."
+    },
+    {
+      "id": "n4-26-use-02",
+      "grammarId": "n4-26",
+      "type": "sentence-completion",
+      "prompt": "I want you to come to my birthday party. (来る)",
+      "sentence": "誕生日[たんじょうび]パーティーに___ほしいです。",
+      "answer": "来て",
+      "acceptedAnswers": [
+        "来て",
+        "きて"
+      ],
+      "explanation": "来る → 来て."
+    },
+    {
+      "id": "n4-27-recall-01",
+      "grammarId": "n4-27",
+      "type": "recall",
+      "prompt": "You describe a third person showing signs of a feeling or desire. Which patterns do you use?",
+      "answer": "〜がる / 〜たがる",
+      "acceptedAnswers": [
+        "〜がる / 〜たがる",
+        "がる",
+        "たがる",
+        "がる・たがる"
+      ],
+      "hint": "Used for others, not yourself.",
+      "explanation": "がる / たがる = shows signs of."
+    },
+    {
+      "id": "n4-27-use-01",
+      "grammarId": "n4-27",
+      "type": "sentence-completion",
+      "prompt": "My daughter wants to go to the zoo. (行く)",
+      "sentence": "娘[むすめ]は動物園[どうぶつえん]へ___います。",
+      "answer": "行きたがって",
+      "acceptedAnswers": [
+        "行きたがって",
+        "いきたがって"
+      ],
+      "explanation": "行き + たがっている."
+    },
+    {
+      "id": "n4-27-use-02",
+      "grammarId": "n4-27",
+      "type": "sentence-completion",
+      "prompt": "The child is scared of the dog. (怖い)",
+      "sentence": "子供[こども]が犬[いぬ]を___います。",
+      "answer": "怖がって",
+      "acceptedAnswers": [
+        "怖がって",
+        "こわがって"
+      ],
+      "explanation": "怖い → 怖がる."
+    },
+    {
+      "id": "n4-28-recall-01",
+      "grammarId": "n4-28",
+      "type": "recall",
+      "prompt": "You describe something done TO the subject. What is this verb form called?",
+      "answer": "受身形",
+      "acceptedAnswers": [
+        "受身形",
+        "受身",
+        "passive",
+        "うけみけい",
+        "受け身"
+      ],
+      "hint": "The doer is marked with に.",
+      "explanation": "Passive: (ら)れる."
+    },
+    {
+      "id": "n4-28-use-01",
+      "grammarId": "n4-28",
+      "type": "sentence-completion",
+      "prompt": "I was scolded by my boss. (叱る)",
+      "sentence": "部長[ぶちょう]に___。",
+      "answer": "叱られました",
+      "acceptedAnswers": [
+        "叱られました",
+        "しかられました"
+      ],
+      "explanation": "叱る → 叱られる."
+    },
+    {
+      "id": "n4-28-use-02",
+      "grammarId": "n4-28",
+      "type": "sentence-completion",
+      "prompt": "My wallet was stolen. (盗む)",
+      "sentence": "泥棒[どろぼう]に財布[さいふ]を___。",
+      "answer": "盗まれました",
+      "acceptedAnswers": [
+        "盗まれました",
+        "ぬすまれました"
+      ],
+      "explanation": "盗む → 盗まれる."
+    },
+    {
+      "id": "n4-29-recall-01",
+      "grammarId": "n4-29",
+      "type": "recall",
+      "prompt": "You say someone makes or lets another person do something. What is this verb form called?",
+      "answer": "使役形",
+      "acceptedAnswers": [
+        "使役形",
+        "使役",
+        "causative",
+        "しえきけい"
+      ],
+      "hint": "Ends in (さ)せる.",
+      "explanation": "Causative."
+    },
+    {
+      "id": "n4-29-use-01",
+      "grammarId": "n4-29",
+      "type": "sentence-completion",
+      "prompt": "The mother makes her child clean the room. (掃除する)",
+      "sentence": "母[はは]は子供[こども]に部屋[へや]を___。",
+      "answer": "掃除させます",
+      "acceptedAnswers": [
+        "掃除させます",
+        "そうじさせます"
+      ],
+      "explanation": "する → させる."
+    },
+    {
+      "id": "n4-29-use-02",
+      "grammarId": "n4-29",
+      "type": "sentence-completion",
+      "prompt": "The boss let me go home early. (帰る)",
+      "sentence": "部長[ぶちょう]は私[わたし]を早[はや]く___くれました。",
+      "answer": "帰らせて",
+      "acceptedAnswers": [
+        "帰らせて",
+        "かえらせて"
+      ],
+      "explanation": "帰る → 帰らせる."
+    },
+    {
+      "id": "n4-30-recall-01",
+      "grammarId": "n4-30",
+      "type": "recall",
+      "prompt": "What is the general name for honorific and humble speech?",
+      "answer": "敬語",
+      "acceptedAnswers": [
+        "敬語",
+        "けいご",
+        "keigo"
+      ],
+      "hint": "It raises others or lowers yourself.",
+      "explanation": "敬語 includes 尊敬語 and 謙譲語."
+    },
+    {
+      "id": "n4-30-use-01",
+      "grammarId": "n4-30",
+      "type": "sentence-completion",
+      "prompt": "(Honorific) The president has already gone home. (帰る)",
+      "sentence": "社長[しゃちょう]はもうお___になりました。",
+      "answer": "帰り",
+      "acceptedAnswers": [
+        "帰り",
+        "かえり"
+      ],
+      "explanation": "お + stem + になる."
+    },
+    {
+      "id": "n4-30-use-02",
+      "grammarId": "n4-30",
+      "type": "sentence-completion",
+      "prompt": "(Humble) I will contact you later.",
+      "sentence": "後[あと]でご連絡[れんらく]___。",
+      "answer": "します",
+      "acceptedAnswers": [
+        "します",
+        "いたします"
+      ],
+      "explanation": "ご + noun + する (humble)."
+    },
+    {
+      "id": "n4-31-recall-01",
+      "grammarId": "n4-31",
+      "type": "recall",
+      "prompt": "Which conditional is formed by changing the final verb sound to the え row + a particle?",
+      "answer": "〜ば",
+      "acceptedAnswers": [
+        "〜ば",
+        "ば",
+        "ば形"
+      ],
+      "hint": "い-adjectives become ければ.",
+      "explanation": "ば conditional."
+    },
+    {
+      "id": "n4-31-use-01",
+      "grammarId": "n4-31",
+      "type": "sentence-completion",
+      "prompt": "If you go now, you will make it. (行く)",
+      "sentence": "今[いま]___、間[ま]に合[あ]います。",
+      "answer": "行けば",
+      "acceptedAnswers": [
+        "行けば",
+        "いけば"
+      ],
+      "explanation": "行く → 行けば."
+    },
+    {
+      "id": "n4-31-use-02",
+      "grammarId": "n4-31",
+      "type": "sentence-completion",
+      "prompt": "If the weather is good, you can see the mountain. (いい)",
+      "sentence": "天気[てんき]が___、山[やま]が見[み]えます。",
+      "answer": "よければ",
+      "acceptedAnswers": [
+        "よければ"
+      ],
+      "explanation": "いい → よければ."
+    },
+    {
+      "id": "n4-32-recall-01",
+      "grammarId": "n4-32",
+      "type": "recall",
+      "prompt": "“Once I get home, I'll call you.” Which conditional built on the past form do you use?",
+      "answer": "〜たら",
+      "acceptedAnswers": [
+        "〜たら",
+        "たら"
+      ],
+      "hint": "It also means “when”.",
+      "explanation": "Past plain + ら."
+    },
+    {
+      "id": "n4-32-use-01",
+      "grammarId": "n4-32",
+      "type": "sentence-completion",
+      "prompt": "If I have time, I will go. (ある)",
+      "sentence": "時間[じかん]が___、行[い]きます。",
+      "answer": "あったら",
+      "acceptedAnswers": [
+        "あったら"
+      ],
+      "explanation": "ある → あった + ら."
+    },
+    {
+      "id": "n4-32-use-02",
+      "grammarId": "n4-32",
+      "type": "sentence-completion",
+      "prompt": "When you finish your homework, you may play. (終わる)",
+      "sentence": "宿題[しゅくだい]が___、遊[あそ]んでもいいです。",
+      "answer": "終わったら",
+      "acceptedAnswers": [
+        "終わったら",
+        "おわったら"
+      ],
+      "explanation": "終わった + ら."
+    },
+    {
+      "id": "n4-33-recall-01",
+      "grammarId": "n4-33",
+      "type": "recall",
+      "prompt": "Someone mentions a topic and you advise based on it: “if that's the case”. Which pattern do you use?",
+      "answer": "〜なら",
+      "acceptedAnswers": [
+        "〜なら",
+        "なら"
+      ],
+      "hint": "It picks up what the other person said.",
+      "explanation": "なら = if it's the case that."
+    },
+    {
+      "id": "n4-33-use-01",
+      "grammarId": "n4-33",
+      "type": "sentence-completion",
+      "prompt": "If you are talking about ramen, that shop is the best.",
+      "sentence": "ラーメン___、あの店[みせ]が一番[いちばん]です。",
+      "answer": "なら",
+      "acceptedAnswers": [
+        "なら"
+      ],
+      "explanation": "N + なら."
+    },
+    {
+      "id": "n4-33-use-02",
+      "grammarId": "n4-33",
+      "type": "sentence-completion",
+      "prompt": "If you are going to buy a camera, I recommend this one. (買う)",
+      "sentence": "カメラを___、これがおすすめです。",
+      "answer": "買うなら",
+      "acceptedAnswers": [
+        "買うなら",
+        "かうなら"
+      ],
+      "explanation": "Plain form + なら."
+    },
+    {
+      "id": "n4-34-recall-01",
+      "grammarId": "n4-34",
+      "type": "recall",
+      "prompt": "Which conditional particle describes a natural, automatic result: “whenever”?",
+      "answer": "〜と",
+      "acceptedAnswers": [
+        "〜と",
+        "と"
+      ],
+      "hint": "Used for machines, nature, directions.",
+      "explanation": "辞書形 + と."
+    },
+    {
+      "id": "n4-34-use-01",
+      "grammarId": "n4-34",
+      "type": "sentence-completion",
+      "prompt": "Turn right and you will see the post office. (曲がる)",
+      "sentence": "右[みぎ]に___、郵便局[ゆうびんきょく]があります。",
+      "answer": "曲がると",
+      "acceptedAnswers": [
+        "曲がると",
+        "まがると"
+      ],
+      "explanation": "Dictionary form + と."
+    },
+    {
+      "id": "n4-34-use-02",
+      "grammarId": "n4-34",
+      "type": "sentence-completion",
+      "prompt": "Whenever winter comes, it gets dark early.",
+      "sentence": "冬[ふゆ]になる___、日[ひ]が暮[く]れるのが早[はや]くなります。",
+      "answer": "と",
+      "acceptedAnswers": [
+        "と"
+      ],
+      "explanation": "Natural result."
+    },
+    {
+      "id": "n4-35-recall-01",
+      "grammarId": "n4-35",
+      "type": "recall",
+      "prompt": "Which pattern means “even if”?",
+      "answer": "〜ても / 〜でも",
+      "acceptedAnswers": [
+        "〜ても / 〜でも",
+        "ても",
+        "でも"
+      ],
+      "hint": "て-form + one particle.",
+      "explanation": "ても / でも = even if."
+    },
+    {
+      "id": "n4-35-use-01",
+      "grammarId": "n4-35",
+      "type": "sentence-completion",
+      "prompt": "Even if I take medicine, the fever does not go down. (飲む)",
+      "sentence": "薬[くすり]を___、熱[ねつ]が下[さ]がりません。",
+      "answer": "飲んでも",
+      "acceptedAnswers": [
+        "飲んでも",
+        "のんでも"
+      ],
+      "explanation": "飲んで + も."
+    },
+    {
+      "id": "n4-35-use-02",
+      "grammarId": "n4-35",
+      "type": "sentence-completion",
+      "prompt": "Even if it is inconvenient, I like this town. (use 不便)",
+      "sentence": "___、この町[まち]が好[す]きです。",
+      "answer": "不便でも",
+      "acceptedAnswers": [
+        "不便でも",
+        "ふべんでも"
+      ],
+      "explanation": "な-adj + でも."
+    },
+    {
+      "id": "n4-36-recall-01",
+      "grammarId": "n4-36",
+      "type": "recall",
+      "prompt": "The result goes against expectation, with disappointment or surprise: “despite”. Which pattern do you use?",
+      "answer": "〜のに",
+      "acceptedAnswers": [
+        "〜のに",
+        "のに"
+      ],
+      "hint": "It sounds like a complaint.",
+      "explanation": "のに = even though."
+    },
+    {
+      "id": "n4-36-use-01",
+      "grammarId": "n4-36",
+      "type": "sentence-completion",
+      "prompt": "Even though it is Sunday, I have to work.",
+      "sentence": "日曜日[にちようび]___、働[はたら]かなければなりません。",
+      "answer": "なのに",
+      "acceptedAnswers": [
+        "なのに"
+      ],
+      "explanation": "N + なのに."
+    },
+    {
+      "id": "n4-36-use-02",
+      "grammarId": "n4-36",
+      "type": "sentence-completion",
+      "prompt": "Even though I called many times, nobody answered. (かける)",
+      "sentence": "何度[なんど]も電話[でんわ]を___、だれも出[で]ませんでした。",
+      "answer": "かけたのに",
+      "acceptedAnswers": [
+        "かけたのに"
+      ],
+      "explanation": "Past plain + のに."
+    },
+    {
+      "id": "n4-37-recall-01",
+      "grammarId": "n4-37",
+      "type": "recall",
+      "prompt": "You give a reason softly and politely: “because”. Which pattern (not から) do you use?",
+      "answer": "〜ので",
+      "acceptedAnswers": [
+        "〜ので",
+        "ので"
+      ],
+      "hint": "Softer than から.",
+      "explanation": "ので = because."
+    },
+    {
+      "id": "n4-37-use-01",
+      "grammarId": "n4-37",
+      "type": "sentence-completion",
+      "prompt": "Because I have an exam, I cannot go.",
+      "sentence": "試験[しけん]がある___、行[い]けません。",
+      "answer": "ので",
+      "acceptedAnswers": [
+        "ので"
+      ],
+      "explanation": "Plain + ので."
+    },
+    {
+      "id": "n4-37-use-02",
+      "grammarId": "n4-37",
+      "type": "sentence-completion",
+      "prompt": "Because it is quiet here, I can concentrate. (use 静か)",
+      "sentence": "ここは___、集中[しゅうちゅう]できます。",
+      "answer": "静かなので",
+      "acceptedAnswers": [
+        "静かなので",
+        "しずかなので"
+      ],
+      "explanation": "な-adj + なので."
+    },
+    {
+      "id": "n4-38-recall-01",
+      "grammarId": "n4-38",
+      "type": "recall",
+      "prompt": "You pile up reasons or qualities: “and what's more”. Which pattern do you use?",
+      "answer": "〜し",
+      "acceptedAnswers": [
+        "〜し",
+        "し"
+      ],
+      "hint": "One kana after the plain form.",
+      "explanation": "し lists reasons."
+    },
+    {
+      "id": "n4-38-use-01",
+      "grammarId": "n4-38",
+      "type": "sentence-completion",
+      "prompt": "He is smart and also kind. (いい)",
+      "sentence": "彼[かれ]は頭[あたま]も___、親切[しんせつ]です。",
+      "answer": "いいし",
+      "acceptedAnswers": [
+        "いいし"
+      ],
+      "explanation": "Plain form + し."
+    },
+    {
+      "id": "n4-38-use-02",
+      "grammarId": "n4-38",
+      "type": "sentence-completion",
+      "prompt": "It is raining and I am tired, so I will stay home.",
+      "sentence": "雨[あめ]だ___、疲[つか]れたし、家[いえ]にいます。",
+      "answer": "し",
+      "acceptedAnswers": [
+        "し"
+      ],
+      "explanation": "し … し."
+    },
+    {
+      "id": "n4-39-recall-01",
+      "grammarId": "n4-39",
+      "type": "recall",
+      "prompt": "You say something “just happened”, based on how it feels to you. Which pattern follows the た form?",
+      "answer": "〜たばかり",
+      "acceptedAnswers": [
+        "〜たばかり",
+        "たばかり",
+        "ばかり"
+      ],
+      "hint": "た + “only”.",
+      "explanation": "Vたばかり = just did."
+    },
+    {
+      "id": "n4-39-use-01",
+      "grammarId": "n4-39",
+      "type": "sentence-completion",
+      "prompt": "I just came to Japan. (来る)",
+      "sentence": "日本[にほん]に___ばかりです。",
+      "answer": "来た",
+      "acceptedAnswers": [
+        "来た",
+        "きた"
+      ],
+      "explanation": "た form."
+    },
+    {
+      "id": "n4-39-use-02",
+      "grammarId": "n4-39",
+      "type": "sentence-completion",
+      "prompt": "I have only just woken up. (起きる)",
+      "sentence": "今[いま]___ばかりです。",
+      "answer": "起きた",
+      "acceptedAnswers": [
+        "起きた",
+        "おきた"
+      ],
+      "explanation": "た form."
+    },
+    {
+      "id": "n4-40-recall-01",
+      "grammarId": "n4-40",
+      "type": "recall",
+      "prompt": "Which noun-like pattern marks “about to”, “in the middle of” and “just finished”, depending on the verb form?",
+      "answer": "〜ところ",
+      "acceptedAnswers": [
+        "〜ところ",
+        "ところ",
+        "ところです"
+      ],
+      "hint": "Literally “place/point”.",
+      "explanation": "Vる / Vている / Vた + ところ."
+    },
+    {
+      "id": "n4-40-use-01",
+      "grammarId": "n4-40",
+      "type": "sentence-completion",
+      "prompt": "I am just about to take a bath. (入る)",
+      "sentence": "これからお風呂[ふろ]に___ところです。",
+      "answer": "入る",
+      "acceptedAnswers": [
+        "入る",
+        "はいる"
+      ],
+      "explanation": "Dictionary form = about to."
+    },
+    {
+      "id": "n4-40-use-02",
+      "grammarId": "n4-40",
+      "type": "sentence-completion",
+      "prompt": "I am in the middle of looking it up. (調べる)",
+      "sentence": "今[いま]、___ところです。",
+      "answer": "調べている",
+      "acceptedAnswers": [
+        "調べている",
+        "しらべている"
+      ],
+      "explanation": "ている = in progress."
+    },
+    {
+      "id": "n4-41-recall-01",
+      "grammarId": "n4-41",
+      "type": "recall",
+      "prompt": "Something happens at some point during a period. Which pattern do you use?",
+      "answer": "〜間に",
+      "acceptedAnswers": [
+        "〜間に",
+        "間に",
+        "あいだに",
+        "の間に"
+      ],
+      "hint": "“Within the interval”.",
+      "explanation": "間に = while (at some point)."
+    },
+    {
+      "id": "n4-41-use-01",
+      "grammarId": "n4-41",
+      "type": "sentence-completion",
+      "prompt": "While the baby was sleeping, I did the laundry. (寝る)",
+      "sentence": "赤[あか]ちゃんが___間[あいだ]に、洗濯[せんたく]しました。",
+      "answer": "寝ている",
+      "acceptedAnswers": [
+        "寝ている",
+        "ねている"
+      ],
+      "explanation": "ている + 間に."
+    },
+    {
+      "id": "n4-41-use-02",
+      "grammarId": "n4-41",
+      "type": "sentence-completion",
+      "prompt": "During summer vacation I want to get a driver's license.",
+      "sentence": "夏休[なつやす]み___間[あいだ]に、運転免許[うんてんめんきょ]を取[と]りたいです。",
+      "answer": "の",
+      "acceptedAnswers": [
+        "の"
+      ],
+      "explanation": "N + の + 間に."
+    },
+    {
+      "id": "n4-42-recall-01",
+      "grammarId": "n4-42",
+      "type": "recall",
+      "prompt": "You name your information source: “according to”. Which pattern do you use?",
+      "answer": "〜によると",
+      "acceptedAnswers": [
+        "〜によると",
+        "によると",
+        "によれば"
+      ],
+      "hint": "Often paired with そうだ.",
+      "explanation": "N によると."
+    },
+    {
+      "id": "n4-42-use-01",
+      "grammarId": "n4-42",
+      "type": "sentence-completion",
+      "prompt": "According to the news, there was a fire.",
+      "sentence": "ニュース___、火事[かじ]があったそうです。",
+      "answer": "によると",
+      "acceptedAnswers": [
+        "によると",
+        "によれば"
+      ],
+      "explanation": "Source + によると."
+    },
+    {
+      "id": "n4-42-use-02",
+      "grammarId": "n4-42",
+      "type": "sentence-completion",
+      "prompt": "According to my friend, that movie is great.",
+      "sentence": "友達[ともだち]の話[はなし]___、あの映画[えいが]は最高[さいこう]だそうです。",
+      "answer": "によると",
+      "acceptedAnswers": [
+        "によると",
+        "によれば"
+      ],
+      "explanation": "Source + によると."
+    },
+    {
+      "id": "n4-43-recall-01",
+      "grammarId": "n4-43",
+      "type": "recall",
+      "prompt": "You embed a yes/no question: “whether or not”. Which pattern do you use?",
+      "answer": "〜かどうか",
+      "acceptedAnswers": [
+        "〜かどうか",
+        "かどうか"
+      ],
+      "hint": "Plain form + か + “how”.",
+      "explanation": "かどうか = whether."
+    },
+    {
+      "id": "n4-43-use-01",
+      "grammarId": "n4-43",
+      "type": "sentence-completion",
+      "prompt": "I do not know whether the shop is open.",
+      "sentence": "店[みせ]が開[あ]いている___分[わ]かりません。",
+      "answer": "かどうか",
+      "acceptedAnswers": [
+        "かどうか"
+      ],
+      "explanation": "Plain form + かどうか."
+    },
+    {
+      "id": "n4-43-use-02",
+      "grammarId": "n4-43",
+      "type": "sentence-completion",
+      "prompt": "Please check whether there is a mistake. (ある)",
+      "sentence": "間違[まちが]いが___確認[かくにん]してください。",
+      "answer": "あるかどうか",
+      "acceptedAnswers": [
+        "あるかどうか"
+      ],
+      "explanation": "ある + かどうか."
+    },
+    {
+      "id": "n4-44-recall-01",
+      "grammarId": "n4-44",
+      "type": "recall",
+      "prompt": "You introduce a name the listener may not know: “called / named”. Which pattern do you use?",
+      "answer": "〜という / 〜といいます",
+      "acceptedAnswers": [
+        "〜という / 〜といいます",
+        "という",
+        "といいます"
+      ],
+      "hint": "Quote particle + “say”.",
+      "explanation": "N という N."
+    },
+    {
+      "id": "n4-44-use-01",
+      "grammarId": "n4-44",
+      "type": "sentence-completion",
+      "prompt": "Do you know the town called Tsukuba?",
+      "sentence": "つくば___町[まち]を知[し]っていますか。",
+      "answer": "という",
+      "acceptedAnswers": [
+        "という"
+      ],
+      "explanation": "N という N."
+    },
+    {
+      "id": "n4-44-use-02",
+      "grammarId": "n4-44",
+      "type": "sentence-completion",
+      "prompt": "My name is Vanessa.",
+      "sentence": "私[わたし]はヴァネッサと___。",
+      "answer": "いいます",
+      "acceptedAnswers": [
+        "いいます",
+        "申します",
+        "もうします"
+      ],
+      "explanation": "といいます = am called."
+    },
+    {
+      "id": "n4-45-recall-01",
+      "grammarId": "n4-45",
+      "type": "recall",
+      "prompt": "What is the name for the blunt command form and its “don't!” counterpart?",
+      "answer": "命令形と禁止形",
+      "acceptedAnswers": [
+        "命令形と禁止形",
+        "命令形・禁止形",
+        "imperative and prohibition",
+        "命令形",
+        "禁止形"
+      ],
+      "hint": "One orders, one forbids.",
+      "explanation": "命令形 and 辞書形 + な."
+    },
+    {
+      "id": "n4-45-use-01",
+      "grammarId": "n4-45",
+      "type": "sentence-completion",
+      "prompt": "(Shouting) Run! (走る)",
+      "sentence": "___！",
+      "answer": "走れ",
+      "acceptedAnswers": [
+        "走れ",
+        "はしれ"
+      ],
+      "explanation": "う → え."
+    },
+    {
+      "id": "n4-45-use-02",
+      "grammarId": "n4-45",
+      "type": "sentence-completion",
+      "prompt": "(Sign) Do not touch. (触る)",
+      "sentence": "___な。",
+      "answer": "触る",
+      "acceptedAnswers": [
+        "触る",
+        "さわる"
+      ],
+      "explanation": "Dictionary form + な."
+    },
+    {
+      "id": "n3-46-recall-01",
+      "grammarId": "n3-46",
+      "type": "recall",
+      "prompt": "A good result happened because of someone's help. Which pattern means “thanks to”?",
+      "answer": "〜おかげで",
+      "acceptedAnswers": [
+        "〜おかげで",
+        "おかげで"
+      ],
+      "hint": "The opposite of せいで.",
+      "explanation": "おかげで = good cause; せいで = bad cause."
+    },
+    {
+      "id": "n3-46-use-01",
+      "grammarId": "n3-46",
+      "type": "sentence-completion",
+      "prompt": "Thanks to my friend's help, I finished on time.",
+      "sentence": "友達[ともだち]が手伝[てつだ]ってくれた___、時間[じかん]どおりに終[お]わりました。",
+      "answer": "おかげで",
+      "acceptedAnswers": [
+        "おかげで"
+      ],
+      "explanation": "Good result."
+    },
+    {
+      "id": "n3-46-use-02",
+      "grammarId": "n3-46",
+      "type": "sentence-completion",
+      "prompt": "Because of the noise, I could not sleep.",
+      "sentence": "騒音[そうおん]の___、眠[ねむ]れませんでした。",
+      "answer": "せいで",
+      "acceptedAnswers": [
+        "せいで"
+      ],
+      "explanation": "Bad result."
+    },
+    {
+      "id": "n3-47-recall-01",
+      "grammarId": "n3-47",
+      "type": "recall",
+      "prompt": "You suddenly understand why: “no wonder”. Which pattern do you use?",
+      "answer": "〜わけだ",
+      "acceptedAnswers": [
+        "〜わけだ",
+        "わけだ",
+        "わけです"
+      ],
+      "hint": "わけ = reason.",
+      "explanation": "わけだ = that explains it."
+    },
+    {
+      "id": "n3-47-use-01",
+      "grammarId": "n3-47",
+      "type": "sentence-completion",
+      "prompt": "The heater is off. No wonder it is cold.",
+      "sentence": "暖房[だんぼう]が消[き]えている。寒[さむ]い___。",
+      "answer": "わけだ",
+      "acceptedAnswers": [
+        "わけだ",
+        "わけです"
+      ],
+      "explanation": "Realising the reason."
+    },
+    {
+      "id": "n3-47-use-02",
+      "grammarId": "n3-47",
+      "type": "sentence-completion",
+      "prompt": "He grew up in Spain? No wonder he is good at Spanish.",
+      "sentence": "スペイン育[そだ]ちなの？スペイン語[ご]が上手[じょうず]な___。",
+      "answer": "わけだ",
+      "acceptedAnswers": [
+        "わけだ",
+        "わけです"
+      ],
+      "explanation": "な-adj + な + わけだ."
+    },
+    {
+      "id": "n3-48-recall-01",
+      "grammarId": "n3-48",
+      "type": "recall",
+      "prompt": "You deny an assumption partially: “it doesn't mean that”. Which pattern do you use?",
+      "answer": "〜わけではない",
+      "acceptedAnswers": [
+        "〜わけではない",
+        "わけではない",
+        "わけではありません",
+        "わけじゃない"
+      ],
+      "hint": "Negative of わけだ.",
+      "explanation": "わけではない = not necessarily the case."
+    },
+    {
+      "id": "n3-48-use-01",
+      "grammarId": "n3-48",
+      "type": "sentence-completion",
+      "prompt": "It is not that I hate studying.",
+      "sentence": "勉強[べんきょう]が嫌[きら]いな___。",
+      "answer": "わけではない",
+      "acceptedAnswers": [
+        "わけではない",
+        "わけではありません",
+        "わけじゃない"
+      ],
+      "explanation": "Partial denial."
+    },
+    {
+      "id": "n3-48-use-02",
+      "grammarId": "n3-48",
+      "type": "sentence-completion",
+      "prompt": "Just because something is expensive does not mean it is good. (いい)",
+      "sentence": "高[たか]いからといって、いい___。",
+      "answer": "わけではない",
+      "acceptedAnswers": [
+        "わけではない",
+        "わけではありません",
+        "わけじゃない"
+      ],
+      "explanation": "からといって … わけではない."
+    },
+    {
+      "id": "n3-49-recall-01",
+      "grammarId": "n3-49",
+      "type": "recall",
+      "prompt": "Circumstances or duty prevent you: “can't very well”. Which pattern do you use?",
+      "answer": "〜わけにはいかない",
+      "acceptedAnswers": [
+        "〜わけにはいかない",
+        "わけにはいかない",
+        "わけにはいきません"
+      ],
+      "hint": "わけ + には + “cannot go”.",
+      "explanation": "辞書形 + わけにはいかない."
+    },
+    {
+      "id": "n3-49-use-01",
+      "grammarId": "n3-49",
+      "type": "sentence-completion",
+      "prompt": "I promised, so I cannot cancel. (断る)",
+      "sentence": "約束[やくそく]したので、___わけにはいきません。",
+      "answer": "断る",
+      "acceptedAnswers": [
+        "断る",
+        "ことわる"
+      ],
+      "explanation": "Dictionary form."
+    },
+    {
+      "id": "n3-49-use-02",
+      "grammarId": "n3-49",
+      "type": "sentence-completion",
+      "prompt": "I am driving today, so I cannot drink.",
+      "sentence": "今日[きょう]は運転[うんてん]するので、お酒[さけ]を飲[の]む___。",
+      "answer": "わけにはいきません",
+      "acceptedAnswers": [
+        "わけにはいきません",
+        "わけにはいかない"
+      ],
+      "explanation": "Circumstance."
+    },
+    {
+      "id": "n3-50-recall-01",
+      "grammarId": "n3-50",
+      "type": "recall",
+      "prompt": "You act before a condition changes: “while still”. Which pattern do you use?",
+      "answer": "〜うちに",
+      "acceptedAnswers": [
+        "〜うちに",
+        "うちに"
+      ],
+      "hint": "うち = inside.",
+      "explanation": "うちに = while / before it changes."
+    },
+    {
+      "id": "n3-50-use-01",
+      "grammarId": "n3-50",
+      "type": "sentence-completion",
+      "prompt": "Eat the soup while it is hot. (熱い)",
+      "sentence": "___うちに、スープを飲[の]んでください。",
+      "answer": "熱い",
+      "acceptedAnswers": [
+        "熱い",
+        "あつい"
+      ],
+      "explanation": "い-adj + うちに."
+    },
+    {
+      "id": "n3-50-use-02",
+      "grammarId": "n3-50",
+      "type": "sentence-completion",
+      "prompt": "I want to go home before it gets dark. (暗くなる)",
+      "sentence": "___うちに帰[かえ]りたいです。",
+      "answer": "暗くならない",
+      "acceptedAnswers": [
+        "暗くならない",
+        "くらくならない"
+      ],
+      "explanation": "ない form + うちに = before."
+    },
+    {
+      "id": "n3-51-recall-01",
+      "grammarId": "n3-51",
+      "type": "recall",
+      "prompt": "Something happens the instant after another action. Which pattern follows the た form?",
+      "answer": "〜たとたん",
+      "acceptedAnswers": [
+        "〜たとたん",
+        "たとたん",
+        "たとたんに",
+        "とたんに"
+      ],
+      "hint": "“The very moment”.",
+      "explanation": "Vたとたん(に)."
+    },
+    {
+      "id": "n3-51-use-01",
+      "grammarId": "n3-51",
+      "type": "sentence-completion",
+      "prompt": "The moment I stood up, I felt dizzy. (立つ)",
+      "sentence": "___とたん、めまいがしました。",
+      "answer": "立った",
+      "acceptedAnswers": [
+        "立った",
+        "たった"
+      ],
+      "explanation": "た form."
+    },
+    {
+      "id": "n3-51-use-02",
+      "grammarId": "n3-51",
+      "type": "sentence-completion",
+      "prompt": "The moment he opened the box, the cat jumped out.",
+      "sentence": "彼[かれ]が箱[はこ]を開[あ]けた___、猫[ねこ]が飛[と]び出[だ]した。",
+      "answer": "とたん",
+      "acceptedAnswers": [
+        "とたん",
+        "とたんに"
+      ],
+      "explanation": "Sudden event."
+    },
+    {
+      "id": "n3-52-recall-01",
+      "grammarId": "n3-52",
+      "type": "recall",
+      "prompt": "You are about to do, or attempting, something. Which pattern follows the volitional form?",
+      "answer": "〜ようとする",
+      "acceptedAnswers": [
+        "〜ようとする",
+        "ようとする",
+        "おうとする",
+        "うとする",
+        "とする"
+      ],
+      "hint": "Volitional + quotative + する.",
+      "explanation": "意向形 + とする."
+    },
+    {
+      "id": "n3-52-use-01",
+      "grammarId": "n3-52",
+      "type": "sentence-completion",
+      "prompt": "When I was about to sleep, the baby cried. (寝る)",
+      "sentence": "___としたとき、赤[あか]ちゃんが泣[な]きました。",
+      "answer": "寝よう",
+      "acceptedAnswers": [
+        "寝よう",
+        "ねよう"
+      ],
+      "explanation": "寝る → 寝よう."
+    },
+    {
+      "id": "n3-52-use-02",
+      "grammarId": "n3-52",
+      "type": "sentence-completion",
+      "prompt": "The cat is trying to catch a bird. (捕まえる)",
+      "sentence": "猫[ねこ]が鳥[とり]を___としています。",
+      "answer": "捕まえよう",
+      "acceptedAnswers": [
+        "捕まえよう",
+        "つかまえよう"
+      ],
+      "explanation": "捕まえる → 捕まえよう."
+    },
+    {
+      "id": "n3-53-recall-01",
+      "grammarId": "n3-53",
+      "type": "recall",
+      "prompt": "Something is left halfway. Which pattern attaches to the verb stem?",
+      "answer": "〜かける / 〜かけの",
+      "acceptedAnswers": [
+        "〜かける / 〜かけの",
+        "かける",
+        "かけの",
+        "かけ"
+      ],
+      "hint": "“Start but not finish”.",
+      "explanation": "Stem + かける / かけの."
+    },
+    {
+      "id": "n3-53-use-01",
+      "grammarId": "n3-53",
+      "type": "sentence-completion",
+      "prompt": "There is a half-eaten apple on the table. (食べる)",
+      "sentence": "テーブルに___りんごがあります。",
+      "answer": "食べかけの",
+      "acceptedAnswers": [
+        "食べかけの",
+        "たべかけの"
+      ],
+      "explanation": "食べ + かけの."
+    },
+    {
+      "id": "n3-53-use-02",
+      "grammarId": "n3-53",
+      "type": "sentence-completion",
+      "prompt": "I started to say something but stopped. (言う)",
+      "sentence": "何[なに]か___、やめました。",
+      "answer": "言いかけて",
+      "acceptedAnswers": [
+        "言いかけて",
+        "いいかけて"
+      ],
+      "explanation": "言い + かけて."
+    },
+    {
+      "id": "n3-54-recall-01",
+      "grammarId": "n3-54",
+      "type": "recall",
+      "prompt": "Name the four verbs attached to stems to mean “continue”, “begin”, “burst out” and “finish”.",
+      "answer": "続ける・始める・出す・終わる",
+      "acceptedAnswers": [
+        "続ける・始める・出す・終わる",
+        "続ける、始める、出す、終わる",
+        "続ける 始める 出す 終わる",
+        "つづける・はじめる・だす・おわる"
+      ],
+      "hint": "They are called aspect verbs.",
+      "explanation": "Stem + 続ける / 始める / 出す / 終わる."
+    },
+    {
+      "id": "n3-54-use-01",
+      "grammarId": "n3-54",
+      "type": "sentence-completion",
+      "prompt": "The cherry blossoms have started to bloom. (咲く)",
+      "sentence": "桜[さくら]が___ました。",
+      "answer": "咲き始め",
+      "acceptedAnswers": [
+        "咲き始め",
+        "さきはじめ",
+        "咲き出し",
+        "咲きだし"
+      ],
+      "explanation": "Stem + 始める."
+    },
+    {
+      "id": "n3-54-use-02",
+      "grammarId": "n3-54",
+      "type": "sentence-completion",
+      "prompt": "The baby kept crying all night. (泣く)",
+      "sentence": "赤[あか]ちゃんは一晩中[ひとばんじゅう]___ました。",
+      "answer": "泣き続け",
+      "acceptedAnswers": [
+        "泣き続け",
+        "なきつづけ"
+      ],
+      "explanation": "Stem + 続ける."
+    },
+    {
+      "id": "n3-55-recall-01",
+      "grammarId": "n3-55",
+      "type": "recall",
+      "prompt": "The same thing happens on every occasion: “every time”. Which pattern do you use?",
+      "answer": "〜たびに",
+      "acceptedAnswers": [
+        "〜たびに",
+        "たびに"
+      ],
+      "hint": "たび = occasion.",
+      "explanation": "辞書形 / Nの + たびに."
+    },
+    {
+      "id": "n3-55-use-01",
+      "grammarId": "n3-55",
+      "type": "sentence-completion",
+      "prompt": "Every time I see this photo, I laugh. (見る)",
+      "sentence": "この写真[しゃしん]を___たびに、笑[わら]ってしまいます。",
+      "answer": "見る",
+      "acceptedAnswers": [
+        "見る",
+        "みる"
+      ],
+      "explanation": "Dictionary form."
+    },
+    {
+      "id": "n3-55-use-02",
+      "grammarId": "n3-55",
+      "type": "sentence-completion",
+      "prompt": "Every trip, I buy postcards.",
+      "sentence": "旅行[りょこう]の___、絵[え]はがきを買[か]います。",
+      "answer": "たびに",
+      "acceptedAnswers": [
+        "たびに"
+      ],
+      "explanation": "Nの + たびに."
+    },
+    {
+      "id": "n3-56-recall-01",
+      "grammarId": "n3-56",
+      "type": "recall",
+      "prompt": "You do a second thing while taking the opportunity of the first. Which pattern do you use?",
+      "answer": "〜ついでに",
+      "acceptedAnswers": [
+        "〜ついでに",
+        "ついでに"
+      ],
+      "hint": "“While I'm at it”.",
+      "explanation": "ついでに."
+    },
+    {
+      "id": "n3-56-use-01",
+      "grammarId": "n3-56",
+      "type": "sentence-completion",
+      "prompt": "On my way for a walk, I mailed a letter.",
+      "sentence": "散歩[さんぽ]の___、手紙[てがみ]を出[だ]しました。",
+      "answer": "ついでに",
+      "acceptedAnswers": [
+        "ついでに"
+      ],
+      "explanation": "Nの + ついでに."
+    },
+    {
+      "id": "n3-56-use-02",
+      "grammarId": "n3-56",
+      "type": "sentence-completion",
+      "prompt": "Since you are going to the kitchen, bring me water. (行く)",
+      "sentence": "台所[だいどころ]へ___ついでに、水[みず]を持[も]ってきて。",
+      "answer": "行く",
+      "acceptedAnswers": [
+        "行く",
+        "いく"
+      ],
+      "explanation": "Dictionary form."
+    },
+    {
+      "id": "n3-57-recall-01",
+      "grammarId": "n3-57",
+      "type": "recall",
+      "prompt": "A state remains unchanged: “as it is”. Which pattern do you use?",
+      "answer": "〜まま",
+      "acceptedAnswers": [
+        "〜まま",
+        "まま"
+      ],
+      "hint": "Often after the た form.",
+      "explanation": "まま = unchanged."
+    },
+    {
+      "id": "n3-57-use-01",
+      "grammarId": "n3-57",
+      "type": "sentence-completion",
+      "prompt": "He went out in his pajamas. (着る)",
+      "sentence": "彼[かれ]はパジャマを___まま外[そと]に出[で]ました。",
+      "answer": "着た",
+      "acceptedAnswers": [
+        "着た",
+        "きた"
+      ],
+      "explanation": "た form + まま."
+    },
+    {
+      "id": "n3-57-use-02",
+      "grammarId": "n3-57",
+      "type": "sentence-completion",
+      "prompt": "Please leave that chair as it is.",
+      "sentence": "その椅子[いす]はその___にしておいてください。",
+      "answer": "まま",
+      "acceptedAnswers": [
+        "まま"
+      ],
+      "explanation": "そのまま = as is."
+    },
+    {
+      "id": "n3-58-recall-01",
+      "grammarId": "n3-58",
+      "type": "recall",
+      "prompt": "Something is carelessly left in a state. Which pattern attaches to the verb stem?",
+      "answer": "〜っぱなし",
+      "acceptedAnswers": [
+        "〜っぱなし",
+        "っぱなし",
+        "ぱなし"
+      ],
+      "hint": "From 放す “let go”.",
+      "explanation": "Stem + っぱなし."
+    },
+    {
+      "id": "n3-58-use-01",
+      "grammarId": "n3-58",
+      "type": "sentence-completion",
+      "prompt": "The TV has been left on. (つける)",
+      "sentence": "テレビが___になっています。",
+      "answer": "つけっぱなし",
+      "acceptedAnswers": [
+        "つけっぱなし"
+      ],
+      "explanation": "つけ + っぱなし."
+    },
+    {
+      "id": "n3-58-use-02",
+      "grammarId": "n3-58",
+      "type": "sentence-completion",
+      "prompt": "Do not leave the water running. (出す)",
+      "sentence": "水[みず]を___にしないでください。",
+      "answer": "出しっぱなし",
+      "acceptedAnswers": [
+        "出しっぱなし",
+        "だしっぱなし"
+      ],
+      "explanation": "出し + っぱなし."
+    },
+    {
+      "id": "n3-59-recall-01",
+      "grammarId": "n3-59",
+      "type": "recall",
+      "prompt": "An interruption occurs right in the middle of an activity. Which pattern do you use?",
+      "answer": "〜最中に",
+      "acceptedAnswers": [
+        "〜最中に",
+        "最中に",
+        "さいちゅうに"
+      ],
+      "hint": "More dramatic than 間に.",
+      "explanation": "最中に = right in the middle of."
+    },
+    {
+      "id": "n3-59-use-01",
+      "grammarId": "n3-59",
+      "type": "sentence-completion",
+      "prompt": "The phone rang right in the middle of dinner.",
+      "sentence": "食事[しょくじ]の___、電話[でんわ]が鳴[な]りました。",
+      "answer": "最中に",
+      "acceptedAnswers": [
+        "最中に",
+        "さいちゅうに"
+      ],
+      "explanation": "Nの + 最中に."
+    },
+    {
+      "id": "n3-59-use-02",
+      "grammarId": "n3-59",
+      "type": "sentence-completion",
+      "prompt": "The power went out while I was in the middle of writing. (書く)",
+      "sentence": "レポートを___最中[さいちゅう]に、停電[ていでん]しました。",
+      "answer": "書いている",
+      "acceptedAnswers": [
+        "書いている",
+        "かいている"
+      ],
+      "explanation": "ている + 最中に."
+    },
+    {
+      "id": "n3-60-recall-01",
+      "grammarId": "n3-60",
+      "type": "recall",
+      "prompt": "You are strongly convinced: “there's no doubt”. Which pattern do you use?",
+      "answer": "〜に違いない",
+      "acceptedAnswers": [
+        "〜に違いない",
+        "に違いない",
+        "にちがいない",
+        "に違いありません"
+      ],
+      "hint": "違い = difference/mistake.",
+      "explanation": "に違いない = must be."
+    },
+    {
+      "id": "n3-60-use-01",
+      "grammarId": "n3-60",
+      "type": "sentence-completion",
+      "prompt": "This must be his handwriting.",
+      "sentence": "これは彼[かれ]の字[じ]___。",
+      "answer": "に違いない",
+      "acceptedAnswers": [
+        "に違いない",
+        "にちがいない",
+        "に違いありません"
+      ],
+      "explanation": "N + に違いない."
+    },
+    {
+      "id": "n3-60-use-02",
+      "grammarId": "n3-60",
+      "type": "sentence-completion",
+      "prompt": "She looks happy. Something good must have happened. (あった)",
+      "sentence": "うれしそうだ。何[なに]かいいことが___に違[ちが]いない。",
+      "answer": "あった",
+      "acceptedAnswers": [
+        "あった"
+      ],
+      "explanation": "Plain past."
+    },
+    {
+      "id": "n3-61-recall-01",
+      "grammarId": "n3-61",
+      "type": "recall",
+      "prompt": "You warn against assuming something is always true: “not necessarily”. Which pattern do you use?",
+      "answer": "〜とは限らない",
+      "acceptedAnswers": [
+        "〜とは限らない",
+        "とは限らない",
+        "とはかぎらない",
+        "とは限りません"
+      ],
+      "hint": "限る = be limited to.",
+      "explanation": "とは限らない."
+    },
+    {
+      "id": "n3-61-use-01",
+      "grammarId": "n3-61",
+      "type": "sentence-completion",
+      "prompt": "Rich people are not necessarily happy. (幸せ)",
+      "sentence": "お金持[かねも]ちが幸[しあわ]せだ___。",
+      "answer": "とは限らない",
+      "acceptedAnswers": [
+        "とは限らない",
+        "とはかぎらない",
+        "とは限りません"
+      ],
+      "explanation": "Plain + とは限らない."
+    },
+    {
+      "id": "n3-61-use-02",
+      "grammarId": "n3-61",
+      "type": "sentence-completion",
+      "prompt": "Teachers do not necessarily know everything. (知っている)",
+      "sentence": "先生[せんせい]が何[なん]でも___とは限[かぎ]りません。",
+      "answer": "知っている",
+      "acceptedAnswers": [
+        "知っている",
+        "しっている"
+      ],
+      "explanation": "Plain form."
+    },
+    {
+      "id": "n3-62-recall-01",
+      "grammarId": "n3-62",
+      "type": "recall",
+      "prompt": "Something undesirable tends to happen. Which suffix do you use?",
+      "answer": "〜がち",
+      "acceptedAnswers": [
+        "〜がち",
+        "がち"
+      ],
+      "hint": "Attaches to a stem or noun.",
+      "explanation": "がち = tends to."
+    },
+    {
+      "id": "n3-62-use-01",
+      "grammarId": "n3-62",
+      "type": "sentence-completion",
+      "prompt": "Lately I tend to forget things. (忘れる)",
+      "sentence": "最近[さいきん]、___です。",
+      "answer": "忘れがち",
+      "acceptedAnswers": [
+        "忘れがち",
+        "わすれがち"
+      ],
+      "explanation": "Stem + がち."
+    },
+    {
+      "id": "n3-62-use-02",
+      "grammarId": "n3-62",
+      "type": "sentence-completion",
+      "prompt": "He tends to be absent.",
+      "sentence": "彼[かれ]は欠席[けっせき]___です。",
+      "answer": "がち",
+      "acceptedAnswers": [
+        "がち"
+      ],
+      "explanation": "N + がち."
+    },
+    {
+      "id": "n3-63-recall-01",
+      "grammarId": "n3-63",
+      "type": "recall",
+      "prompt": "Which casual suffix means “-ish” or “prone to”?",
+      "answer": "〜っぽい",
+      "acceptedAnswers": [
+        "〜っぽい",
+        "っぽい",
+        "ぽい"
+      ],
+      "hint": "Conjugates like an い-adjective.",
+      "explanation": "っぽい = -ish."
+    },
+    {
+      "id": "n3-63-use-01",
+      "grammarId": "n3-63",
+      "type": "sentence-completion",
+      "prompt": "I get bored easily. (飽きる)",
+      "sentence": "私[わたし]は___性格[せいかく]です。",
+      "answer": "飽きっぽい",
+      "acceptedAnswers": [
+        "飽きっぽい",
+        "あきっぽい"
+      ],
+      "explanation": "飽き + っぽい."
+    },
+    {
+      "id": "n3-63-use-02",
+      "grammarId": "n3-63",
+      "type": "sentence-completion",
+      "prompt": "This soup is watery.",
+      "sentence": "このスープは水[みず]___です。",
+      "answer": "っぽい",
+      "acceptedAnswers": [
+        "っぽい"
+      ],
+      "explanation": "N + っぽい."
+    },
+    {
+      "id": "n3-64-recall-01",
+      "grammarId": "n3-64",
+      "type": "recall",
+      "prompt": "Someone pretends. Which pattern do you use?",
+      "answer": "〜ふりをする",
+      "acceptedAnswers": [
+        "〜ふりをする",
+        "ふりをする",
+        "ふりをします"
+      ],
+      "hint": "ふり = appearance/act.",
+      "explanation": "ふりをする = pretend."
+    },
+    {
+      "id": "n3-64-use-01",
+      "grammarId": "n3-64",
+      "type": "sentence-completion",
+      "prompt": "He pretended not to hear. (聞こえる)",
+      "sentence": "彼[かれ]は___ふりをしました。",
+      "answer": "聞こえない",
+      "acceptedAnswers": [
+        "聞こえない",
+        "きこえない"
+      ],
+      "explanation": "ない form + ふり."
+    },
+    {
+      "id": "n3-64-use-02",
+      "grammarId": "n3-64",
+      "type": "sentence-completion",
+      "prompt": "The boy pretended to be sick.",
+      "sentence": "男[おとこ]の子[こ]は病気[びょうき]___ふりをした。",
+      "answer": "の",
+      "acceptedAnswers": [
+        "の"
+      ],
+      "explanation": "Nの + ふり."
+    },
+    {
+      "id": "n3-65-recall-01",
+      "grammarId": "n3-65",
+      "type": "recall",
+      "prompt": "You state a strong moral “should”. Which pattern follows the dictionary form?",
+      "answer": "〜べき",
+      "acceptedAnswers": [
+        "〜べき",
+        "べき",
+        "べきだ",
+        "べきです"
+      ],
+      "hint": "Stronger than ほうがいい.",
+      "explanation": "辞書形 + べきだ."
+    },
+    {
+      "id": "n3-65-use-01",
+      "grammarId": "n3-65",
+      "type": "sentence-completion",
+      "prompt": "You should apologise to her. (謝る)",
+      "sentence": "彼女[かのじょ]に___べきです。",
+      "answer": "謝る",
+      "acceptedAnswers": [
+        "謝る",
+        "あやまる"
+      ],
+      "explanation": "Dictionary form."
+    },
+    {
+      "id": "n3-65-use-02",
+      "grammarId": "n3-65",
+      "type": "sentence-completion",
+      "prompt": "You should not say such a thing.",
+      "sentence": "そんなことは言[い]う___ではない。",
+      "answer": "べき",
+      "acceptedAnswers": [
+        "べき"
+      ],
+      "explanation": "べきではない = should not."
+    },
+    {
+      "id": "n3-66-recall-01",
+      "grammarId": "n3-66",
+      "type": "recall",
+      "prompt": "You reassure someone: “there's no need to”. Which pattern do you use?",
+      "answer": "〜ことはない",
+      "acceptedAnswers": [
+        "〜ことはない",
+        "ことはない",
+        "ことはありません"
+      ],
+      "hint": "こと + は + “not exist”.",
+      "explanation": "辞書形 + ことはない."
+    },
+    {
+      "id": "n3-66-use-01",
+      "grammarId": "n3-66",
+      "type": "sentence-completion",
+      "prompt": "There is no need to hurry. (急ぐ)",
+      "sentence": "___ことはありません。",
+      "answer": "急ぐ",
+      "acceptedAnswers": [
+        "急ぐ",
+        "いそぐ"
+      ],
+      "explanation": "Dictionary form."
+    },
+    {
+      "id": "n3-66-use-02",
+      "grammarId": "n3-66",
+      "type": "sentence-completion",
+      "prompt": "It is just a small mistake; no need to cry.",
+      "sentence": "小[ちい]さいミスだから、泣[な]く___。",
+      "answer": "ことはない",
+      "acceptedAnswers": [
+        "ことはない",
+        "ことはありません"
+      ],
+      "explanation": "No need."
+    },
+    {
+      "id": "n3-67-recall-01",
+      "grammarId": "n3-67",
+      "type": "recall",
+      "prompt": "You give firm advice using the word for “thing”: “you should”. Which pattern do you use?",
+      "answer": "〜ことだ",
+      "acceptedAnswers": [
+        "〜ことだ",
+        "ことだ",
+        "ことです"
+      ],
+      "hint": "Often used by teachers or seniors.",
+      "explanation": "辞書形 / ない形 + ことだ."
+    },
+    {
+      "id": "n3-67-use-01",
+      "grammarId": "n3-67",
+      "type": "sentence-completion",
+      "prompt": "If you want to improve, practise every day. (する)",
+      "sentence": "上手[じょうず]になりたければ、毎日[まいにち]練習[れんしゅう]___ことだ。",
+      "answer": "する",
+      "acceptedAnswers": [
+        "する"
+      ],
+      "explanation": "Dictionary form."
+    },
+    {
+      "id": "n3-67-use-02",
+      "grammarId": "n3-67",
+      "type": "sentence-completion",
+      "prompt": "If you have a cold, the best advice is not to push yourself. (無理する)",
+      "sentence": "風邪[かぜ]なら、___ことです。",
+      "answer": "無理しない",
+      "acceptedAnswers": [
+        "無理しない",
+        "むりしない"
+      ],
+      "explanation": "ない form + ことだ."
+    },
+    {
+      "id": "n3-68-recall-01",
+      "grammarId": "n3-68",
+      "type": "recall",
+      "prompt": "Which pattern expresses a general truth, or nostalgic “used to” after the past form?",
+      "answer": "〜ものだ",
+      "acceptedAnswers": [
+        "〜ものだ",
+        "ものだ",
+        "ものです",
+        "もんだ"
+      ],
+      "hint": "もの = thing.",
+      "explanation": "ものだ = natural / used to."
+    },
+    {
+      "id": "n3-68-use-01",
+      "grammarId": "n3-68",
+      "type": "sentence-completion",
+      "prompt": "As a child I often played in this river. (遊ぶ)",
+      "sentence": "子供[こども]のころ、この川[かわ]でよく___ものです。",
+      "answer": "遊んだ",
+      "acceptedAnswers": [
+        "遊んだ",
+        "あそんだ"
+      ],
+      "explanation": "Past + ものだ = used to."
+    },
+    {
+      "id": "n3-68-use-02",
+      "grammarId": "n3-68",
+      "type": "sentence-completion",
+      "prompt": "Time really does fly. (過ぎる)",
+      "sentence": "時間[じかん]がたつのは早[はや]い___ですね。",
+      "answer": "もの",
+      "acceptedAnswers": [
+        "もの"
+      ],
+      "explanation": "Reflection on general truth."
+    },
+    {
+      "id": "n3-69-recall-01",
+      "grammarId": "n3-69",
+      "type": "recall",
+      "prompt": "There is no method available: “no way to”. Which pattern attaches to the verb stem?",
+      "answer": "〜ようがない",
+      "acceptedAnswers": [
+        "〜ようがない",
+        "ようがない",
+        "ようがありません",
+        "ようもない"
+      ],
+      "hint": "よう = way.",
+      "explanation": "Stem + ようがない."
+    },
+    {
+      "id": "n3-69-use-01",
+      "grammarId": "n3-69",
+      "type": "sentence-completion",
+      "prompt": "The parts are gone, so there is no way to fix it. (直す)",
+      "sentence": "部品[ぶひん]がないので、___ようがありません。",
+      "answer": "直し",
+      "acceptedAnswers": [
+        "直し",
+        "なおし"
+      ],
+      "explanation": "Stem."
+    },
+    {
+      "id": "n3-69-use-02",
+      "grammarId": "n3-69",
+      "type": "sentence-completion",
+      "prompt": "I do not know the address, so I cannot possibly send it.",
+      "sentence": "住所[じゅうしょ]が分[わ]からないから、送[おく]り___。",
+      "answer": "ようがない",
+      "acceptedAnswers": [
+        "ようがない",
+        "ようがありません"
+      ],
+      "explanation": "No means."
+    },
+    {
+      "id": "n3-70-recall-01",
+      "grammarId": "n3-70",
+      "type": "recall",
+      "prompt": "A feeling is unbearably strong. Which pattern follows the て-form?",
+      "answer": "〜てたまらない",
+      "acceptedAnswers": [
+        "〜てたまらない",
+        "てたまらない",
+        "てたまりません",
+        "たまらない"
+      ],
+      "hint": "たまる = endure.",
+      "explanation": "てたまらない = extremely."
+    },
+    {
+      "id": "n3-70-use-01",
+      "grammarId": "n3-70",
+      "type": "sentence-completion",
+      "prompt": "I miss my family so much. (会いたい)",
+      "sentence": "家族[かぞく]に___たまりません。",
+      "answer": "会いたくて",
+      "acceptedAnswers": [
+        "会いたくて",
+        "あいたくて"
+      ],
+      "explanation": "たい → たくて."
+    },
+    {
+      "id": "n3-70-use-02",
+      "grammarId": "n3-70",
+      "type": "sentence-completion",
+      "prompt": "I am unbearably worried. (心配)",
+      "sentence": "試験[しけん]の結果[けっか]が___たまらない。",
+      "answer": "心配で",
+      "acceptedAnswers": [
+        "心配で",
+        "しんぱいで"
+      ],
+      "explanation": "な-adj + で."
+    },
+    {
+      "id": "n3-71-recall-01",
+      "grammarId": "n3-71",
+      "type": "recall",
+      "prompt": "Which two patterns mean “about / regarding”?",
+      "answer": "〜について / 〜に関して",
+      "acceptedAnswers": [
+        "〜について / 〜に関して",
+        "について",
+        "に関して",
+        "にかんして"
+      ],
+      "hint": "One is more formal.",
+      "explanation": "について / に関して."
+    },
+    {
+      "id": "n3-71-use-01",
+      "grammarId": "n3-71",
+      "type": "sentence-completion",
+      "prompt": "I will give a presentation about the environment.",
+      "sentence": "環境[かんきょう]___発表[はっぴょう]します。",
+      "answer": "について",
+      "acceptedAnswers": [
+        "について",
+        "に関して",
+        "にかんして"
+      ],
+      "explanation": "Topic of discussion."
+    },
+    {
+      "id": "n3-71-use-02",
+      "grammarId": "n3-71",
+      "type": "sentence-completion",
+      "prompt": "(Formal) We have no information regarding this matter.",
+      "sentence": "この件[けん]___情報[じょうほう]はありません。",
+      "answer": "に関する",
+      "acceptedAnswers": [
+        "に関する",
+        "にかんする",
+        "についての"
+      ],
+      "explanation": "Before a noun: に関する."
+    },
+    {
+      "id": "n3-72-recall-01",
+      "grammarId": "n3-72",
+      "type": "recall",
+      "prompt": "Which pattern means “toward” a target, or “whereas” in contrasts?",
+      "answer": "〜に対して",
+      "acceptedAnswers": [
+        "〜に対して",
+        "に対して",
+        "にたいして"
+      ],
+      "hint": "対 = facing.",
+      "explanation": "に対して."
+    },
+    {
+      "id": "n3-72-use-01",
+      "grammarId": "n3-72",
+      "type": "sentence-completion",
+      "prompt": "He is kind toward anyone at all. (include も)",
+      "sentence": "彼[かれ]はだれ___親切[しんせつ]です。",
+      "answer": "に対しても",
+      "acceptedAnswers": [
+        "に対しても",
+        "にたいしても"
+      ],
+      "explanation": "だれに対しても = toward anyone."
+    },
+    {
+      "id": "n3-72-use-02",
+      "grammarId": "n3-72",
+      "type": "sentence-completion",
+      "prompt": "Whereas the north is cold, the south is warm.",
+      "sentence": "北[きた]は寒[さむ]いの___、南[みなみ]は暖[あたた]かいです。",
+      "answer": "に対して",
+      "acceptedAnswers": [
+        "に対して",
+        "にたいして"
+      ],
+      "explanation": "Contrast."
+    },
+    {
+      "id": "n3-73-recall-01",
+      "grammarId": "n3-73",
+      "type": "recall",
+      "prompt": "Which pattern means “compared to”?",
+      "answer": "〜に比べて",
+      "acceptedAnswers": [
+        "〜に比べて",
+        "に比べて",
+        "にくらべて",
+        "に比べると"
+      ],
+      "hint": "比べる = compare.",
+      "explanation": "N に比べて."
+    },
+    {
+      "id": "n3-73-use-01",
+      "grammarId": "n3-73",
+      "type": "sentence-completion",
+      "prompt": "Compared to before, my Japanese has improved.",
+      "sentence": "前[まえ]___、日本語[にほんご]が上手[じょうず]になりました。",
+      "answer": "に比べて",
+      "acceptedAnswers": [
+        "に比べて",
+        "にくらべて",
+        "に比べると"
+      ],
+      "explanation": "Comparison standard."
+    },
+    {
+      "id": "n3-73-use-02",
+      "grammarId": "n3-73",
+      "type": "sentence-completion",
+      "prompt": "Compared to the city, the air in the countryside is clean.",
+      "sentence": "都会[とかい]___、田舎[いなか]は空気[くうき]がきれいです。",
+      "answer": "に比べて",
+      "acceptedAnswers": [
+        "に比べて",
+        "にくらべて",
+        "に比べると"
+      ],
+      "explanation": "Comparison."
+    },
+    {
+      "id": "n3-74-recall-01",
+      "grammarId": "n3-74",
+      "type": "recall",
+      "prompt": "Which pattern means “depending on”, “by means of”, or marks the creator in a passive?",
+      "answer": "〜によって",
+      "acceptedAnswers": [
+        "〜によって",
+        "によって"
+      ],
+      "hint": "One pattern, three uses.",
+      "explanation": "N によって."
+    },
+    {
+      "id": "n3-74-use-01",
+      "grammarId": "n3-74",
+      "type": "sentence-completion",
+      "prompt": "Opinions differ from person to person.",
+      "sentence": "考[かんが]え方[かた]は人[ひと]___違[ちが]います。",
+      "answer": "によって",
+      "acceptedAnswers": [
+        "によって"
+      ],
+      "explanation": "Depending on."
+    },
+    {
+      "id": "n3-74-use-02",
+      "grammarId": "n3-74",
+      "type": "sentence-completion",
+      "prompt": "This temple was built by a famous monk.",
+      "sentence": "この寺[てら]は有名[ゆうめい]な僧[そう]___建[た]てられました。",
+      "answer": "によって",
+      "acceptedAnswers": [
+        "によって"
+      ],
+      "explanation": "Creator in passive."
+    },
+    {
+      "id": "n3-75-recall-01",
+      "grammarId": "n3-75",
+      "type": "recall",
+      "prompt": "Which pattern means “as” (role or capacity)?",
+      "answer": "〜として",
+      "acceptedAnswers": [
+        "〜として",
+        "として"
+      ],
+      "hint": "Quote particle + して.",
+      "explanation": "N として."
+    },
+    {
+      "id": "n3-75-use-01",
+      "grammarId": "n3-75",
+      "type": "sentence-completion",
+      "prompt": "She works as an interpreter.",
+      "sentence": "彼女[かのじょ]は通訳[つうやく]___働[はたら]いています。",
+      "answer": "として",
+      "acceptedAnswers": [
+        "として"
+      ],
+      "explanation": "Role."
+    },
+    {
+      "id": "n3-75-use-02",
+      "grammarId": "n3-75",
+      "type": "sentence-completion",
+      "prompt": "Kyoto is famous as a tourist city.",
+      "sentence": "京都[きょうと]は観光地[かんこうち]___有名[ゆうめい]です。",
+      "answer": "として",
+      "acceptedAnswers": [
+        "として"
+      ],
+      "explanation": "Capacity."
+    },
+    {
+      "id": "n3-76-recall-01",
+      "grammarId": "n3-76",
+      "type": "recall",
+      "prompt": "You state a viewpoint: “for (someone), …”. Which pattern do you use?",
+      "answer": "〜にとって",
+      "acceptedAnswers": [
+        "〜にとって",
+        "にとって"
+      ],
+      "hint": "Often followed by an evaluation.",
+      "explanation": "N にとって."
+    },
+    {
+      "id": "n3-76-use-01",
+      "grammarId": "n3-76",
+      "type": "sentence-completion",
+      "prompt": "For children, play is important.",
+      "sentence": "子供[こども]___、遊[あそ]びは大切[たいせつ]です。",
+      "answer": "にとって",
+      "acceptedAnswers": [
+        "にとって"
+      ],
+      "explanation": "Viewpoint."
+    },
+    {
+      "id": "n3-76-use-02",
+      "grammarId": "n3-76",
+      "type": "sentence-completion",
+      "prompt": "For me, this is a very difficult problem.",
+      "sentence": "私[わたし]___、これはとても難[むずか]しい問題[もんだい]です。",
+      "answer": "にとって",
+      "acceptedAnswers": [
+        "にとって"
+      ],
+      "explanation": "Viewpoint."
+    },
+    {
+      "id": "n3-77-recall-01",
+      "grammarId": "n3-77",
+      "type": "recall",
+      "prompt": "You do something exactly as instructed: “just as”. Which pattern do you use?",
+      "answer": "〜とおりに",
+      "acceptedAnswers": [
+        "〜とおりに",
+        "とおりに",
+        "とおり",
+        "通りに"
+      ],
+      "hint": "通り = way/road.",
+      "explanation": "V / Nの + とおり(に)."
+    },
+    {
+      "id": "n3-77-use-01",
+      "grammarId": "n3-77",
+      "type": "sentence-completion",
+      "prompt": "Make it just as the recipe says. (書いてある)",
+      "sentence": "レシピに___とおりに作[つく]ってください。",
+      "answer": "書いてある",
+      "acceptedAnswers": [
+        "書いてある",
+        "かいてある"
+      ],
+      "explanation": "Plain form + とおり."
+    },
+    {
+      "id": "n3-77-use-02",
+      "grammarId": "n3-77",
+      "type": "sentence-completion",
+      "prompt": "It went just as I thought. (思う)",
+      "sentence": "___とおりでした。",
+      "answer": "思った",
+      "acceptedAnswers": [
+        "思った",
+        "おもった"
+      ],
+      "explanation": "た form + とおり."
+    },
+    {
+      "id": "n3-78-recall-01",
+      "grammarId": "n3-78",
+      "type": "recall",
+      "prompt": "“The more …, the more …”. Which pattern do you use?",
+      "answer": "〜ば〜ほど",
+      "acceptedAnswers": [
+        "〜ば〜ほど",
+        "ば〜ほど",
+        "ばほど"
+      ],
+      "hint": "Conditional + “degree”.",
+      "explanation": "Vば V辞書形ほど."
+    },
+    {
+      "id": "n3-78-use-01",
+      "grammarId": "n3-78",
+      "type": "sentence-completion",
+      "prompt": "The more you practise, the better you get. (する)",
+      "sentence": "練習[れんしゅう]___するほど、上手[じょうず]になります。",
+      "answer": "すれば",
+      "acceptedAnswers": [
+        "すれば"
+      ],
+      "explanation": "すれば … するほど."
+    },
+    {
+      "id": "n3-78-use-02",
+      "grammarId": "n3-78",
+      "type": "sentence-completion",
+      "prompt": "The sooner, the better. (早い)",
+      "sentence": "___早[はや]いほどいいです。",
+      "answer": "早ければ",
+      "acceptedAnswers": [
+        "早ければ",
+        "はやければ"
+      ],
+      "explanation": "早ければ早いほど."
+    },
+    {
+      "id": "n3-79-recall-01",
+      "grammarId": "n3-79",
+      "type": "recall",
+      "prompt": "Give a pattern meaning “about” or “to the extent of”.",
+      "answer": "〜くらい / 〜ぐらい / 〜ほど",
+      "acceptedAnswers": [
+        "〜くらい / 〜ぐらい / 〜ほど",
+        "くらい",
+        "ぐらい",
+        "ほど"
+      ],
+      "hint": "There are three common forms.",
+      "explanation": "くらい / ぐらい / ほど."
+    },
+    {
+      "id": "n3-79-use-01",
+      "grammarId": "n3-79",
+      "type": "sentence-completion",
+      "prompt": "I was so busy I had no time to sleep.",
+      "sentence": "寝[ね]る時間[じかん]もない___忙[いそが]しかったです。",
+      "answer": "くらい",
+      "acceptedAnswers": [
+        "くらい",
+        "ぐらい",
+        "ほど"
+      ],
+      "explanation": "Extent."
+    },
+    {
+      "id": "n3-79-use-02",
+      "grammarId": "n3-79",
+      "type": "sentence-completion",
+      "prompt": "About how many people came?",
+      "sentence": "何人[なんにん]___来[き]ましたか。",
+      "answer": "くらい",
+      "acceptedAnswers": [
+        "くらい",
+        "ぐらい",
+        "ほど"
+      ],
+      "explanation": "Approximation."
+    },
+    {
+      "id": "n3-80-recall-01",
+      "grammarId": "n3-80",
+      "type": "recall",
+      "prompt": "Which pair means “aimed at” and “suited for”?",
+      "answer": "〜向け / 〜向き",
+      "acceptedAnswers": [
+        "〜向け / 〜向き",
+        "向け・向き",
+        "向け、向き",
+        "むけ・むき"
+      ],
+      "hint": "Same kanji, two endings.",
+      "explanation": "向け = intended; 向き = suitable."
+    },
+    {
+      "id": "n3-80-use-01",
+      "grammarId": "n3-80",
+      "type": "sentence-completion",
+      "prompt": "This is a textbook made for foreigners.",
+      "sentence": "これは外国人[がいこくじん]___の教科書[きょうかしょ]です。",
+      "answer": "向け",
+      "acceptedAnswers": [
+        "向け",
+        "むけ"
+      ],
+      "explanation": "Intended audience."
+    },
+    {
+      "id": "n3-80-use-02",
+      "grammarId": "n3-80",
+      "type": "sentence-completion",
+      "prompt": "This light bag is well suited to travel.",
+      "sentence": "この軽[かる]いかばんは旅行[りょこう]___です。",
+      "answer": "向き",
+      "acceptedAnswers": [
+        "向き",
+        "むき"
+      ],
+      "explanation": "Natural suitability."
+    },
+    {
+      "id": "n3-81-recall-01",
+      "grammarId": "n3-81",
+      "type": "recall",
+      "prompt": "Which two patterns mean “without doing”?",
+      "answer": "〜ないで / 〜ずに",
+      "acceptedAnswers": [
+        "〜ないで / 〜ずに",
+        "ないで",
+        "ずに",
+        "ないで、ずに"
+      ],
+      "hint": "One is more formal.",
+      "explanation": "ないで / ずに."
+    },
+    {
+      "id": "n3-81-use-01",
+      "grammarId": "n3-81",
+      "type": "sentence-completion",
+      "prompt": "I went out without locking the door. (かける)",
+      "sentence": "鍵[かぎ]を___出[で]かけました。",
+      "answer": "かけないで",
+      "acceptedAnswers": [
+        "かけないで",
+        "かけずに"
+      ],
+      "explanation": "Without doing."
+    },
+    {
+      "id": "n3-81-use-02",
+      "grammarId": "n3-81",
+      "type": "sentence-completion",
+      "prompt": "He worked all day without resting. (休む, formal)",
+      "sentence": "彼[かれ]は___働[はたら]きました。",
+      "answer": "休まずに",
+      "acceptedAnswers": [
+        "休まずに",
+        "やすまずに"
+      ],
+      "explanation": "休まない → 休まずに."
+    },
+    {
+      "id": "n3-82-recall-01",
+      "grammarId": "n3-82",
+      "type": "recall",
+      "prompt": "Someone is made to do something unwillingly. What is this verb form called?",
+      "answer": "使役受身",
+      "acceptedAnswers": [
+        "使役受身",
+        "使役受身形",
+        "causative-passive",
+        "しえきうけみ"
+      ],
+      "hint": "Two forms combined.",
+      "explanation": "Causative + られる."
+    },
+    {
+      "id": "n3-82-use-01",
+      "grammarId": "n3-82",
+      "type": "sentence-completion",
+      "prompt": "I was made to wait for an hour. (待つ)",
+      "sentence": "一時間[いちじかん]も___。",
+      "answer": "待たされました",
+      "acceptedAnswers": [
+        "待たされました",
+        "またされました",
+        "待たせられました"
+      ],
+      "explanation": "待たせられる → 待たされる."
+    },
+    {
+      "id": "n3-82-use-02",
+      "grammarId": "n3-82",
+      "type": "sentence-completion",
+      "prompt": "As a child I was made to eat vegetables. (食べる)",
+      "sentence": "子供[こども]のころ、野菜[やさい]を___。",
+      "answer": "食べさせられました",
+      "acceptedAnswers": [
+        "食べさせられました",
+        "たべさせられました"
+      ],
+      "explanation": "食べさせる + られる."
+    },
+    {
+      "id": "n3-83-recall-01",
+      "grammarId": "n3-83",
+      "type": "recall",
+      "prompt": "You report a request or instruction indirectly (“told me to …”). Which pattern do you use?",
+      "answer": "〜ように言う",
+      "acceptedAnswers": [
+        "〜ように言う",
+        "ように言う",
+        "ように頼む",
+        "ように注意する",
+        "ように"
+      ],
+      "hint": "Plain form + よう + a speaking verb.",
+      "explanation": "Vように言う / 頼む / 注意する."
+    },
+    {
+      "id": "n3-83-use-01",
+      "grammarId": "n3-83",
+      "type": "sentence-completion",
+      "prompt": "I was told by the teacher to be quiet. (する)",
+      "sentence": "先生[せんせい]に静[しず]かに___ように言[い]われました。",
+      "answer": "する",
+      "acceptedAnswers": [
+        "する"
+      ],
+      "explanation": "Dictionary form."
+    },
+    {
+      "id": "n3-83-use-02",
+      "grammarId": "n3-83",
+      "type": "sentence-completion",
+      "prompt": "I asked my friend to help me move.",
+      "sentence": "友達[ともだち]に引[ひ]っ越[こ]しを手伝[てつだ]う___頼[たの]みました。",
+      "answer": "ように",
+      "acceptedAnswers": [
+        "ように"
+      ],
+      "explanation": "ように頼む."
+    },
+    {
+      "id": "n3-84-recall-01",
+      "grammarId": "n3-84",
+      "type": "recall",
+      "prompt": "You criticise someone: “even though (you of all people) …”. Which pattern do you use?",
+      "answer": "〜くせに",
+      "acceptedAnswers": [
+        "〜くせに",
+        "くせに"
+      ],
+      "hint": "くせ = bad habit.",
+      "explanation": "くせに = critical “even though”."
+    },
+    {
+      "id": "n3-84-use-01",
+      "grammarId": "n3-84",
+      "type": "sentence-completion",
+      "prompt": "He is a beginner, yet he talks like an expert.",
+      "sentence": "初心者[しょしんしゃ]の___、専門家[せんもんか]みたいに話[はな]します。",
+      "answer": "くせに",
+      "acceptedAnswers": [
+        "くせに"
+      ],
+      "explanation": "Nの + くせに."
+    },
+    {
+      "id": "n3-84-use-02",
+      "grammarId": "n3-84",
+      "type": "sentence-completion",
+      "prompt": "You cannot cook, yet you complain. (できない)",
+      "sentence": "料理[りょうり]が___くせに、文句[もんく]を言[い]う。",
+      "answer": "できない",
+      "acceptedAnswers": [
+        "できない"
+      ],
+      "explanation": "Plain form."
+    },
+    {
+      "id": "n3-85-recall-01",
+      "grammarId": "n3-85",
+      "type": "recall",
+      "prompt": "Someone does nothing but one thing. Which pattern follows the て-form?",
+      "answer": "〜てばかりいる",
+      "acceptedAnswers": [
+        "〜てばかりいる",
+        "てばかりいる",
+        "てばかり",
+        "ばかりいる"
+      ],
+      "hint": "ばかり = only.",
+      "explanation": "てばかりいる."
+    },
+    {
+      "id": "n3-85-use-01",
+      "grammarId": "n3-85",
+      "type": "sentence-completion",
+      "prompt": "My brother does nothing but sleep. (寝る)",
+      "sentence": "兄[あに]は___ばかりいます。",
+      "answer": "寝て",
+      "acceptedAnswers": [
+        "寝て",
+        "ねて"
+      ],
+      "explanation": "て-form."
+    },
+    {
+      "id": "n3-85-use-02",
+      "grammarId": "n3-85",
+      "type": "sentence-completion",
+      "prompt": "Don't just complain all the time.",
+      "sentence": "文句[もんく]を言[い]って___いないで、手伝[てつだ]って。",
+      "answer": "ばかり",
+      "acceptedAnswers": [
+        "ばかり"
+      ],
+      "explanation": "てばかりいる."
+    },
+    {
+      "id": "n3-86-recall-01",
+      "grammarId": "n3-86",
+      "type": "recall",
+      "prompt": "Which particle-like word means “only” or “as much as”?",
+      "answer": "〜だけ",
+      "acceptedAnswers": [
+        "〜だけ",
+        "だけ"
+      ],
+      "hint": "A limit.",
+      "explanation": "だけ."
+    },
+    {
+      "id": "n3-86-use-01",
+      "grammarId": "n3-86",
+      "type": "sentence-completion",
+      "prompt": "Take as much as you like.",
+      "sentence": "好[す]きな___取[と]ってください。",
+      "answer": "だけ",
+      "acceptedAnswers": [
+        "だけ"
+      ],
+      "explanation": "As much as."
+    },
+    {
+      "id": "n3-86-use-02",
+      "grammarId": "n3-86",
+      "type": "sentence-completion",
+      "prompt": "I only have one hundred yen.",
+      "sentence": "百円[ひゃくえん]___あります。",
+      "answer": "だけ",
+      "acceptedAnswers": [
+        "だけ"
+      ],
+      "explanation": "Only, with a positive verb."
+    },
+    {
+      "id": "n3-87-recall-01",
+      "grammarId": "n3-87",
+      "type": "recall",
+      "prompt": "You preface a sentence with your emotion: “to my surprise / joy”. Which pattern do you use?",
+      "answer": "〜ことに",
+      "acceptedAnswers": [
+        "〜ことに",
+        "ことに",
+        "ことには"
+      ],
+      "hint": "Emotion word + こと + particle.",
+      "explanation": "感情 + ことに(は)."
+    },
+    {
+      "id": "n3-87-use-01",
+      "grammarId": "n3-87",
+      "type": "sentence-completion",
+      "prompt": "To my delight, I won first prize. (うれしい)",
+      "sentence": "___ことに、一等[いっとう]が当[あ]たりました。",
+      "answer": "うれしい",
+      "acceptedAnswers": [
+        "うれしい"
+      ],
+      "explanation": "い-adj + ことに."
+    },
+    {
+      "id": "n3-87-use-02",
+      "grammarId": "n3-87",
+      "type": "sentence-completion",
+      "prompt": "Unfortunately, the event was cancelled. (残念)",
+      "sentence": "___ことに、イベントは中止[ちゅうし]になりました。",
+      "answer": "残念な",
+      "acceptedAnswers": [
+        "残念な",
+        "ざんねんな"
+      ],
+      "explanation": "な-adj + な + ことに."
+    }
+  ]
+}

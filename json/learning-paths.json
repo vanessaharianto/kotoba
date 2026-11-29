@@ -1,0 +1,77 @@
+{
+  "paths": [
+    {
+      "id": "foundations",
+      "title": "Foundations",
+      "stage": "01",
+      "tag": "Kana · JLPT N5",
+      "description": "Get comfortable with the writing systems, core words, and first sentence patterns.",
+      "steps": [
+        { "type": "kana", "name": "Hiragana", "label": "Hiragana", "tag": "Kana", "description": "Recognize the basic, voiced, and combined sounds." },
+        { "type": "kana", "name": "Katakana", "label": "Katakana", "tag": "Kana", "description": "Read loanwords, names, and words written in katakana." },
+        { "type": "deck", "name": "N5", "label": "Core vocabulary", "tag": "JLPT N5", "description": "Build a first bank of everyday words." },
+        { "type": "grammar-category", "name": "n5-basics", "label": "First sentence patterns", "tag": "JLPT N5", "description": "Practise simple statements, questions, and descriptions." },
+        { "type": "grammar-category", "name": "n5-particles", "label": "Sentence building blocks", "tag": "JLPT N5", "description": "Learn how は, が, を, に, and other particles connect ideas." }
+      ]
+    },
+    {
+      "id": "everyday",
+      "title": "Everyday Japanese",
+      "stage": "02",
+      "tag": "JLPT N5 · N4",
+      "description": "Grow the words and patterns you need for daily routines, places, food, and conversation.",
+      "steps": [
+        { "type": "deck", "name": "N4", "label": "More everyday vocabulary", "tag": "JLPT N4", "description": "Extend the core vocabulary into more situations." },
+        { "type": "deck", "name": "Food & Drinks", "label": "Food and drinks", "tag": "Topic vocabulary", "description": "Learn words for meals, ingredients, and ordering." },
+        { "type": "deck", "name": "Places & Buildings", "label": "Places and buildings", "tag": "Topic vocabulary", "description": "Talk about where you go and what you find there." },
+        { "type": "deck", "name": "Communication", "label": "Communication", "tag": "Topic vocabulary", "description": "Practise words for talking, messaging, and sharing information." },
+        { "type": "grammar-category", "name": "n4-advice-obligation-and-plans", "label": "Plans and everyday requests", "tag": "JLPT N4", "description": "Use grammar for plans, advice, permission, and obligation." }
+      ]
+    },
+    {
+      "id": "building-sentences",
+      "title": "Building sentences",
+      "stage": "03",
+      "tag": "JLPT N5 · N4",
+      "description": "Move from recognizing words to changing forms and connecting actions and ideas.",
+      "steps": [
+        { "type": "deck", "name": "Godan - Verb", "label": "Godan verbs", "tag": "Verb forms", "description": "Practise common verb forms with godan verbs." },
+        { "type": "deck", "name": "Ichidan - Verb", "label": "Ichidan verbs", "tag": "Verb forms", "description": "Build confidence with ichidan verb patterns." },
+        { "type": "deck", "name": "Irregular - Verb", "label": "Irregular verbs", "tag": "Verb forms", "description": "Learn the forms of する and 来る and their compounds." },
+        { "type": "deck", "name": "い-Adjectives", "label": "い-Adjectives", "tag": "Adjective forms", "description": "Practise adjective forms for tense, negatives, and linking." },
+        { "type": "deck", "name": "な-Adjectives", "label": "な-Adjectives", "tag": "Adjective forms", "description": "Practise describing people, places, and things." },
+        { "type": "grammar-category", "name": "n4-verb-extensions", "label": "Verb extensions", "tag": "JLPT N4", "description": "Add meaning with patterns such as trying, preparing, and finishing an action." },
+        { "type": "grammar-category", "name": "n4-conditionals-and-connectors", "label": "Conditions and connectors", "tag": "JLPT N4", "description": "Connect events and explain what happens if or when." }
+      ]
+    },
+    {
+      "id": "expressing-yourself",
+      "title": "Expressing yourself",
+      "stage": "04",
+      "tag": "JLPT N3",
+      "description": "Say more, express nuance, and bring grammar and vocabulary together in longer reading.",
+      "steps": [
+        { "type": "deck", "name": "N3", "label": "Broader vocabulary", "tag": "JLPT N3", "description": "Expand the range of ideas you can recognize and express." },
+        { "type": "deck", "name": "Onomatopoeia", "label": "Onomatopoeia", "tag": "Topic vocabulary", "description": "Add sound-symbolic words to descriptions and conversation." },
+        { "type": "deck", "name": "Mimetic Words", "label": "Feelings and states", "tag": "Topic vocabulary", "description": "Explore words for moods, appearances, and ways things happen." },
+        { "type": "grammar-level", "name": "N3", "label": "N3 grammar", "tag": "JLPT N3", "description": "Study patterns for explaining, comparing, emphasizing, and expressing nuance." },
+        { "type": "reading", "name": "readings", "label": "Guided reading", "tag": "N5–N3", "description": "Apply vocabulary and grammar in complete passages." }
+      ]
+    },
+    {
+      "id": "academic-japanese",
+      "title": "Academic Japanese",
+      "stage": "Optional route",
+      "tag": "School vocabulary · JLPT N2 · N1",
+      "optional": true,
+      "description": "A side route for school and university vocabulary, upper-level word lists, and formal patterns.",
+      "steps": [
+        { "type": "deck", "name": "School & University", "label": "School and university", "tag": "Topic vocabulary", "description": "Learn words for classes, assignments, and campus life." },
+        { "type": "deck", "name": "N2", "label": "Advanced vocabulary", "tag": "JLPT N2", "description": "Explore an upper-level JLPT vocabulary list." },
+        { "type": "deck", "name": "N1", "label": "Expert-level vocabulary", "tag": "JLPT N1", "description": "Explore the highest JLPT vocabulary level in the library." },
+        { "type": "grammar-category", "name": "n4-passive-causative-and-keigo", "label": "Formal and respectful forms", "tag": "JLPT N4 grammar", "description": "Review passive, causative, and polite or respectful constructions." },
+        { "type": "deck", "name": "Japanese Patterns", "label": "Grammar pattern cards", "tag": "Grammar practice", "description": "Review grammar patterns as flashcards." }
+      ]
+    }
+  ]
+}

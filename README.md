@@ -5,14 +5,16 @@ Kotoba is a free, mobile-friendly Japanese study site for building vocabulary, p
 ## What you can study
 
 - **Flashcards:** study vocabulary by deck and practise conjugation.
+- **Learning paths:** follow a suggested route from kana and N5 foundations through everyday vocabulary, sentence building, and expressive reading. JLPT labels remain alongside topic routes, and Academic Japanese is available as an optional path. Paths point to existing lessons and decks rather than duplicating content.
 - **Hiragana and katakana:** practise basic characters, voiced sounds, and combined sounds with kana-first recognition cards and optional device text-to-speech.
-- **Spaced review:** missed vocabulary returns to the word review queue; items you remember are scheduled at wider intervals. Progress is saved in the browser you use.
+- **Spaced review:** Again and Hard cards can return during a session; Good and Easy cards are scheduled for later. Choose a preset or customize retry timing and review intervals. Progress is saved in the browser you use.
 - **Saved vocabulary:** tap underlined vocabulary in readings and grammar lessons to see its meaning, then save it to a personal list for later.
 - **Kanji writing:** practise stroke order with a mouse, stylus, or touchscreen, then work toward writing from memory.
 - **Guided reading:** read original N5–N3 passages with furigana, look up supported vocabulary by tapping it, reveal translations, and answer Japanese questions after each full passage.
 - **Personal readings:** paste Japanese text, generate editable furigana suggestions in your browser, preview it, and save the passage on your device.
 - **Grammar:** follow topic-based N5–N3 lessons, practise patterns, browse the reference, and compare commonly confused forms.
-- **Daily study:** find a new word of the day on the home page.
+- **Daily practice:** get an optional session suggestion based on due cards and conjugation forms that need practice. Choose a time estimate or question goal, and optionally include new cards.
+- **Word of the day:** find a new Japanese word on the home page.
 
 ## Use Kotoba
 

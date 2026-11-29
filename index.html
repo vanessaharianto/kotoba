@@ -8,36 +8,66 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<link rel="stylesheet" href="css/styles.css?v=25">
+<link rel="stylesheet" href="css/styles.css?v=36">
 </head>
 <body>
 <div class="wrap">
   <header>
-    <h1><span class="mark">言</span>Kotoba</h1>
-    <div class="header-right"><p id="deck-count"></p>
-      <label class="visually-hidden" for="theme-picker">Color theme</label>
-      <select id="theme-picker" class="theme-picker" aria-label="Color theme">
-        <option value="classic">Original</option>
-        <option value="ember">Moss &amp; terracotta</option>
-        <option value="rose">Rose &amp; olive</option>
-        <option value="moon">Moonlit blossom</option>
-        <option value="olive-night">Olive after dark</option>
-      </select>
+    <h1><span class="mark" lang="ja">言</span>Kotoba</h1>
+    <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+      <button type="button" class="active" data-page="home">Home</button>
+      <button type="button" data-page="dictionary">Dictionary</button>
+      <button type="button" data-page="flashcards">Flashcards</button>
+      <button type="button" data-page="readings">Reading</button>
+      <button type="button" data-page="kanji">Kanji</button>
+      <button type="button" data-page="grammar">Grammar</button>
+    </nav>
+    <div class="header-right settings-menu-wrap">
+      <button type="button" id="site-settings-toggle" class="site-settings-toggle" aria-expanded="false" aria-controls="site-settings-panel">⚙ Settings</button>
+      <section id="site-settings-panel" class="site-settings-panel" aria-label="Settings and learning stats" hidden>
+        <div class="site-settings-heading"><h2>Settings</h2><button type="button" id="site-settings-close" aria-label="Close settings">×</button></div>
+        <label for="theme-picker">Color theme</label>
+        <select id="theme-picker" class="theme-picker" aria-label="Color theme">
+          <option value="classic">Original</option>
+          <option value="ember">Moss &amp; terracotta</option>
+          <option value="rose">Rose &amp; olive</option>
+          <option value="moon">Moonlit blossom</option>
+          <option value="olive-night">Olive after dark</option>
+        </select>
+        <section class="global-review-settings" aria-labelledby="review-schedule-heading">
+          <h3 id="review-schedule-heading">Review schedule</h3>
+          <label for="review-preset">Preset</label>
+          <select id="review-preset" class="theme-picker review-preset">
+            <option value="balanced">Balanced · current defaults</option>
+            <option value="quick">Quick review</option>
+            <option value="relaxed">More breathing room</option>
+            <option value="custom">Custom</option>
+          </select>
+          <p id="review-schedule-description" class="review-schedule-description"></p>
+          <div id="review-custom-controls" class="review-custom-controls" hidden>
+            <label>Again <span>Return after <input id="review-again-cards" aria-label="Again: number of other cards before returning" type="number" min="1" max="50"> other cards · due later in <input id="review-again-minutes" aria-label="Again: minutes until later review" type="number" min="1" max="1440"> minutes</span></label>
+            <label>Hard <span>Return after <input id="review-hard-cards" aria-label="Hard: number of other cards before returning" type="number" min="1" max="50"> other cards · due later in <input id="review-hard-minutes" aria-label="Hard: minutes until later review" type="number" min="1" max="4320"> minutes</span></label>
+            <label>Good <span>Due later in <input id="review-good-days" aria-label="Good: days until later review" type="number" min="1" max="365"> days</span></label>
+            <label>Easy <span>Due later in <input id="review-easy-days" aria-label="Easy: days until later review" type="number" min="1" max="365"> days</span></label>
+          </div>
+          <p class="site-settings-note">Again and Hard return during this session after other cards. Their due time applies if the session ends first. Good and Easy are scheduled for later review.</p>
+        </section>
+        <h3>Your learning</h3>
+        <dl class="site-settings-stats">
+          <div><dt>Unique cards reviewed</dt><dd id="settings-reviewed-count">0</dd></div>
+          <div><dt>Cards due now</dt><dd id="settings-due-count">0</dd></div>
+          <div><dt>Saved words</dt><dd id="settings-saved-count">0</dd></div>
+          <div><dt>Grammar patterns learned</dt><dd id="settings-grammar-count">0</dd></div>
+        </dl>
+        <p class="site-settings-note">Your learning data is saved in this browser.</p>
+      </section>
     </div>
   </header>
-  <nav class="main-nav" id="main-nav" aria-label="Main navigation">
-    <button type="button" class="active" data-page="home">Home</button>
-    <button type="button" data-page="dictionary">Dictionary</button>
-    <button type="button" data-page="flashcards">Flashcards</button>
-    <button type="button" data-page="readings">Reading</button>
-    <button type="button" data-page="kanji">Kanji</button>
-    <button type="button" data-page="grammar">Grammar</button>
-  </nav>
 
   <main id="home-view" class="page-view">
     <section class="home-hero">
-      <p class="eyebrow">五分だけ、でもOK</p>
-      <h2 class="home-greeting-line"><span id="time-greeting" lang="ja">おはよう</span><span class="home-ready">Ready for some <span lang="ja">ことば</span>?</span></h2>
+      <p class="eyebrow" lang="ja">日本語を学ぼう</p>
+      <h2 class="home-greeting-line"><span id="time-greeting" lang="ja">おはよう</span></h2>
       <button type="button" class="daily-encouragement" id="daily-encouragement" aria-expanded="false" aria-label="Show or hide the English translation">
         <span class="sub-jp" id="encouragement-japanese" lang="ja"></span>
         <span class="sub-en" id="encouragement-english" aria-hidden="true"></span>
@@ -49,6 +79,19 @@
       <div class="word-day-word" id="word-day-word">読み込み中</div>
       <p class="word-day-meaning" id="word-day-meaning"></p>
       <div class="word-day-bottom"><span class="level-tag" id="word-day-level"></span><button type="button" class="text-link" data-page="flashcards">Explore flashcards →</button></div>
+    </section>
+    <section class="home-section daily-practice" aria-labelledby="daily-practice-heading">
+      <div class="section-heading"><div><p class="eyebrow">A FLEXIBLE STUDY NUDGE</p><h2 id="daily-practice-heading">Today's practice suggestion</h2><p id="daily-practice-summary">A short session based on your reviews and practice history. Skip it or change the goal anytime.</p></div></div>
+      <div class="daily-practice-panel">
+        <div class="daily-practice-controls">
+          <label for="daily-goal-mode">Set your goal</label>
+          <select id="daily-goal-mode" class="settings-select"><option value="time">By time</option><option value="questions">By questions</option></select>
+          <select id="daily-goal-value" class="settings-select" aria-label="Daily practice goal"></select>
+        </div>
+        <label class="daily-new-option"><input type="checkbox" id="daily-include-new"> Include a few new cards if there is room</label>
+        <div id="daily-practice-breakdown" class="daily-practice-breakdown"></div>
+        <div class="daily-practice-actions"><button type="button" class="deck-start" id="daily-practice-start">Start this suggestion →</button><span>Just a suggestion—there’s no streak or required routine.</span></div>
+      </div>
     </section>
     <section class="home-section review-overview">
       <div class="section-heading"><div><p class="eyebrow">KEEP IT FRESH</p><h2>Your review queue</h2><p id="review-summary">Cards you rate Again or Hard will return soon; Good and Easy cards come back later.</p></div></div>
@@ -84,6 +127,11 @@
 
   <main id="flashcards-view" class="page-view" style="display:none">
     <div class="page-heading"><p class="eyebrow">KANA, VOCABULARY & GRAMMAR</p><h2>Flashcards</h2><p>Start with kana recognition, then study vocabulary or practise changing word forms.</p></div>
+    <section class="learning-paths-section" aria-labelledby="learning-paths-heading">
+      <div class="section-heading"><div><p class="eyebrow">A SUGGESTED ROUTE</p><h3 id="learning-paths-heading">Learning paths</h3><p>Follow a gentle sequence through existing decks and lessons. JLPT levels stay visible as useful tags, not strict rules.</p></div></div>
+      <div class="learning-path-list" id="learning-path-list" aria-live="polite"></div>
+      <p class="learning-path-status" id="learning-path-status" role="status" aria-live="polite" hidden></p>
+    </section>
     <section class="kana-decks-section" aria-labelledby="kana-decks-heading"><div class="section-heading"><div><p class="eyebrow">READ WITH MORE CONFIDENCE</p><h3 id="kana-decks-heading">Hiragana &amp; katakana</h3><p>Recognise each character first, then reveal its sound. Choose basic, voiced, or combined sounds.</p></div></div><div class="deck-grid" id="kana-deck-list"></div></section>
     <section class="personal-decks-section" aria-labelledby="personal-decks-heading">
       <div class="section-heading"><div><p class="eyebrow">MAKE IT YOURS</p><h3 id="personal-decks-heading">My decks</h3><p>Import your own Japanese vocabulary and keep it in this browser.</p></div></div>
@@ -106,6 +154,25 @@
       </div>
       <div id="personal-deck-list" class="deck-grid"></div>
       <p class="personal-deck-note">Your personal decks are saved only in this browser. Export your original file to keep a separate backup.</p>
+    </section>
+    <section class="personal-decks-section custom-practice-section" aria-labelledby="custom-practice-heading">
+      <div class="section-heading"><div><p class="eyebrow">STUDY YOUR WAY</p><h3 id="custom-practice-heading">Custom practice sets</h3><p>Combine cards from your decks with grammar patterns in one review session.</p></div></div>
+      <details class="custom-set-builder" id="custom-set-builder">
+        <summary>Create a practice set</summary>
+        <label for="custom-set-name">Set name</label><input id="custom-set-name" type="text" maxlength="60" placeholder="e.g. N4 grammar and weak verbs">
+        <label for="custom-set-activity">Practice activity</label><select id="custom-set-activity" class="settings-select"><option value="cards">Mixed flashcards</option><option value="conjugation">Conjugation drill</option></select>
+        <label for="custom-set-focus">Conjugation focus</label><select id="custom-set-focus" class="settings-select" disabled><option value="all">All selected forms</option><option value="learning">Learning and needs practice</option><option value="needs-practice">Needs practice only</option></select>
+        <details class="custom-set-picker"><summary>Choose vocabulary decks</summary><div id="custom-set-deck-options" class="custom-set-options"></div>
+          <div class="custom-set-group-picker"><strong>Groups <span>(optional)</span></strong><p>Choose one or more groups to narrow a deck. Leave its groups unchecked to include all cards.</p><div id="custom-set-group-options" class="custom-set-group-options"></div></div>
+        </details>
+        <details class="custom-set-picker"><summary>Choose grammar patterns</summary>
+          <label for="custom-set-grammar-search">Find a pattern</label><input id="custom-set-grammar-search" type="search" placeholder="Search patterns or meanings">
+          <div id="custom-set-grammar-options" class="custom-set-options grammar-set-options"></div>
+        </details>
+        <div class="custom-set-actions"><button type="button" class="deck-start" id="custom-set-save">Save practice set</button><span id="custom-set-status" role="status"></span></div>
+      </details>
+      <div id="custom-practice-set-list" class="deck-grid"></div>
+      <p class="personal-deck-note">Sets point to existing cards and patterns, so their review history stays shared.</p>
     </section>
     <section class="kana-decks-section vocabulary-decks-section" aria-labelledby="vocabulary-decks-heading"><div class="section-heading"><div><p class="eyebrow">PICK A STUDY PATH</p><h3 id="vocabulary-decks-heading">Vocabulary and form practice</h3><p>Choose a JLPT level, practise conjugation, or explore a focused topic deck.</p></div></div><div class="deck-categories" id="deck-list"></div></section>
   </main>
@@ -231,9 +298,20 @@
           <button class="linkbtn" id="set-all">All</button><button class="linkbtn" id="set-none">None</button><button class="linkbtn" id="set-default">N5 only</button>
         </div>
         <div id="set-forms"></div>
+        <details class="skill-progress-details"><summary id="form-skill-summary">Progress by form</summary><p class="skill-progress-help">Each word and form has its own history across decks. Mastered means 3 correct in a row without a hint; repeated misses are marked Needs practice.</p><div id="form-skill-progress" class="form-skill-progress"></div></details>
       </div>
       <div class="settings-sec" id="drill-settings-section">
         <div class="settings-h">Drill options</div>
+        <label class="opt" for="drill-question-count">Questions per session
+          <select id="drill-question-count" class="settings-select"><option value="5">5</option><option value="10">10</option><option value="20">20</option><option value="all">All available</option></select>
+        </label>
+        <label class="opt" for="drill-focus">Focus
+          <select id="drill-focus" class="settings-select"><option value="all">All selected forms</option><option value="learning">Learning and needs practice</option><option value="needs-practice">Needs practice only</option></select>
+        </label>
+        <fieldset class="answer-mode-options"><legend>Answer with</legend>
+          <label><input type="radio" name="drill-answer-mode" value="type"> Type the answer</label>
+          <label><input type="radio" name="drill-answer-mode" value="choice"> Choose an answer</label>
+        </fieldset>
         <label class="opt"><input type="checkbox" id="opt-reading"> Show the reading (kana) above the word</label>
         <label class="opt"><input type="checkbox" id="opt-form-label"> Show the Japanese form name in each prompt</label>
         <label class="opt">Show a hint after <input type="number" id="opt-hint" min="1" max="10"> mistakes on the same form</label>
@@ -250,6 +328,11 @@
     </div>
     <div class="cheat" id="cheat"></div>
     <div class="drill-empty" id="drill-empty">Nothing to practise yet.<br>Open <b>⚙ Settings</b> and tick at least one form.</div>
+    <section class="drill-setup" id="drill-setup" style="display:none">
+      <p class="eyebrow">CONJUGATION PRACTICE</p><h3>Choose your practice</h3>
+      <p id="drill-setup-summary"></p>
+      <button type="button" class="deck-start" id="drill-start">Start practice →</button>
+    </section>
     <div class="progress-row">
       <span id="progress-label">0 / 0</span>
       <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
@@ -287,10 +370,13 @@
         <div class="d-reading" id="d-reading"></div>
         <div class="d-meaning" id="d-meaning"></div>
         <div class="d-prompt" id="d-prompt"></div>
+        <div class="d-skill-status" id="d-skill-status" aria-live="polite"></div>
+        <div id="d-choice-options" class="d-choice-options" hidden></div>
         <input id="d-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type in English letters, e.g. akete → あけて">
         <div class="d-feedback" id="d-feedback"></div>
         <div class="d-hint" id="d-hint"></div>
-        <div class="extras" id="d-extras"></div>
+        <h4 id="d-matrix-title" class="d-matrix-title" hidden>Conjugation matrix</h4>
+        <div class="d-matrix-scroll"><table class="d-conjugation-matrix"><tbody id="d-extras"></tbody></table></div>
       </div>
       <div class="controls" id="d-controls">
         <button class="hint-btn" id="d-hint-btn" style="display:none">💡 Hint</button>
@@ -299,7 +385,7 @@
       </div>
     </div>
 
-    <div style="text-align:center"><button class="mem-reset" id="mem-reset" style="display:none">Reset practice memory</button></div>
+    <div style="text-align:center"><button class="mem-reset" id="mem-reset" style="display:none">Reset drill progress</button></div>
 
     <div class="card-navigation" id="card-navigation">
       <button type="button" class="nav" id="prev-btn">← Previous</button>
@@ -312,7 +398,7 @@
       <button class="easy" data-grade="easy" id="grade-easy" title="Review again in a few days">Easy</button>
     </div>
     <div class="grade-help-bubble" id="grade-help" role="note">
-      <span>Again returns after 2 cards; Hard after 5. Good starts at 1 day, Easy at 4 days; intervals grow as you review.</span>
+      <span id="grade-help-copy">Again and Hard return during this session; Good and Easy are scheduled for later review.</span>
       <button type="button" id="grade-help-dismiss" aria-label="Dismiss review tip" title="Dismiss">×</button>
     </div>
 
@@ -320,11 +406,12 @@
       <div class="glyph">完</div>
       <h2>Deck complete</h2>
       <p id="done-summary"></p>
+      <button type="button" class="deck-start" id="daily-continue" hidden>Continue daily practice →</button>
       <button id="restart-btn">Study again</button>
     </div>
   </div>
 </div>
 
-<script src="js/app.js?v=40" defer></script>
+<script src="js/app.js?v=57" defer></script>
 </body>
 </html>
